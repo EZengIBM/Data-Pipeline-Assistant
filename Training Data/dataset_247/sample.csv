@@ -1,0 +1,13 @@
+site_id,Temp (C),Type,value_raw,notes
+24701,85.137,B,68.77,  north depot
+24702,166.002,B,198.76,SOUTH DEPOT 
+24703,143.48,A,170.99,N/A
+24704,65.329,A,52.45,west depot
+24705,49.523,B,44.9,EAST DEPOT
+24706,71.986,A,70.12,north depot
+24707,124.902,A,106.29,  South Depot 
+24708,151.771,A,160.27,west depot
+24709,164.376,A,192.21,EAST DEPOT
+24710,7.795,B,9.37,Central Depot  
+24711,70.496,B,86.55,west depot
+24712,117.482,B,112.19,west depot

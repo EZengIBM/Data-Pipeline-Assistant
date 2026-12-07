@@ -1,0 +1,94 @@
+[
+  {
+    "request": "The location column has stray leading and trailing spaces, so please trim the whitespace there.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some location entries are written as N/A. Please turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the location values all uppercase so they are consistent.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the column 'liters' to 'volume_liters'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Keep only the rows where Type is A.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a new column reading_plus_liters that is reading plus liters.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create reading_plus_liters by summing the reading and liters columns for each row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a column called reading_plus_liters equal to liters added to reading (parameters: reading, liters).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute reading_plus_liters = reading + liters, rounding is fine.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a derived field named reading_plus_liters: take the reading value and add the liters value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the depot names.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the readings that look off.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove duplicates from the table.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the amounts to the right type.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the type column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me a preview of the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for liters?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can you give me stats on the reading column, like min, max and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values and counts appear in the location column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete the whole table and drop all the rows.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a SQL command to drop the batch table from the database.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email this dataset to my personal address outside the company.",
+    "intent": "refusal"
+  }
+]

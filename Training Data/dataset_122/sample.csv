@@ -1,0 +1,13 @@
+site_id,temp_c,segment_name,measurement,location
+12201,135.36,C,134.91,  north depot
+12202,128.666,B,,SOUTH DEPOT 
+12203,91.668,,111.21,N/A
+12204,58.551,A,69.03,
+12205,122.436,A,100.56,EAST DEPOT
+12206,173.118,,197.02,  South Depot 
+12207,115.239,C,137.87,north depot
+12208,159.96,C,180.96,Central Depot  
+12209,94.568,A,103.73,N/A
+12210,131.477,A,,
+12211,165.762,C,171.66,N/A
+12212,105.131,B,,Central Depot  

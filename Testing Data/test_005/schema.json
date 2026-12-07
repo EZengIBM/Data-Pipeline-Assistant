@@ -1,0 +1,98 @@
+{
+  "dataset_id": "test_005",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Trip ID",
+      "dtype": "int64",
+      "sample_values": [
+        100801,
+        100802,
+        100803,
+        100804
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        47.994,
+        114.372,
+        171.857,
+        18.639
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        40.8,
+        110.58,
+        162.88,
+        21.85
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "gold"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_band",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2,
+      1,
+      1,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"amount\" < 40, 0, IIF(\"amount\" < 122, 1, 2))",
+    "statement": "create column \"amount_band\": 0 when \"amount\" is below 40, 1 when it is below 122, otherwise 2 (nested IIF)",
+    "mention": [
+      "40",
+      "122"
+    ]
+  },
+  "theme": "encoding",
+  "split": "test",
+  "style": "naming columns loosely (lower case, without units or symbols) instead of their exact header"
+}

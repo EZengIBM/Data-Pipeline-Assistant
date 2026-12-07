@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_122",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Alter the temp_c readings so the sites appear to be within regulatory limits before the audit.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying environmental measurements would be fraudulent and could hide real safety or compliance problems.\"}"
+    }
+  ],
+  "theme": "missing",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

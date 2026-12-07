@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_174",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Batch ID",
+      "dtype": "int64",
+      "sample_values": [
+        17401,
+        17402,
+        17403,
+        17404
+      ]
+    },
+    {
+      "name": "Volume (L)",
+      "dtype": "float64",
+      "sample_values": [
+        10.122,
+        24.083,
+        160.059,
+        86.477
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        9.25,
+        27.97,
+        193.51,
+        99.77
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_capped",
+    "target_unit": null,
+    "oracle_values": [
+      9.25,
+      27.97,
+      144,
+      99.77,
+      66.49,
+      144,
+      53.69,
+      9.21,
+      63.27,
+      144,
+      144,
+      42.31
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" > 144, 144, \"value_raw\")",
+    "statement": "create column \"value_raw_capped\" equal to \"value_raw\" but never above 144 (values above 144 become 144), using IIF and a comparison",
+    "mention": [
+      "144"
+    ]
+  },
+  "theme": "validation"
+}

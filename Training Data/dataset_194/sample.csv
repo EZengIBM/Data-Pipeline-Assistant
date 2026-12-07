@@ -1,0 +1,13 @@
+Unit ID,liters,segment_name,reading,notes,order_date,total_raw,Status
+19401,76.645,A,78.22,  north depot,07/07/2024,"$2,710.70",Complete
+19402,2.011,B,1.99,SOUTH DEPOT ,10/01/2024,"$3,395.14",Complte
+19403,40.376,A,49.34,N/A,12/09/2022,$865.59,Pending
+19404,49.565,C,61.45,EAST DEPOT,09/24/2023,3397.97,Pendng
+19405,104.602,B,102.15,Central Depot  ,10/12/2024,"$1,554.03",Shipped
+19406,118.089,B,109.06,west depot,07/15/2024,"$1,756.89",Complete
+19407,26.04,A,24.39,Central Depot  ,01/10/2023,215.91,Complte
+19408,130.526,B,138.43,  South Depot ,11/28/2022,"$2,533.17",Pendng
+19409,166.61,B,185.49,west depot,09/08/2022,"$1,730.20",Shipped
+19410,91.546,C,110.1,EAST DEPOT,05/20/2022,3534.73,Pending
+19411,165.167,A,192.56,EAST DEPOT,07/09/2024,1662.35,Pending
+19412,132.356,C,125.74,-,09/19/2022,"$3,663.32",Pendng

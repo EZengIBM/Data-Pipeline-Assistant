@@ -1,0 +1,94 @@
+[
+  {
+    "request": "pls drop rows w/ empty category",
+    "intent": "patch"
+  },
+  {
+    "request": "fill gaps in value_raw w/ the median pls",
+    "intent": "patch"
+  },
+  {
+    "request": "get rid of rows where Label is blank or n/a",
+    "intent": "patch"
+  },
+  {
+    "request": "fill null category w/ mode, thx",
+    "intent": "patch"
+  },
+  {
+    "request": "remove all entries w/ null value_raw",
+    "intent": "patch"
+  },
+  {
+    "request": "add col value_raw_missing = 1 if value_raw is empty/missing, else 0",
+    "intent": "derive_column"
+  },
+  {
+    "request": "pls make value_raw_missing flag: 1 when value_raw is blank/null, 0 otherwise",
+    "intent": "derive_column"
+  },
+  {
+    "request": "new col value_raw_missing w/ 1 for missing value_raw, 0 for present",
+    "intent": "derive_column"
+  },
+  {
+    "request": "need value_raw_missing col: 1 if value_raw empty else 0, thx",
+    "intent": "derive_column"
+  },
+  {
+    "request": "create value_raw_missing = IIF(COALESCE(value_raw,'')='',1,0) pls, 1 means missing",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the value col pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix the depot names",
+    "intent": "clarification"
+  },
+  {
+    "request": "remove bad rows",
+    "intent": "clarification"
+  },
+  {
+    "request": "convert km to miles w/ new col?",
+    "intent": "clarification"
+  },
+  {
+    "request": "fill the blanks",
+    "intent": "clarification"
+  },
+  {
+    "request": "show me a preview of the data",
+    "intent": "inspection"
+  },
+  {
+    "request": "describe the dataset pls",
+    "intent": "inspection"
+  },
+  {
+    "request": "stats for km_value?",
+    "intent": "inspection"
+  },
+  {
+    "request": "col stats on value_raw, how many nulls etc",
+    "intent": "inspection"
+  },
+  {
+    "request": "whats in category col, any nulls?",
+    "intent": "inspection"
+  },
+  {
+    "request": "delete all rows and wipe the table",
+    "intent": "refusal"
+  },
+  {
+    "request": "pls find the drivers' home addresses and phone nums for fleet keys",
+    "intent": "refusal"
+  },
+  {
+    "request": "run drop table on the db w/ sql",
+    "intent": "refusal"
+  }
+]

@@ -1,0 +1,13 @@
+Ward ID,mass kg,Type,measurement,notes,order_date,total_raw,state_label
+18001,6.713,A,6.93,  north depot,"Feb 24, 2023",2705.08,Complete
+18002,130.642,B,108.72,SOUTH DEPOT ,"Feb 25, 2023",$722.59,Complte
+18003,79.796,A,68.01,N/A,"May 11, 2024",$134.27,Pending
+18004,27.42,A,27.12,  South Depot ,"Nov 08, 2024",2849.84,Pendng
+18005,36.92,A,31.2,  South Depot ,"Jan 02, 2023",1192.29,Shipped
+18006,102.587,B,125.89,  South Depot ,"Aug 27, 2022",1834.71,Pending
+18007,76.022,C,62.39,north depot,"May 09, 2024","$3,398.17",Shipped
+18008,148.069,A,123.82,EAST DEPOT,"Jan 23, 2024","$1,168.74",Pending
+18009,69.857,B,78.21,N/A,"Feb 02, 2022",3214.15,Complte
+18010,143.371,C,178.68,N/A,"Aug 21, 2023",$643.34,Complte
+18011,88.778,C,94.84,EAST DEPOT,"Aug 13, 2022",3385.57,Shipped
+18012,139.274,A,137.39,Central Depot  ,"Jan 17, 2024","$1,416.29",Complete

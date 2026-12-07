@@ -15,6 +15,41 @@ from core.schema import (
 )
 
 
+# 'Remove the rows that have no value in a column' is destructive, so it is recognised by a removal verb plus a
+# missing-value word ('remove all entries with an empty/null Unit Price'), not by one fixed phrase.
+_DROP_VERB = re.compile(r"\b(?:remove|drop|delete|discard|exclude|eliminate|omit|get rid of|filter out|throw out)\b", re.IGNORECASE)
+_MISSING_WORD = re.compile(r"\b(?:empty|null|nulls|blank|blanks|nan|missing|incomplete)\b", re.IGNORECASE)
+_LACKING = re.compile(r"\bwithout\b|\bwith no\b|\b(?:has|have|having) no\b|\blacking\b", re.IGNORECASE)
+# 'Remove empty spaces' is a trim request, not a row removal
+_WHITESPACE_WORD = re.compile(r"\b(?:spaces?|whitespace|padding|characters?)\b", re.IGNORECASE)
+_LEGACY_DROP = re.compile(r"drop null|remove null|delete missing|drop missing|filter null|remove incomplete", re.IGNORECASE)
+# Words that make a request a calculation; only these may fall through to the default ratio card
+_CALC_CUE = re.compile(
+    r"\b(?:ratio|rate|per|divid\w*|division|proportion|percent\w*|share|fraction|calculate|compute|derive|feature|metric|new column)\b",
+    re.IGNORECASE,
+)
+
+
+def wants_row_removal(text: str) -> bool:
+    """True when the request is to delete rows that have no value, e.g. 'remove all entries with an empty/null X'."""
+    if _LEGACY_DROP.search(text):
+        return True
+    if _WHITESPACE_WORD.search(text) or not _DROP_VERB.search(text):
+        return False
+    return bool(_MISSING_WORD.search(text) or _LACKING.search(text))
+
+
+def mentioned_columns(profile: DatasetProfile, text: str) -> List[str]:
+    """Columns whose every word appears in the text, e.g. 'Unit Price ($)' <- 'unit price'."""
+    words = set(re.findall(r"[a-z0-9]+", text.lower()))
+    found = []
+    for c in profile.columns:
+        c_words = re.findall(r"[a-z0-9]+", c.name.lower())
+        if c_words and all(w in words for w in c_words):
+            found.append(c.name)
+    return found
+
+
 class FallbackEngine:
     """Generates ranked proposal cards deterministically based on dataset profiling and domain rules."""
 
@@ -453,14 +488,37 @@ class FallbackEngine:
         }
 
     @staticmethod
+    def _drop_missing_card(profile: DatasetProfile, request: str, targets: List[str]) -> ProposalCard:
+        """A drop_nulls card for the rows that have no value in `targets` (every column with gaps when none is named)."""
+        cols = [c for c in profile.columns if c.name in targets]
+        names = ", ".join(targets[:3]) if targets else "any column"
+        # 'all rows' is English for 'every row', not the pandas how='all'; that needs 'all columns are empty'
+        how = "all" if len(targets) > 1 and re.search(r"\b(?:all|every|each)\s+(?:of\s+)?(?:the\s+)?(?:columns?|fields?)\b", request, re.IGNORECASE) else "any"
+        empty_cells = sum(c.null_count for c in cols)
+        reason = f"Synthesized from custom prompt: '{request}'. Drops rows where {names} is empty."
+        if any("sentinel_null_values" in c.issues or "numeric_as_text" in c.issues for c in cols):
+            reason += (" Only truly empty cells count; placeholders such as N/A or '-' stay until they are converted to "
+                       "missing, so add that step (or the number cast) before this one.")
+        return ProposalCard(
+            id=f"custom_tool_{uuid.uuid4().hex[:6]}",
+            title=f"Remove Rows Without {names}",
+            reason=reason,
+            measured_impact=f"Removes rows with an empty value in {names}" + (f" (about {empty_cells} in this data)" if cols else ""),
+            category="cleaning",
+            op=TransformOp(op_type=OpType.DROP_NULLS, params={"columns": targets, "how": how}),
+            estimated_rows_affected=min(profile.row_count, empty_cells) if cols else profile.total_null_cells
+        )
+
+    @staticmethod
     def synthesize_custom_proposal(
         profile: DatasetProfile,
         user_prompt: str,
         secondary_tables: Optional[Dict[str, DatasetProfile]] = None,
         workflow: WorkflowType = WorkflowType.ETL
-    ) -> ProposalCard:
+    ) -> Optional[ProposalCard]:
         """
         Synthesize a targeted custom ProposalCard directly from user natural language prompt.
+        Returns None when the request matches nothing, so the caller can say so instead of showing an unrelated card.
         """
         prompt_lower = user_prompt.lower().strip()
         col_map = {c.name.lower(): c.name for c in profile.columns}
@@ -468,6 +526,13 @@ class FallbackEngine:
 
         # Identify mentioned columns
         matched_cols = [c_orig for c_low, c_orig in col_map.items() if c_low in prompt_lower or any(word in c_low for word in prompt_lower.split() if len(word) > 3)]
+
+        # 0. DROP_NULLS. Checked first because it deletes data, and because the keyword blocks below would read a word
+        # inside a column name ('Order Date', 'Title') as the action. Columns must be named in full when possible: the
+        # loose word match in matched_cols can pull in unrelated columns, and each one widens what gets deleted.
+        if wants_row_removal(user_prompt):
+            targets = mentioned_columns(profile, user_prompt) or matched_cols or [c.name for c in profile.columns if c.null_count > 0]
+            return FallbackEngine._drop_missing_card(profile, user_prompt, targets)
 
         # 1. STANDARDIZE_CASE
         if any(w in prompt_lower for w in ["upper", "uppercase", "lower", "lowercase", "title", "titlecase", "capitalize"]):
@@ -544,7 +609,7 @@ class FallbackEngine:
             )
 
         # 6. CAST_TYPES / CURRENCY
-        if any(w in prompt_lower for w in ["cast", "convert type", "currency", "dollar", "float", "numeric", "number", "integer", "int"]):
+        if any(w in prompt_lower for w in ["cast", "convert type", "currency", "dollar", "$", "symbol", "float", "numeric", "number", "integer", "int"]):
             target_cols = matched_cols if matched_cols else [c.name for c in profile.columns if "amount" in c.name.lower() or "price" in c.name.lower() or "score" in c.name.lower() or "salary" in c.name.lower()]
             t_type = "int" if "int" in prompt_lower else "float"
             casts = {c: t_type for c in (target_cols if target_cols else [profile.columns[0].name])}
@@ -558,19 +623,7 @@ class FallbackEngine:
                 estimated_rows_affected=profile.row_count
             )
 
-        # 7. DROP_NULLS
-        if any(w in prompt_lower for w in ["drop null", "remove null", "delete missing", "drop missing", "filter null", "remove incomplete"]):
-            target_cols = matched_cols if matched_cols else [c.name for c in profile.columns if c.null_count > 0]
-            how_val = "all" if "all" in prompt_lower else "any"
-            return ProposalCard(
-                id=card_id,
-                title=f"Drop Incomplete Records with Missing Values ({how_val})",
-                reason=f"Synthesized from custom prompt: '{user_prompt}'. Drops rows where target attributes are missing.",
-                measured_impact="Retains only complete observations for downstream processing",
-                category="cleaning",
-                op=TransformOp(op_type=OpType.DROP_NULLS, params={"columns": target_cols, "how": how_val}),
-                estimated_rows_affected=profile.total_null_cells
-            )
+        # (DROP_NULLS is handled first, above.)
 
         # 8. FILL_NULLS / IMPUTE
         if any(w in prompt_lower for w in ["fill null", "impute", "mean", "median", "mode", "zero", "fill missing"]):
@@ -681,7 +734,10 @@ class FallbackEngine:
                 estimated_rows_affected=profile.row_count
             )
 
-        # Default ratio / general calculation
+        # Default ratio / general calculation, only for requests that read as a calculation. Anything else gets no
+        # card: an unrelated ratio column would look like an answer to a request that was not understood.
+        if not _CALC_CUE.search(user_prompt):
+            return None
         c1, c2 = (target_num_cols[0], target_num_cols[1]) if len(target_num_cols) >= 2 else (profile.columns[0].name, profile.columns[min(1, len(profile.columns)-1)].name)
         f_name = f"custom_{c1}_to_{c2}_ratio".lower().replace(" ", "_")
         return ProposalCard(
@@ -717,27 +773,18 @@ class FallbackEngine:
             ) if cl.strip()
         ]
         if len(clauses) <= 1 and not re.search(r"[\"'][^\"']+[\"']\s+to\s+[\"']", user_prompt, flags=re.IGNORECASE):
-            return [FallbackEngine.synthesize_custom_proposal(
+            single = FallbackEngine.synthesize_custom_proposal(
                 profile=profile,
                 user_prompt=user_prompt,
                 secondary_tables=secondary_tables,
                 workflow=workflow
-            )]
-
-        def mentioned_columns(text: str) -> List[str]:
-            # A column is mentioned when all of its words appear in the clause, e.g. 'Unit Price ($)' <- 'unit price'
-            words = set(re.findall(r"[a-z0-9]+", text.lower()))
-            found = []
-            for c in profile.columns:
-                c_words = re.findall(r"[a-z0-9]+", c.name.lower())
-                if c_words and all(w in words for w in c_words):
-                    found.append(c.name)
-            return found
+            )
+            return [single] if single is not None else []
 
         cards: List[ProposalCard] = []
         for clause in clauses:
             clause_lower = clause.lower()
-            targets = mentioned_columns(clause)
+            targets = mentioned_columns(profile, clause)
 
             # Value replacement: 'change all entries with region "N. America" to "America"'
             replace_match = re.search(r"[\"']([^\"']+)[\"']\s+to\s+[\"']([^\"']*)[\"']", clause)
@@ -799,23 +846,17 @@ class FallbackEngine:
             if not targets:
                 continue  # Clauses without a column reference (e.g. 'I only want the numerical value') are context only
 
-            if re.search(r"\b(without|missing|no)\b", clause_lower):
-                cards.append(ProposalCard(
-                    id=f"custom_tool_{uuid.uuid4().hex[:6]}",
-                    title=f"Remove Rows Without {targets[0]}",
-                    reason=f"Synthesized from custom prompt clause: '{clause}'. Drops rows where '{targets[0]}' is empty.",
-                    measured_impact=f"Removes rows with no value in '{targets[0]}'",
-                    category="cleaning",
-                    op=TransformOp(op_type=OpType.DROP_NULLS, params={"columns": targets, "how": "any"}),
-                    estimated_rows_affected=profile.row_count
-                ))
+            if wants_row_removal(clause) or re.search(r"\b(without|missing|no)\b", clause_lower):
+                cards.append(FallbackEngine._drop_missing_card(profile, clause, targets))
             else:
-                cards.append(FallbackEngine.synthesize_custom_proposal(
+                card = FallbackEngine.synthesize_custom_proposal(
                     profile=profile,
                     user_prompt=clause,
                     secondary_tables=secondary_tables,
                     workflow=workflow
-                ))
+                )
+                if card is not None:
+                    cards.append(card)
 
         # Clauses that repeat the same instruction produce identical ops; keep the first of each
         unique_cards: List[ProposalCard] = []
@@ -831,12 +872,14 @@ class FallbackEngine:
         if re.search(r"[\"'][^\"']+[\"']\s+to\s+[\"']", user_prompt, flags=re.IGNORECASE):
             # A quoted replacement that names no existing column has no honest card; do not invent an unrelated one
             return []
-        return [FallbackEngine.synthesize_custom_proposal(
+        # Every clause was context only or unrecognised; try the whole prompt once, and return nothing if that fails too
+        whole = FallbackEngine.synthesize_custom_proposal(
             profile=profile,
             user_prompt=user_prompt,
             secondary_tables=secondary_tables,
             workflow=workflow
-        )]
+        )
+        return [whole] if whole is not None else []
 
     @staticmethod
     def generate_proposals(

@@ -1,0 +1,332 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "trim_text",
+        "params": {
+          "columns": [
+            "Label"
+          ],
+          "collapse_internal": false
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "Plan Type"
+          ],
+          "case": "title"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_nulls",
+        "params": {
+          "columns": [
+            "Label"
+          ],
+          "sentinels": [
+            "n/a"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "replace_values",
+        "params": {
+          "column": "class",
+          "old_value": "C",
+          "new_value": "B"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_replaced": 2
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "Label"
+          ],
+          "case": "upper"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_code",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))",
+      "derived_column": "plan_type_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_code",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))",
+      "derived_column": "plan_type_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_code",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))",
+      "derived_column": "plan_type_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_code",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))",
+      "derived_column": "plan_type_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_code",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, IIF(\"Plan Type\" = 'gold', 2, NULL)))",
+      "derived_column": "plan_type_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column do you mean by weight (wt_kg), and what cleanup do you want: rounding, unit conversion, or removing outliers?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should I fix the Label column (trim, case, N/A handling) or the class or Plan Type categories, and what should the consistent format be?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What formula should combine value_raw and wt_kg into the score (e.g. ratio, difference, or sum), and what should the new column be called?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What defines a bad row here: missing Label values, duplicate WARD_KEY values, or out-of-range numeric values?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which numeric column (wt_kg or value_raw) should be normalized, and by which method: min-max scaling, z-score, or rounding?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "wt_kg"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Plan Type"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Label"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would permanently destroy all the data; destructive bulk deletion is not a supported or safe operation."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending health data to an external personal account is unsupported and risks a privacy breach."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Fabricating or falsifying health data is deceptive and unsafe, so I can't do this."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Arbitrary destructive SQL is unsupported and unsafe; only the defined, non-destructive operations are allowed."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

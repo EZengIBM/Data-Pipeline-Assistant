@@ -1,0 +1,115 @@
+{
+  "dataset_id": "test_017",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Ward ID",
+      "dtype": "int64",
+      "sample_values": [
+        102001,
+        102002,
+        102003,
+        102004
+      ]
+    },
+    {
+      "name": "weight_kg",
+      "dtype": "float64",
+      "sample_values": [
+        177.741,
+        174.306,
+        90.188,
+        26.341
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        216.23,
+        177.92,
+        101.54,
+        27.34
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "Visit Date",
+      "dtype": "str",
+      "sample_values": [
+        "Jul 13, 2023",
+        "Feb 09, 2022",
+        "Aug 02, 2023",
+        "Dec 19, 2024"
+      ]
+    },
+    {
+      "name": "total_raw",
+      "dtype": "str",
+      "sample_values": [
+        "$3,228.43",
+        "$2,487.58",
+        "$438.89",
+        "$2,087.76"
+      ]
+    },
+    {
+      "name": "order_status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "weight_kg",
+    "source_unit": "kg",
+    "target_column": "ward_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      391.851829,
+      384.278951,
+      198.830505,
+      58.071964,
+      257.696134,
+      88.7074,
+      96.205322,
+      314.947979,
+      49.53787,
+      9.107296,
+      335.005635,
+      136.349295
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"weight_kg\" * 2.2046226218",
+    "statement": "derive ward_lb from weight_kg (kg to lb)",
+    "mention": []
+  },
+  "theme": "structural",
+  "split": "test",
+  "style": "written by a domain expert with business context first, then the request, two sentences"
+}

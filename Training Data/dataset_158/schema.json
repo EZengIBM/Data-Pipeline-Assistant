@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_158",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "TRIP_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        15801,
+        15802,
+        15803,
+        15804
+      ]
+    },
+    {
+      "name": "dist_km",
+      "dtype": "float64",
+      "sample_values": [
+        21.755,
+        31.766,
+        175.36,
+        52.928
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        25.21,
+        37.14,
+        181.63,
+        44.28
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "dist_km",
+    "source_unit": "km",
+    "target_column": "trip_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      13.51793,
+      19.738477,
+      108.963652,
+      32.887934,
+      92.188494,
+      66.023796,
+      5.368026,
+      87.992996,
+      29.99483,
+      108.070742,
+      102.427449,
+      81.558076,
+      13.51793,
+      66.023796,
+      108.070742,
+      108.963652
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"dist_km\" * 0.6213711922",
+    "statement": "derive trip_mi from dist_km (km to mi)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

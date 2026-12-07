@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_229",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "BATCH_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        22901,
+        22902,
+        22903,
+        22904
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        20.711,
+        7.816,
+        113.433,
+        129.74
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        20.78,
+        8.41,
+        123.7,
+        142.84
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    },
+    {
+      "name": "Visit Date",
+      "dtype": "str",
+      "sample_values": [
+        "02/05/2023",
+        "08/19/2022",
+        "02/09/2024",
+        "02/26/2022"
+      ]
+    },
+    {
+      "name": "price_text",
+      "dtype": "str",
+      "sample_values": [
+        "$1,269.65",
+        "$3,125.60",
+        "$3,456.41",
+        "$1,129.47"
+      ]
+    },
+    {
+      "name": "status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "vol_l",
+    "source_unit": "l",
+    "target_column": "batch_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      5.471267,
+      2.064769,
+      29.965828,
+      34.273682,
+      10.611527,
+      11.093113,
+      6.227856,
+      43.45234,
+      27.030349,
+      25.888333,
+      30.325895,
+      6.926591
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"vol_l\" * 0.2641720524",
+    "statement": "derive batch_gal from vol_l (l to gal)",
+    "mention": []
+  },
+  "theme": "structural"
+}

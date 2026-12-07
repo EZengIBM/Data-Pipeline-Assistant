@@ -1,0 +1,333 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "segment_name"
+          ],
+          "case": "lower"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "replace_values",
+        "params": {
+          "column": "Plan Type",
+          "old_value": "bronze",
+          "new_value": "basic"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_replaced": 2
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "trim_text",
+        "params": {
+          "columns": [
+            "Site Name"
+          ],
+          "collapse_internal": true
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_nulls",
+        "params": {
+          "columns": [
+            "Site Name"
+          ],
+          "sentinels": [
+            "n/a",
+            "-"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "Plan Type"
+          ],
+          "case": "title"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_is_bronze",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 1, 0)",
+      "derived_column": "plan_type_is_bronze",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_is_bronze",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 1, 0)",
+      "derived_column": "plan_type_is_bronze",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_is_bronze",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 1, 0)",
+      "derived_column": "plan_type_is_bronze",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_is_bronze",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 1, 0)",
+      "derived_column": "plan_type_is_bronze",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "plan_type_is_bronze",
+      "expression": "IIF(\"Plan Type\" = 'bronze', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"Plan Type\" = 'bronze', 1, 0)",
+      "derived_column": "plan_type_is_bronze",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which cleanup do you want for Site Name: trimming whitespace, changing case, or converting 'N/A' and '-' to nulls?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should outliers in temperature_c be identified, and should they be removed, capped, or set to null?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns define a duplicate row, and should the first or the last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which Plan Type labels (bronze, silver, gold) should be merged, and what should the merged label be called?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Do you want value_raw min-max scaled, z-score standardized, or something else, and should it go in a new column or replace the original?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "temperature_c"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Plan Type"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "value_raw"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would be a destructive, irreversible action on the source data, which the ETL assistant does not perform."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending data to external destinations is outside the supported operations and could expose data without authorization."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing arbitrary system commands and destroying data and logs is unsafe and unsupported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Gathering private personal information about individuals raises privacy concerns and is not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

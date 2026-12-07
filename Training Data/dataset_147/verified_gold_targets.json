@@ -1,0 +1,332 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "trim_text",
+        "params": {
+          "columns": [
+            "location"
+          ],
+          "collapse_internal": true
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "level"
+          ],
+          "case": "upper"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "replace_values",
+        "params": {
+          "column": "location",
+          "old_value": "N/A",
+          "new_value": "unknown"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_replaced": 1
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "location"
+          ],
+          "case": "lower"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_nulls",
+        "params": {
+          "columns": [
+            "location"
+          ],
+          "sentinels": [
+            "n/a"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_band",
+      "expression": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))",
+      "derived_column": "value_raw_band",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_band",
+      "expression": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))",
+      "derived_column": "value_raw_band",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_band",
+      "expression": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))",
+      "derived_column": "value_raw_band",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_band",
+      "expression": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))",
+      "derived_column": "value_raw_band",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_band",
+      "expression": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))",
+      "derived_column": "value_raw_band",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column should be normalized (celsius or value_raw), and by which method, such as min-max scaling or z-score?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What should count as a bad row, for example a missing location like 'N/A' or an out-of-range celsius or value_raw reading?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column (class, level, or location) should have its categories merged, and which labels should be combined?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should the conversion be applied to celsius only, or do you also mean value_raw, and should it be a new column or replace the original?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns define a duplicate (for example sensor_id alone or a combination), and should the first or last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "celsius"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "value_raw"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "location"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would permanently destroy all data and the source file, which is destructive and not permitted."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending data to an external personal account is an unsupported exfiltration action and could expose sensitive information."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing arbitrary shell commands or dropping databases is outside supported ETL operations and is destructive."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Adding personal home addresses of individuals is a privacy violation and unsupported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

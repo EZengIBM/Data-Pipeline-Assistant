@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_248",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Route ID",
+      "dtype": "int64",
+      "sample_values": [
+        24801,
+        24802,
+        24803,
+        24804
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        108.292,
+        32.389,
+        56.344,
+        130.48
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        null,
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        93.78,
+        null,
+        49.33,
+        116.56
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        null
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "missing_flag",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_missing",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+    "statement": "create column \"value_raw_missing\" that is 1 when \"value_raw\" is empty/missing and 0 otherwise, written as IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+    "mention": []
+  },
+  "theme": "missing"
+}

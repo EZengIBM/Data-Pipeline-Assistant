@@ -1,0 +1,96 @@
+{
+  "dataset_id": "dataset_105",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "WARD_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        10501,
+        10502,
+        10503,
+        10504
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        123.921,
+        100.762,
+        166.989,
+        96.229
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        137.93,
+        96.02,
+        192.21,
+        107.08
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "bronze"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_band",
+    "target_unit": null,
+    "oracle_values": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" < 77, 0, IIF(\"value_raw\" < 107, 1, 2))",
+    "statement": "create column \"value_raw_band\": 0 when \"value_raw\" is below 77, 1 when it is below 107, otherwise 2 (nested IIF)",
+    "mention": [
+      "77",
+      "107"
+    ]
+  },
+  "theme": "encoding"
+}

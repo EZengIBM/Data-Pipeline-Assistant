@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_190",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "ward_id",
+      "dtype": "int64",
+      "sample_values": [
+        19001,
+        19002,
+        19003,
+        19004
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        49.828,
+        89.32,
+        8.665,
+        22.123
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        47.97,
+        90.53,
+        9.7,
+        21.76
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "kg_value",
+    "source_unit": "kg",
+    "target_column": "ward_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      109.851936,
+      196.916893,
+      19.103055,
+      48.772866,
+      46.078817,
+      183.660497,
+      9.501923,
+      385.916985,
+      255.513557,
+      327.869272,
+      267.343562,
+      348.530995
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"kg_value\" * 2.2046226218",
+    "statement": "derive ward_lb from kg_value (kg to lb)",
+    "mention": []
+  },
+  "theme": "units"
+}

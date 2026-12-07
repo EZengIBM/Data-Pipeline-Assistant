@@ -1,0 +1,13 @@
+Sample ID,temperature_c,class,value_raw,Label
+104201,34.215,C,36.88,  north depot
+104202,179.712,B,219.3,SOUTH DEPOT 
+104203,113.385,C,108.81,N/A
+104204,104.538,A,86.11,Central Depot  
+104205,141.359,B,156.56,Central Depot  
+104206,43.062,C,35.74,  South Depot 
+104207,126.485,B,138.26,EAST DEPOT
+104208,31.032,C,32.8,  South Depot 
+104209,41.921,A,33.97,-
+104210,122.937,C,151.57,north depot
+104211,110.689,C,104.15,west depot
+104212,79.473,B,87.8,-

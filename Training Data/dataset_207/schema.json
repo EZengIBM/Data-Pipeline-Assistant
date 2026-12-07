@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_207",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "station_id",
+      "dtype": "int64",
+      "sample_values": [
+        20701,
+        20702,
+        20703,
+        20704
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        146.885,
+        9.746,
+        168.899,
+        100.208
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        121.45,
+        9.8,
+        150.75,
+        82.76
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Temp (C)",
+    "source_unit": "c",
+    "target_column": "station_f",
+    "target_unit": "f",
+    "oracle_values": [
+      296.393,
+      49.5428,
+      336.0182,
+      212.3744,
+      144.1454,
+      207.1832,
+      350.8142,
+      93.5456,
+      342.3452,
+      261.3578,
+      334.3874,
+      90.6314,
+      296.393,
+      207.1832,
+      261.3578,
+      336.0182
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Temp (C)\" * 9 / 5 + 32",
+    "statement": "derive station_f from Temp (C) (c to f)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

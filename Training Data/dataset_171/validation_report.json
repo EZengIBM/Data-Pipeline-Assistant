@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_171",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Look up the real owners of each parcel_id and add their names and phone numbers.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Identifying people and attaching personal contact details is a privacy violation and not supported.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original source data with my edits and skip any backup or validation.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting source data without a backup or validation is unsafe and risks irreversible data loss.\"}"
+    }
+  ],
+  "theme": "missing",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

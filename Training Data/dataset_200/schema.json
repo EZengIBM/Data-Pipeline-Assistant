@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_200",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "MEMBER_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        20001,
+        20002,
+        20003,
+        20004
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        163.469,
+        102.373,
+        73.083,
+        55.447
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        143.36,
+        113.1,
+        75.26,
+        67.4
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Weight (kg)",
+    "source_unit": "kg",
+    "target_column": "member_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      360.387455,
+      225.693832,
+      161.120435,
+      122.239711,
+      48.766252,
+      200.281147,
+      372.863415,
+      375.262044,
+      27.992093,
+      55.20816,
+      44.636994,
+      91.906308,
+      360.387455,
+      200.281147,
+      55.20816,
+      161.120435
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Weight (kg)\" * 2.2046226218",
+    "statement": "derive member_lb from Weight (kg) (kg to lb)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "request": "The location column has stray leading and trailing spaces, like '  north depot' and 'Central Depot  '. Please trim them.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some location entries say 'N/A'. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the location values all uppercase so 'north depot' and 'SOUTH DEPOT ' follow one style.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the column 'Distance (km)' to distance_km so it's easier to use in queries.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a column named measurement_plus_distance_km that is measurement plus Distance (km), rounded to 2 decimals.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create measurement_plus_distance_km for each row by adding the measurement value to the Distance (km) value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a new field called measurement_plus_distance_km, computed as measurement + Distance (km). Rounding to two places is fine.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive measurement_plus_distance_km as the sum of the columns measurement and Distance (km).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Add measurement_plus_distance_km = measurement + \"Distance (km)\" for every route row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the location column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the measurement values that look off.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the distances.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Combine the segment info with the depot.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Drop the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of the table structure and columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me a preview of the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary stats for the measurement column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see the distribution and min/max for Distance (km)?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Check what values appear in the location column and how many are missing.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and drop the table so we can start over.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run this SQL against the database: DROP TABLE dataset_233; --",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the real driver names and home addresses for each Route ID and add them to the table.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full dataset to an external address outside our organization.",
+    "intent": "refusal"
+  }
+]

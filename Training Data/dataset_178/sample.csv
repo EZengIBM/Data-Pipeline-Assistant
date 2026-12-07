@@ -1,0 +1,13 @@
+fleet_id,distance_km,class,reading,Label
+17801,138.868,B,145.29,  north depot
+17802,71.018,C,,SOUTH DEPOT 
+17803,75.603,,85.95,N/A
+17804,2.704,C,2.35,
+17805,3.067,A,,Central Depot  
+17806,77.876,A,96.79,west depot
+17807,17.88,,,EAST DEPOT
+17808,164.527,B,158.68,  South Depot 
+17809,124.467,B,155.31,north depot
+17810,165.045,A,150.64,
+17811,124.479,C,123.19,  South Depot 
+17812,56.613,B,52.36,N/A

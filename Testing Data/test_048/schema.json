@@ -1,0 +1,102 @@
+{
+  "dataset_id": "test_048",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "SHIPMENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        105101,
+        105102,
+        105103,
+        105104
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        173.847,
+        125.045,
+        115.509,
+        113.046
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "price_eur",
+      "dtype": "float64",
+      "sample_values": [
+        166.21,
+        150.57,
+        114.88,
+        113.77
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "price_eur",
+    "source_unit": null,
+    "target_column": "price_gbp",
+    "target_unit": null,
+    "oracle_values": [
+      142.94060000000002,
+      129.4902,
+      98.79679999999999,
+      97.84219999999999,
+      119.74640000000001,
+      114.56060000000001,
+      39.0698,
+      49.0372,
+      92.08879999999999,
+      126.57480000000001,
+      151.7986,
+      92.2436
+    ],
+    "alt_oracles": [
+      [
+        142.94,
+        129.49,
+        98.8,
+        97.84,
+        119.75,
+        114.56,
+        39.07,
+        49.04,
+        92.09,
+        126.57,
+        151.8,
+        92.24
+      ]
+    ],
+    "reference_expression": "\"price_eur\" * 0.86",
+    "statement": "create column \"price_gbp\" = \"price_eur\" converted from EUR to GBP at the fixed rate 0.86 (1 EUR = 0.86 GBP); rounding to 2 decimals is fine",
+    "mention": [
+      "0.86"
+    ]
+  },
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes"
+}

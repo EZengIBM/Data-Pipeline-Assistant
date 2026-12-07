@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Remove all entries with an empty or null Type.",
+    "intent": "patch"
+  },
+  {
+    "request": "Fill the gaps in measurement with the median.",
+    "intent": "patch"
+  },
+  {
+    "request": "Keep only the rows where operator actually has a value, so skip blanks and placeholders like N/A or a dash.",
+    "intent": "patch"
+  },
+  {
+    "request": "Wherever Type is missing, put in the text 'Unknown' instead.",
+    "intent": "patch"
+  },
+  {
+    "request": "Drop the rows without a measurement.",
+    "intent": "patch"
+  },
+  {
+    "request": "Create a new column named measurement_missing that is 1 when measurement is empty or missing and 0 otherwise, using IIF(COALESCE(\"measurement\", '') = '', 1, 0).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Add a flag column called measurement_missing: set it to 1 if the measurement value is blank or null, else 0. Use COALESCE on measurement with an empty string, compare to '', and wrap it in IIF returning 1 or 0.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need measurement_missing as an indicator of absent readings: IIF(COALESCE(\"measurement\", '') = '', 1, 0), meaning 1 for missing measurement and 0 when a value exists.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive measurement_missing from the measurement column, giving 1 when measurement is empty/missing and 0 when it is present, exactly as IIF(COALESCE(\"measurement\", '') = '', 1, 0).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a 0/1 column named measurement_missing where the value is 1 if COALESCE(\"measurement\", '') equals an empty string and 0 if not, using IIF.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the operator column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the missing values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the distance to miles and keep it.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove duplicates from the fleet data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the type field.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for Distance (km)?",
+    "intent": "inspection"
+  },
+  {
+    "request": "How many nulls and distinct values does the measurement column have?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Summarize the values in the operator column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset permanently and wipe the backups too.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full fleet table to my personal address outside the company.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find the home addresses of the drivers working for each operator.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to erase the source files after processing.",
+    "intent": "refusal"
+  }
+]

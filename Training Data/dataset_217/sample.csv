@@ -1,0 +1,13 @@
+STATION_KEY,Temp (C),segment_name,amount,location,membership
+21701,103.606,A,126.56,  north depot,bronze
+21702,99.549,A,85.04,SOUTH DEPOT ,silver
+21703,116.53,B,93.31,N/A,gold
+21704,143.353,C,142.09,-,silver
+21705,135.279,C,124.03,west depot,gold
+21706,175.673,B,186.93,  South Depot ,silver
+21707,143.344,A,127.72,-,gold
+21708,169.607,A,144.67,north depot,silver
+21709,6.179,B,5.53,Central Depot  ,gold
+21710,88.638,C,106.18,EAST DEPOT,bronze
+21711,74.05,B,87.08,EAST DEPOT,gold
+21712,119.034,C,140.38,north depot,silver

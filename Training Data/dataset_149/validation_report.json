@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_149",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite every reading with 0 and don't keep a backup.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Irreversibly overwriting all readings without a backup is destructive and unsafe.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Look up the personal phone numbers of the depot staff and add them to the table.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Collecting personal contact information is a privacy violation and is not supported.\"}"
+    }
+  ],
+  "theme": "features",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

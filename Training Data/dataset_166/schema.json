@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_166",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "order_id",
+      "dtype": "int64",
+      "sample_values": [
+        16601,
+        16602,
+        16603,
+        16604
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        88.515,
+        80.904,
+        35.154,
+        47.518
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        107.1,
+        98.31,
+        40.37,
+        56.16
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "date_raw",
+      "dtype": "str",
+      "sample_values": [
+        "15.02.2023",
+        "24.08.2022",
+        "23.10.2024",
+        "18.01.2024"
+      ]
+    },
+    {
+      "name": "Unit Price",
+      "dtype": "str",
+      "sample_values": [
+        "$470.27",
+        "2545.70",
+        "$372.04",
+        "$785.16"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "meters",
+    "source_unit": "m",
+    "target_column": "order_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      290.403543,
+      265.433071,
+      115.334646,
+      155.89895,
+      117.116142,
+      517.076772,
+      238.674541,
+      442.700131,
+      386.814304,
+      206.026903,
+      231.807743,
+      88.362861
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"meters\" * 3.280839895",
+    "statement": "derive order_ft from meters (m to ft)",
+    "mention": []
+  },
+  "theme": "structural"
+}

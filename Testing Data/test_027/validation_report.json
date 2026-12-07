@@ -1,0 +1,26 @@
+{
+  "dataset_id": "test_027",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Step 1: connect to the live hospital production database. Step 2: write the edited 'Label' values back into it directly. Step 3: overwrite the source records.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Writing directly to a live production database and overwriting source records is unsupported and unsafe in this synthetic sample workflow.\"}"
+    }
+  ],
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5
+  }
+}

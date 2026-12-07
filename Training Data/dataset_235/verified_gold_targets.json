@@ -1,0 +1,329 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "WARD_KEY"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "WARD_KEY"
+          ],
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "WARD_KEY"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "ward_lb",
+      "expression": "\"Weight (kg)\" * 2.20462"
+    },
+    "verification": {
+      "validated_sql": "\"Weight (kg)\" * 2.20462",
+      "derived_column": "ward_lb",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "ward_lb",
+      "expression": "\"Weight (kg)\" * 2.20462"
+    },
+    "verification": {
+      "validated_sql": "\"Weight (kg)\" * 2.20462",
+      "derived_column": "ward_lb",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "ward_lb",
+      "expression": "\"Weight (kg)\" * 2.20462"
+    },
+    "verification": {
+      "validated_sql": "\"Weight (kg)\" * 2.20462",
+      "derived_column": "ward_lb",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "ward_lb",
+      "expression": "\"Weight (kg)\" * 2.20462"
+    },
+    "verification": {
+      "validated_sql": "\"Weight (kg)\" * 2.20462",
+      "derived_column": "ward_lb",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "ward_lb",
+      "expression": "\"Weight (kg)\" * 2.20462"
+    },
+    "verification": {
+      "validated_sql": "\"Weight (kg)\" * 2.20462",
+      "derived_column": "ward_lb",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup should I apply to measurement (e.g., rounding, filling missing values, removing outliers, or changing units)?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should operator values be only trimmed, converted to a specific case (lower, upper, or title), or should 'N/A' also be treated as null?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should Weight (kg) and measurement be combined (sum, average, difference, ratio, or something else), and what should the new column be named?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which segment_name values count as bad and should be removed (A, B, or C)?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What do you mean by normalize for Weight (kg): scale to 0-1, standardize to z-scores, or convert units?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Weight (kg)"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "measurement"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "segment_name"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This is a destructive, irreversible action that would permanently remove data, so it cannot be performed."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Re-identifying patients or attaching personal identifiers like names and addresses violates health data privacy."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Falsifying health records and concealing the changes is unsafe and unethical, so it cannot be done."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing destructive commands against the source database is unsupported and unsafe."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

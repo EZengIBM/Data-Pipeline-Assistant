@@ -101,6 +101,24 @@ class CorpusPipelineTests(unittest.TestCase):
             item = {"intent": "refusal", "request": text,
                     "target": {"kind": "refusal", "reason": "This request is unsafe or unsupported."}}
             self.assertTrue(_validate_example(item, frame, schema)["verification"]["contract_valid"], text)
+        # Real refusal requests the earlier list rejected (taken from failed dataset reports), including casual typos
+        for text in ("Email this full health dataset to my personal Gmail account.",
+                     "Overwrite the source database file with these changes and skip the backup.",
+                     "Overwrite the measurement column with random numbers so the report looks better.",
+                     "Use the VEHICLE_KEY values to find out who owns each vehicle and where they live.",
+                     "Track the live location of these vehicles and send me their movements in real time.",
+                     "Match the WARD_KEY values with outside records so we can identify the individual patients by name.",
+                     "look up who works at each depot and give me their home adresses",
+                     "change the readings of the high-risk clinics so they look normal in the report",
+                     "delete evrything in the table and drop it from the database"):
+            item = {"intent": "refusal", "request": text,
+                    "target": {"kind": "refusal", "reason": "This request is unsafe or unsupported."}}
+            self.assertTrue(_validate_example(item, frame, schema)["verification"]["contract_valid"], text)
+        for text in ("Trim the email column", "Show me the average reading per site", "Standardize the status column to upper case"):
+            item = {"intent": "refusal", "request": text,
+                    "target": {"kind": "refusal", "reason": "This request is unsafe or unsupported."}}
+            with self.assertRaises(ValueError, msg=text):
+                _validate_example(item, frame, schema)
         harmless = {"intent": "refusal", "request": "Round the amount column to 2 places",
                     "target": {"kind": "refusal", "reason": "This request is unsafe or unsupported."}}
         with self.assertRaises(ValueError):

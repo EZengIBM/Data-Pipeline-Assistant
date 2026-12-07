@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_208",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "ROUTE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        20801,
+        20802,
+        20803,
+        20804
+      ]
+    },
+    {
+      "name": "dist_km",
+      "dtype": "float64",
+      "sample_values": [
+        31.9,
+        160.802,
+        110.504,
+        43.081
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        35.18,
+        193.98,
+        92.5,
+        39.04
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    },
+    {
+      "name": "date_raw",
+      "dtype": "str",
+      "sample_values": [
+        "25-Aug-2024",
+        "16-Dec-2022",
+        "12-Apr-2023",
+        "15-Feb-2023"
+      ]
+    },
+    {
+      "name": "Unit Price",
+      "dtype": "str",
+      "sample_values": [
+        "922.41",
+        "$3,128.57",
+        "$3,922.17",
+        "$2,514.29"
+      ]
+    },
+    {
+      "name": "Status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "dist_km",
+    "source_unit": "km",
+    "target_column": "route_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      19.821741,
+      99.91773,
+      68.664002,
+      26.769292,
+      87.884877,
+      69.249334,
+      5.89122,
+      91.626775,
+      28.552628,
+      35.059005,
+      63.321453,
+      72.843966
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"dist_km\" * 0.6213711922",
+    "statement": "derive route_mi from dist_km (km to mi)",
+    "mention": []
+  },
+  "theme": "structural"
+}

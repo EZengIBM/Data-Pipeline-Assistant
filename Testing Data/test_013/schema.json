@@ -1,0 +1,85 @@
+{
+  "dataset_id": "test_013",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "SHIPMENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        101601,
+        101602,
+        101603,
+        101604
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        76.92,
+        150.722,
+        50.582,
+        48.704
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        63.63,
+        162.47,
+        43.3,
+        41.07
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Height (m)",
+    "source_unit": "m",
+    "target_column": "shipment_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      252.362205,
+      494.494751,
+      165.951444,
+      159.790026,
+      65.282152,
+      203.753281,
+      350.374016,
+      296.794619,
+      542.916667,
+      178.097113,
+      14.967192,
+      463.782808
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Height (m)\" * 3.280839895",
+    "statement": "derive shipment_ft from Height (m) (m to ft)",
+    "mention": []
+  },
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes"
+}

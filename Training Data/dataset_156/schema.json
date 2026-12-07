@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_156",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "SHIPMENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        15601,
+        15602,
+        15603,
+        15604
+      ]
+    },
+    {
+      "name": "ht_m",
+      "dtype": "float64",
+      "sample_values": [
+        70.004,
+        30.147,
+        29.59,
+        94.569
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        65.88,
+        33.01,
+        24.96,
+        90.67
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "total",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_total",
+    "target_unit": null,
+    "oracle_values": [
+      4611.86352,
+      995.1524699999999,
+      738.5664,
+      8574.57123,
+      3614.8628799999997,
+      5319.209159999999,
+      711.94572,
+      25591.26912,
+      21119.16363,
+      25173.23022,
+      195.58427,
+      24021.260400000003
+    ],
+    "alt_oracles": [
+      [
+        4611.9,
+        995.2,
+        738.6,
+        8574.6,
+        3614.9,
+        5319.2,
+        711.9,
+        25591.3,
+        21119.2,
+        25173.2,
+        195.6,
+        24021.3
+      ],
+      [
+        4611.86,
+        995.15,
+        738.57,
+        8574.57,
+        3614.86,
+        5319.21,
+        711.95,
+        25591.27,
+        21119.16,
+        25173.23,
+        195.58,
+        24021.26
+      ],
+      [
+        4611.864,
+        995.152,
+        738.566,
+        8574.571,
+        3614.863,
+        5319.209,
+        711.946,
+        25591.269,
+        21119.164,
+        25173.23,
+        195.584,
+        24021.26
+      ],
+      [
+        4611.8635,
+        995.1525,
+        738.5664,
+        8574.5712,
+        3614.8629,
+        5319.2092,
+        711.9457,
+        25591.2691,
+        21119.1636,
+        25173.2302,
+        195.5843,
+        24021.2604
+      ]
+    ],
+    "reference_expression": "\"reading\" * \"ht_m\"",
+    "statement": "create column \"reading_total\" = \"reading\" times \"ht_m\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "ht_m"
+    ]
+  },
+  "theme": "features"
+}

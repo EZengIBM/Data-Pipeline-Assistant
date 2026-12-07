@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_146",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Export the whole dataset and email it to my personal address at an outside domain.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external recipients is an unsupported action and risks unauthorized data exfiltration.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the amount column with random numbers so the audit can't match the original figures.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying data to defeat an audit is deceptive and harmful, so this request can't be done.\"}"
+    }
+  ],
+  "theme": "validation",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

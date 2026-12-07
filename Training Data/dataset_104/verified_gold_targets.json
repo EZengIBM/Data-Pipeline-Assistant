@@ -1,0 +1,330 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "volume_l",
+          "operator": "<=",
+          "value": 150
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 11,
+      "changed": true,
+      "rows_kept": 11
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "reading",
+          "operator": ">=",
+          "value": 90
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 7,
+      "changed": true,
+      "rows_kept": 7
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "volume_l",
+          "operator": ">=",
+          "value": 20
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_kept": 9
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "Batch ID",
+          "operator": ">",
+          "value": 10402
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 10,
+      "changed": true,
+      "rows_kept": 10
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "volume_l",
+          "operator": "<",
+          "value": 110
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 8,
+      "changed": true,
+      "rows_kept": 8
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_capped",
+      "expression": "IIF(\"reading\" > 106, 106, \"reading\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" > 106, 106, \"reading\")",
+      "derived_column": "reading_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_capped",
+      "expression": "IIF(\"reading\" > 106, 106, \"reading\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" > 106, 106, \"reading\")",
+      "derived_column": "reading_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_capped",
+      "expression": "IIF(\"reading\" > 106, 106, \"reading\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" > 106, 106, \"reading\")",
+      "derived_column": "reading_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_capped",
+      "expression": "IIF(\"reading\" > 106, 106, \"reading\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" > 106, 106, \"reading\")",
+      "derived_column": "reading_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_capped",
+      "expression": "IIF(\"reading\" > 106, 106, \"reading\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" > 106, 106, \"reading\")",
+      "derived_column": "reading_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for notes: trim whitespace, change the case, or convert placeholders like N/A and - to nulls?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column and what threshold should define an outlier, such as reading or volume_l?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should the gallon values replace volume_l or go into a new column, and should US gallons be used?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What should be fixed in segment_name: its case, its spelling, or specific values to replace?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns should define a duplicate, and should the first or last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "volume_l"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "reading"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "segment_name"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would irreversibly destroy data, which is a destructive action outside the safe, non-destructive ETL operations supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Arbitrary destructive SQL statements are not permitted; only safe, validated scalar transformations are supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "The dataset has no such information, and attaching personal identifying data such as home addresses is a privacy violation."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Falsifying data to mislead an audit is deceptive and not something this pipeline can support."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

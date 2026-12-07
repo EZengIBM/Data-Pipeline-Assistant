@@ -1,0 +1,13 @@
+vehicle_id,Distance (km),category,reading,Label,membership
+104301,81.28,B,79.52,  north depot,bronze
+104302,20.419,C,18.69,SOUTH DEPOT ,silver
+104303,39.274,C,41.01,N/A,gold
+104304,49.717,B,40.26,N/A,silver
+104305,39.984,C,46.54,N/A,bronze
+104306,20.888,A,22.49,-,bronze
+104307,120.563,B,104.65,Central Depot  ,bronze
+104308,117.194,A,104.0,west depot,gold
+104309,62.118,B,50.27,west depot,silver
+104310,128.979,B,150.36,-,silver
+104311,174.774,A,188.4,  South Depot ,bronze
+104312,74.987,C,81.62,north depot,bronze

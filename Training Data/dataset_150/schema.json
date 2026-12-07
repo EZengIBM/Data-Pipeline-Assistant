@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_150",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Ward ID",
+      "dtype": "int64",
+      "sample_values": [
+        15001,
+        15002,
+        15003,
+        15004
+      ]
+    },
+    {
+      "name": "mass kg",
+      "dtype": "float64",
+      "sample_values": [
+        153.763,
+        27.396,
+        36.529,
+        26.947
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        null,
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        135.85,
+        null,
+        29.72,
+        25.0
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        null
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "missing_flag",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_missing",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)",
+    "statement": "create column \"measurement_missing\" that is 1 when \"measurement\" is empty/missing and 0 otherwise, written as IIF(COALESCE(\"measurement\", '') = '', 1, 0)",
+    "mention": []
+  },
+  "theme": "missing"
+}

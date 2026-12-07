@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_164",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "record_id",
+      "dtype": "int64",
+      "sample_values": [
+        16401,
+        16402,
+        16403,
+        16404
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        139.04,
+        134.344,
+        118.519,
+        74.509
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        null,
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        114.16,
+        null,
+        141.04,
+        89.31
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        null
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "missing_flag",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_missing",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(COALESCE(\"amount\", '') = '', 1, 0)",
+    "statement": "create column \"amount_missing\" that is 1 when \"amount\" is empty/missing and 0 otherwise, written as IIF(COALESCE(\"amount\", '') = '', 1, 0)",
+    "mention": []
+  },
+  "theme": "missing"
+}

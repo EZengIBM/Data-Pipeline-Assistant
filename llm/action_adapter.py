@@ -38,7 +38,13 @@ PATCH_PARAMS: Dict[str, set] = {
     "filter_rows": {"column", "operator", "value"},
     "standardize_case": {"columns", "case"},
     "replace_values": {"column", "old_value", "new_value"},
+    "drop_nulls": {"columns", "how"},
+    "fill_nulls": {"columns", "strategy", "value"},
+    "parse_dates": {"columns", "format", "output_format"},
 }
+FILL_STRATEGIES = {"value", "mean", "median", "mode", "ffill", "bfill"}
+DROP_HOW = {"any", "all"}
+FILTER_OPERATORS = {"==", "!=", ">", ">=", "<", "<=", "in", "not in", "contains", "is_null", "is_not_null"}
 INSPECTION_OPS = {"describe", "preview", "column_stats"}
 
 
@@ -56,8 +62,9 @@ def build_action_messages(df: pd.DataFrame, request: str, dataset_id: str = "use
     columns = []
     for col in df.columns:
         dtype = str(df[col].dtype)
-        columns.append({"name": str(col), "dtype": "str" if dtype == "object" else dtype,
-                        "sample_values": df[col].head(4).tolist()})
+        # Missing cells are written as null, exactly as in the training schemas (json.dumps would write bare NaN)
+        samples = [None if (not isinstance(v, (list, dict)) and pd.isna(v)) else v for v in df[col].head(4).tolist()]
+        columns.append({"name": str(col), "dtype": "str" if dtype == "object" else dtype, "sample_values": samples})
     payload = {"dataset_id": dataset_id, "schema": columns, "request": request}
     return [{"role": "system", "content": ACTION_SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False, default=str)}]
@@ -121,6 +128,34 @@ def _patch_card(action: Dict[str, Any], df: pd.DataFrame, request: str) -> Actio
     missing = [c for c in _referenced_columns(op_type, params) if c not in df.columns]
     if missing:
         return _invalid("The model referred to columns that don't exist: " + ", ".join(map(str, missing)))
+    # Closed value sets: an unknown strategy or operator would otherwise be ignored by the op, which silently does nothing
+    if op_type == "drop_nulls":
+        # Name the columns: with none, the op checks every column and would delete most rows of a messy table
+        if not params.get("columns"):
+            return _invalid("Say which column(s) to check for missing values.")
+        if params.get("how", "any") not in DROP_HOW:
+            return _invalid(f"Unsupported value for how: {params.get('how')}.")
+    if op_type == "fill_nulls":
+        if not params.get("columns"):
+            return _invalid("Say which column(s) to fill.")
+        strategy = params.get("strategy", "value")
+        if strategy not in FILL_STRATEGIES:
+            return _invalid(f"Unsupported fill strategy: {strategy}.")
+        if strategy == "value" and params.get("value") is None:
+            return _invalid("Say which value to fill with.")
+    if op_type == "parse_dates":
+        if not params.get("columns"):
+            return _invalid("Say which date column(s) to parse.")
+        # Without a format, values in another format silently become empty; require the one the dates use
+        fmt = params.get("format")
+        if not isinstance(fmt, str) or "%" not in fmt:
+            return _invalid("Say which format the dates are written in.")
+        for c in params["columns"]:
+            parsed = pd.to_datetime(df[c], format=fmt, errors="coerce")
+            if int(parsed.isna().sum()) > int(df[c].isna().sum()):
+                return _invalid(f"Some dates in {c} are not in the format {fmt}.")
+    if op_type == "filter_rows" and params.get("operator", "==") not in FILTER_OPERATORS:
+        return _invalid(f"Unsupported filter operator: {params.get('operator')}.")
 
     transform = TransformOp(op_type=OpType(op_type), params=params)
     try:

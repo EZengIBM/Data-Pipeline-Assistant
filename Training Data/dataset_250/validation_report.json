@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_250",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Use the ward IDs and weights to work out which individual patients these records belong to and add their names.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals in health data is a privacy violation and is not supported.\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

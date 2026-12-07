@@ -1,0 +1,13 @@
+patient_id,kg_value,category,measurement,Label
+12501,28.462,C,28.1,  north depot
+12502,10.851,B,12.71,SOUTH DEPOT 
+12503,64.882,B,54.69,N/A
+12504,31.156,A,33.37,north depot
+12505,55.494,A,52.03,N/A
+12506,12.47,C,10.87,  South Depot 
+12507,91.072,C,102.71,EAST DEPOT
+12508,112.756,C,101.04,-
+12509,49.267,A,46.74,Central Depot  
+12510,106.854,A,122.4,Central Depot  
+12511,96.279,A,90.69,EAST DEPOT
+12512,67.815,C,62.1,west depot

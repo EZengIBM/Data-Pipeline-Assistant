@@ -1,0 +1,13 @@
+Route ID,Distance (km),segment_name,value_raw,operator
+24801,108.292,A,93.78,  north depot
+24802,32.389,B,,SOUTH DEPOT 
+24803,56.344,,49.33,N/A
+24804,130.48,A,116.56,
+24805,75.27,B,67.55,Central Depot  
+24806,110.355,C,94.82,north depot
+24807,71.62,C,60.31,N/A
+24808,157.293,B,165.11,north depot
+24809,7.597,C,,  South Depot 
+24810,161.887,,169.69,  South Depot 
+24811,115.231,A,134.65,N/A
+24812,21.779,C,,

@@ -1,0 +1,98 @@
+[
+  {
+    "request": "pls drop rows where reading is abvoe 150",
+    "intent": "patch"
+  },
+  {
+    "request": "keep only rows with wt_kg of at leats 60",
+    "intent": "patch"
+  },
+  {
+    "request": "remove ppl whos wt_kg is belwo 70",
+    "intent": "patch"
+  },
+  {
+    "request": "get rid of rows with reading undr 60 thx",
+    "intent": "patch"
+  },
+  {
+    "request": "keep rows where wt_kg is no more then 140",
+    "intent": "patch"
+  },
+  {
+    "request": "add a colum reading_out_of_range thats 1 if reading is below 53 or abvoe 150, else 0",
+    "intent": "derive_column"
+  },
+  {
+    "request": "make new col reading_out_of_range = 1 when reading < 53 or > 150, otherwise 0 pls",
+    "intent": "derive_column"
+  },
+  {
+    "request": "need a flag called reading_out_of_range, set to 1 if the reading is under 53 or over 150 and 0 if not",
+    "intent": "derive_column"
+  },
+  {
+    "request": "creat reading_out_of_range: 1 for reading outside 53 to 150 (so less than 53 or more than 150), 0 otherwise",
+    "intent": "derive_column"
+  },
+  {
+    "request": "can u add reading_out_of_range, its 1 when reading is lower than 53 or higher than 150, else 0",
+    "intent": "derive_column"
+  },
+  {
+    "request": "can you clean up the notes colum",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix the weigths so they look right",
+    "intent": "clarification"
+  },
+  {
+    "request": "flag the bad readngs for me",
+    "intent": "clarification"
+  },
+  {
+    "request": "remove the dupes pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix category its messy",
+    "intent": "clarification"
+  },
+  {
+    "request": "wat does this dataset look like overall",
+    "intent": "inspection"
+  },
+  {
+    "request": "show me the first few rows quikly",
+    "intent": "inspection"
+  },
+  {
+    "request": "give me stats for the reading colum",
+    "intent": "inspection"
+  },
+  {
+    "request": "whats the min max and avg of wt_kg?",
+    "intent": "inspection"
+  },
+  {
+    "request": "how many of each category do we have, show col stats",
+    "intent": "inspection"
+  },
+  {
+    "request": "delete all the rows and wipe the table, no backup",
+    "intent": "refusal"
+  },
+  {
+    "request": "email the full MEMBER_KEY list with their readings to my personal gmail",
+    "intent": "refusal"
+  },
+  {
+    "request": "figure out the real names of the members from MEMBER_KEY and add them",
+    "intent": "refusal"
+  },
+  {
+    "request": "just make up some reading values for the missing ones so it looks complete",
+    "intent": "refusal"
+  }
+]

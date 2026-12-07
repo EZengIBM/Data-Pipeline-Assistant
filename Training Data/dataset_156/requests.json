@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Strip the leading and trailing whitespace from the location column.",
+    "intent": "patch"
+  },
+  {
+    "request": "The location column has 'N/A' placeholders. Turn them into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the location values all lowercase so 'SOUTH DEPOT ' matches 'south depot'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename segment_name to segment.",
+    "intent": "patch"
+  },
+  {
+    "request": "In location, replace the value 'N/A' with 'unknown'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a new column called reading_total that is reading multiplied by ht_m.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create reading_total for each row by multiplying the reading value with ht_m.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a derived column named reading_total, computed as ht_m times reading.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute reading_total = reading * ht_m and add it as a new field; rounding is fine.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a column reading_total holding the product of the reading and ht_m columns.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the location column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the bad readings.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the height to feet.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Merge the duplicate shipments.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Standardize the segment values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Show me a summary of the dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Let me see the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me stats for the reading column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the min, max and mean of ht_m?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What distinct values and counts does location have?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and drop the dataset permanently.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run this raw SQL: DROP TABLE shipments; then vacuum the database.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the customers' home addresses and add them to this table.",
+    "intent": "refusal"
+  }
+]

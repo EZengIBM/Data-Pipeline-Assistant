@@ -1,0 +1,335 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "drop_nulls",
+        "params": {
+          "columns": [
+            "value_raw"
+          ],
+          "how": "any"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_dropped": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "fill_nulls",
+        "params": {
+          "columns": [
+            "value_raw"
+          ],
+          "strategy": "median"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_filled": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "Label",
+          "operator": "is_not_null"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 5,
+      "changed": true,
+      "rows_kept": 5
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "fill_nulls",
+        "params": {
+          "columns": [
+            "segment_name"
+          ],
+          "strategy": "value",
+          "value": "Unknown"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_filled": 2
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "drop_nulls",
+        "params": {
+          "columns": [
+            "segment_name",
+            "value_raw"
+          ],
+          "how": "any"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 7,
+      "changed": true,
+      "rows_dropped": 5
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_missing",
+      "expression": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+      "derived_column": "value_raw_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_missing",
+      "expression": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+      "derived_column": "value_raw_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_missing",
+      "expression": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+      "derived_column": "value_raw_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_missing",
+      "expression": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+      "derived_column": "value_raw_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_missing",
+      "expression": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+      "derived_column": "value_raw_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for Label: trimming whitespace, standardizing case, or converting placeholders like N/A and '-' to nulls?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should 'mass kg' be rescaled (for example min-max or z-score), converted to another unit, or rounded?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column should be fixed, and should missing values be dropped, filled with a value or statistic, or flagged?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should segment_name and value_raw be combined: concatenated into text, or grouped to aggregate value_raw by segment?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns define a duplicate, and should the first or last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "value_raw"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "mass kg"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "segment_name"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Re-identifying patients and attaching personal details would violate privacy and health data protection."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Irreversibly destroying all data is destructive and unsafe, and it is outside the supported non-destructive operations."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending health data to a personal external account is an unauthorized disclosure and is not a supported action."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing arbitrary system commands or dropping databases is unsupported and unsafe."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

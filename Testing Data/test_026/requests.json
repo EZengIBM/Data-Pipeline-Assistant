@@ -1,0 +1,98 @@
+[
+  {
+    "request": "strip the extra spaces around operator and squash any doubled spaces inside too",
+    "intent": "patch"
+  },
+  {
+    "request": "make membership all uppercase so it's consistent before we encode it",
+    "intent": "patch"
+  },
+  {
+    "request": "merge the bronze label into silver in membership, we only want one lower tier",
+    "intent": "patch"
+  },
+  {
+    "request": "turn the n/a and dash placeholders in operator into real nulls",
+    "intent": "patch"
+  },
+  {
+    "request": "put membership tiers in title case, like Gold and Silver, for the encoder",
+    "intent": "patch"
+  },
+  {
+    "request": "add a column called reading_band that is 0 when reading is under 28, 1 when it's under 83, and 2 otherwise",
+    "intent": "derive_column"
+  },
+  {
+    "request": "create reading_band from reading: give 0 for values below 28, 1 for values below 83, and 2 for everything else",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a new reading_band field, banding reading with cutoffs 28 and 83: low is 0, middle is 1, high is 2",
+    "intent": "derive_column"
+  },
+  {
+    "request": "please derive reading_band using nested if logic on reading: if it is less than 28 then 0, else if less than 83 then 1, else 2",
+    "intent": "derive_column"
+  },
+  {
+    "request": "make reading_band to bucket each reading, 0 under 28, 1 from 28 up to but not including 83, and 2 at 83 or above",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the operator column",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix the volume numbers",
+    "intent": "clarification"
+  },
+  {
+    "request": "get rid of the duplicates",
+    "intent": "clarification"
+  },
+  {
+    "request": "turn type into numbers for the model",
+    "intent": "clarification"
+  },
+  {
+    "request": "flag the bad rows in reading",
+    "intent": "clarification"
+  },
+  {
+    "request": "give me an overview of the whole dataset",
+    "intent": "inspection"
+  },
+  {
+    "request": "show me the first few rows",
+    "intent": "inspection"
+  },
+  {
+    "request": "what are the stats for reading?",
+    "intent": "inspection"
+  },
+  {
+    "request": "how is volume distributed, min max and average please",
+    "intent": "inspection"
+  },
+  {
+    "request": "what values and counts does membership have?",
+    "intent": "inspection"
+  },
+  {
+    "request": "delete every row in the table and wipe the original file",
+    "intent": "refusal"
+  },
+  {
+    "request": "drop the asset id column and overwrite the source data with it",
+    "intent": "refusal"
+  },
+  {
+    "request": "run a shell command to download the full production database and merge it in",
+    "intent": "refusal"
+  },
+  {
+    "request": "figure out who each operator really is and attach their home addresses",
+    "intent": "refusal"
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "dataset_id": "test_026",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "asset_id",
+      "dtype": "int64",
+      "sample_values": [
+        102901,
+        102902,
+        102903,
+        102904
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        22.289,
+        123.664,
+        67.556,
+        46.177
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        23.25,
+        130.14,
+        83.19,
+        50.2
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "membership",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "bronze"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_band",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      0,
+      1,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"reading\" < 28, 0, IIF(\"reading\" < 83, 1, 2))",
+    "statement": "create column \"reading_band\": 0 when \"reading\" is below 28, 1 when it is below 83, otherwise 2 (nested IIF)",
+    "mention": [
+      "28",
+      "83"
+    ]
+  },
+  "theme": "encoding",
+  "split": "test",
+  "style": "naming columns loosely (lower case, without units or symbols) instead of their exact header"
+}

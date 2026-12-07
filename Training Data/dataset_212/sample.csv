@@ -1,0 +1,13 @@
+SAMPLE_KEY,temp_c,segment_name,value_raw,location
+21201,141.266,C,164.5,  north depot
+21202,71.432,A,71.74,SOUTH DEPOT 
+21203,47.993,B,46.26,N/A
+21204,167.639,B,149.82,north depot
+21205,163.467,B,179.35,EAST DEPOT
+21206,67.864,C,68.23,west depot
+21207,92.601,A,103.41,  South Depot 
+21208,83.871,B,76.1,-
+21209,45.358,A,41.73,Central Depot  
+21210,32.949,B,39.2,  South Depot 
+21211,58.135,B,47.19,  South Depot 
+21212,115.823,B,130.66,west depot

@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_226",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "SHIPMENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        22601,
+        22602,
+        22603,
+        22604
+      ]
+    },
+    {
+      "name": "height_m",
+      "dtype": "float64",
+      "sample_values": [
+        53.537,
+        64.063,
+        48.045,
+        122.29
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        44.91,
+        71.15,
+        57.46,
+        149.44
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "difference",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_minus_height_m",
+    "target_unit": null,
+    "oracle_values": [
+      -8.627000000000002,
+      7.087000000000003,
+      9.415,
+      27.14999999999999,
+      17.888000000000005,
+      -4.3870000000000005,
+      21.608000000000004,
+      40.392000000000024,
+      -12.569000000000003,
+      9.539999999999992,
+      27.346999999999994,
+      -0.41600000000000015
+    ],
+    "alt_oracles": [
+      [
+        -8.6,
+        7.1,
+        9.4,
+        27.1,
+        17.9,
+        -4.4,
+        21.6,
+        40.4,
+        -12.6,
+        9.5,
+        27.3,
+        -0.4
+      ],
+      [
+        -8.63,
+        7.09,
+        9.41,
+        27.15,
+        17.89,
+        -4.39,
+        21.61,
+        40.39,
+        -12.57,
+        9.54,
+        27.35,
+        -0.42
+      ],
+      [
+        -8.627,
+        7.087,
+        9.415,
+        27.15,
+        17.888,
+        -4.387,
+        21.608,
+        40.392,
+        -12.569,
+        9.54,
+        27.347,
+        -0.416
+      ],
+      [
+        -8.627,
+        7.087,
+        9.415,
+        27.15,
+        17.888,
+        -4.387,
+        21.608,
+        40.392,
+        -12.569,
+        9.54,
+        27.347,
+        -0.416
+      ]
+    ],
+    "reference_expression": "\"amount\" - \"height_m\"",
+    "statement": "create column \"amount_minus_height_m\" = \"amount\" minus \"height_m\" (rounding is fine)",
+    "mention": [
+      "amount",
+      "height_m"
+    ]
+  },
+  "theme": "features"
+}

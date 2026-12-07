@@ -1,0 +1,17 @@
+WARD_KEY,Weight (kg),segment_name,measurement,operator
+23501,93.47,A,87.13,  north depot
+23502,47.215,C,46.65,SOUTH DEPOT 
+23503,56.586,A,65.02,N/A
+23504,79.605,B,82.87,  South Depot 
+23505,53.756,B,50.93,EAST DEPOT
+23506,82.237,B,73.14,N/A
+23507,25.182,A,20.87,  South Depot 
+23508,7.79,C,9.08,-
+23509,175.473,C,146.29,-
+23510,45.317,B,54.62,west depot
+23511,135.561,A,127.43,north depot
+23512,71.885,B,78.6,  South Depot 
+23501,93.47,A,87.13,  north depot
+23506,82.237,B,73.14,N/A
+23510,45.317,B,54.62,west depot
+23503,56.586,A,66.02,N/A

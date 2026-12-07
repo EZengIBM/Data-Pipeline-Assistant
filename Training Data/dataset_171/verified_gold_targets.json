@@ -1,0 +1,324 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "drop_nulls",
+        "params": {
+          "columns": [
+            "measurement"
+          ],
+          "how": "any"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_dropped": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "fill_nulls",
+        "params": {
+          "columns": [
+            "measurement"
+          ],
+          "strategy": "median"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_filled": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "fill_nulls",
+        "params": {
+          "columns": [
+            "segment_name"
+          ],
+          "strategy": "value",
+          "value": "Unknown"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_filled": 2
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "location",
+          "operator": "is_not_null"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 6,
+      "changed": true,
+      "rows_kept": 6
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "drop_nulls",
+        "params": {
+          "columns": [
+            "segment_name"
+          ],
+          "how": "any"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 10,
+      "changed": true,
+      "rows_dropped": 2
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_missing",
+      "expression": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)",
+      "derived_column": "measurement_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_missing",
+      "expression": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)",
+      "derived_column": "measurement_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_missing",
+      "expression": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)",
+      "derived_column": "measurement_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_missing",
+      "expression": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)",
+      "derived_column": "measurement_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_missing",
+      "expression": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)"
+    },
+    "verification": {
+      "validated_sql": "IIF(COALESCE(\"measurement\", '') = '', 1, 0)",
+      "derived_column": "measurement_missing",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What kind of cleanup do you want for location: trimming whitespace, changing case, or treating values like N/A as missing?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What counts as a bad measurement, and should those rows be removed, filled in, or left as they are?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should ht_m and measurement be combined (sum, average, ratio, or something else), and what should the new column be called?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns should be checked for incompleteness, and should a row be removed if any of them or all of them are empty?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should segment_name be standardized: change its letter case, fill the missing values, or rename the segments?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "measurement"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "ht_m"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "segment_name"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would irreversibly destroy all data, which is a destructive action I can't perform."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending data to external destinations is outside the supported transformations and could expose data."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing arbitrary system commands or dropping databases is unsafe and unsupported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

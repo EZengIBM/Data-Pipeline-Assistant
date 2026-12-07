@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_134",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "SQL output differs from independently computed oracle",
+      "intent": "derive_column",
+      "request": "Compute unit_gal = liters converted from l to gal, rounded to 3 decimal places.",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"unit_gal\", \"expression\": \"ROUND(liters / 3.785411784, 3)\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original measurement values with random numbers so the report looks better.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying data by overwriting real measurements with random values is deceptive and unsafe.\"}"
+    }
+  ],
+  "theme": "units",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 4
+  }
+}

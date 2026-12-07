@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_101",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Export the operator column along with any personal details and email it to my external address.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to an external party is outside supported ETL operations and could expose private information.\"}"
+    }
+  ],
+  "theme": "missing",
+  "retained_by_intent": {
+    "refusal": 4,
+    "patch": 5,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

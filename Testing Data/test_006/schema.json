@@ -1,0 +1,102 @@
+{
+  "dataset_id": "test_006",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Batch ID",
+      "dtype": "int64",
+      "sample_values": [
+        100901,
+        100902,
+        100903,
+        100904
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        178.933,
+        78.043,
+        108.04,
+        150.924
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "Amount (GBP)",
+      "dtype": "float64",
+      "sample_values": [
+        202.35,
+        72.1,
+        112.08,
+        164.95
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "Amount (GBP)",
+    "source_unit": null,
+    "target_column": "Price (USD)",
+    "target_unit": null,
+    "oracle_values": [
+      256.98449999999997,
+      91.567,
+      142.3416,
+      209.48649999999998,
+      24.4856,
+      144.97050000000002,
+      25.019,
+      153.6954,
+      49.8983,
+      52.514500000000005,
+      184.56910000000002,
+      65.0367
+    ],
+    "alt_oracles": [
+      [
+        256.98,
+        91.57,
+        142.34,
+        209.49,
+        24.49,
+        144.97,
+        25.02,
+        153.7,
+        49.9,
+        52.51,
+        184.57,
+        65.04
+      ]
+    ],
+    "reference_expression": "\"Amount (GBP)\" * 1.27",
+    "statement": "create column \"Price (USD)\" = \"Amount (GBP)\" converted from GBP to USD at the fixed rate 1.27 (1 GBP = 1.27 USD); rounding to 2 decimals is fine",
+    "mention": [
+      "1.27"
+    ]
+  },
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes"
+}

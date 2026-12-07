@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_219",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "RECORD_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        21901,
+        21902,
+        21903,
+        21904
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        103.207,
+        10.339,
+        64.931,
+        95.738
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        123.77,
+        11.81,
+        73.61,
+        86.29
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "ratio",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_per_liters",
+    "target_unit": null,
+    "oracle_values": [
+      1.1992403616033795,
+      1.142276815939646,
+      1.133664967426961,
+      0.9013140027993065,
+      1.1152376255932936,
+      0.8660921898509096,
+      0.9895457822638789,
+      1.0412863537472805,
+      1.1434897040863643,
+      0.9041586659278065,
+      1.1226415094339621,
+      1.0312640966029356
+    ],
+    "alt_oracles": [
+      [
+        1.2,
+        1.1,
+        1.1,
+        0.9,
+        1.1,
+        0.9,
+        1.0,
+        1.0,
+        1.1,
+        0.9,
+        1.1,
+        1.0
+      ],
+      [
+        1.2,
+        1.14,
+        1.13,
+        0.9,
+        1.12,
+        0.87,
+        0.99,
+        1.04,
+        1.14,
+        0.9,
+        1.12,
+        1.03
+      ],
+      [
+        1.199,
+        1.142,
+        1.134,
+        0.901,
+        1.115,
+        0.866,
+        0.99,
+        1.041,
+        1.143,
+        0.904,
+        1.123,
+        1.031
+      ],
+      [
+        1.1992,
+        1.1423,
+        1.1337,
+        0.9013,
+        1.1152,
+        0.8661,
+        0.9895,
+        1.0413,
+        1.1435,
+        0.9042,
+        1.1226,
+        1.0313
+      ]
+    ],
+    "reference_expression": "\"value_raw\" / NULLIF(\"liters\", 0)",
+    "statement": "create column \"value_raw_per_liters\" = \"value_raw\" divided by \"liters\" (rounding is fine)",
+    "mention": [
+      "value_raw",
+      "liters"
+    ]
+  },
+  "theme": "features"
+}

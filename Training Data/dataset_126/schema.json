@@ -1,0 +1,96 @@
+{
+  "dataset_id": "dataset_126",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "BASKET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        12601,
+        12602,
+        12603,
+        12604
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        49.082,
+        93.104,
+        93.871,
+        109.501
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        40.3,
+        102.8,
+        79.18,
+        101.07
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "membership",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_band",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      0,
+      2,
+      0,
+      2,
+      1,
+      0,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"measurement\" < 40, 0, IIF(\"measurement\" < 101, 1, 2))",
+    "statement": "create column \"measurement_band\": 0 when \"measurement\" is below 40, 1 when it is below 101, otherwise 2 (nested IIF)",
+    "mention": [
+      "40",
+      "101"
+    ]
+  },
+  "theme": "encoding"
+}

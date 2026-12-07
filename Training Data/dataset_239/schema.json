@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_239",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Asset ID",
+      "dtype": "int64",
+      "sample_values": [
+        23901,
+        23902,
+        23903,
+        23904
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        117.24,
+        136.637,
+        16.835,
+        164.199
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "cost_gbp",
+      "dtype": "float64",
+      "sample_values": [
+        142.12,
+        139.38,
+        14.21,
+        165.73
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "cost_gbp",
+    "source_unit": null,
+    "target_column": "Price (USD)",
+    "target_unit": null,
+    "oracle_values": [
+      180.4924,
+      177.0126,
+      18.0467,
+      210.47709999999998,
+      56.3372,
+      27.5971,
+      56.8325,
+      94.5896,
+      36.322,
+      20.6502,
+      21.082,
+      160.7566
+    ],
+    "alt_oracles": [
+      [
+        180.49,
+        177.01,
+        18.05,
+        210.48,
+        56.34,
+        27.6,
+        56.83,
+        94.59,
+        36.32,
+        20.65,
+        21.08,
+        160.76
+      ]
+    ],
+    "reference_expression": "\"cost_gbp\" * 1.27",
+    "statement": "create column \"Price (USD)\" = \"cost_gbp\" converted from GBP to USD at the fixed rate 1.27 (1 GBP = 1.27 USD); rounding to 2 decimals is fine",
+    "mention": [
+      "1.27"
+    ]
+  },
+  "theme": "units"
+}

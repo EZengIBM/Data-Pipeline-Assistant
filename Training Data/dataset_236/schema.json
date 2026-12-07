@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_236",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Shipment ID",
+      "dtype": "int64",
+      "sample_values": [
+        23601,
+        23602,
+        23603,
+        23604
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        48.636,
+        70.258,
+        31.69,
+        112.902
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        54.29,
+        80.49,
+        35.39,
+        101.19
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "date_raw",
+      "dtype": "str",
+      "sample_values": [
+        "12.11.2023",
+        "21.10.2022",
+        "01.04.2023",
+        "21.09.2024"
+      ]
+    },
+    {
+      "name": "total_raw",
+      "dtype": "str",
+      "sample_values": [
+        "209.50",
+        "$454.11",
+        "$760.57",
+        "$3,799.16"
+      ]
+    },
+    {
+      "name": "order_status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "meters",
+    "source_unit": "m",
+    "target_column": "shipment_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      159.566929,
+      230.505249,
+      103.969816,
+      370.413386,
+      493.648294,
+      261.309055,
+      309.983596,
+      416.305774,
+      486.062992,
+      395.144357,
+      370.137795,
+      125.085302
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"meters\" * 3.280839895",
+    "statement": "derive shipment_ft from meters (m to ft)",
+    "mention": []
+  },
+  "theme": "structural"
+}

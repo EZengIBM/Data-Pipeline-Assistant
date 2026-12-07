@@ -1,0 +1,13 @@
+STATION_KEY,Temp (C),category,amount,location
+20201,29.106,C,36.17,  north depot
+20202,31.614,A,37.56,SOUTH DEPOT 
+20203,63.997,A,69.71,N/A
+20204,147.454,C,142.54,-
+20205,86.288,C,95.99,Central Depot  
+20206,96.378,A,115.02,north depot
+20207,151.437,A,158.26,N/A
+20208,67.904,B,75.77,-
+20209,71.104,C,85.34,-
+20210,115.06,C,135.33,west depot
+20211,63.769,C,53.61,west depot
+20212,7.172,B,7.14,  South Depot 

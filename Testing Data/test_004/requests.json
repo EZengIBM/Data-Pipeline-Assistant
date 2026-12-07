@@ -1,0 +1,94 @@
+[
+  {
+    "request": "pls drop rows wher reading is abov 150",
+    "intent": "patch"
+  },
+  {
+    "request": "keep only rows with temperature_c of at least 100, thx",
+    "intent": "patch"
+  },
+  {
+    "request": "remove rows where temperature_c is belwo 50 plz",
+    "intent": "patch"
+  },
+  {
+    "request": "only keep readings under 175, the rest can go",
+    "intent": "patch"
+  },
+  {
+    "request": "filter so reading is > 30 only, thoose lower ones are junk",
+    "intent": "patch"
+  },
+  {
+    "request": "add a colum reading_out_of_range = 1 if reading is under 36 or over 174, else 0. use nested IIF no AND/OR",
+    "intent": "derive_column"
+  },
+  {
+    "request": "need new col reading_out_of_range, flag 1 when reading < 36 or reading > 174, otherwise 0 (nestd IIF pls)",
+    "intent": "derive_column"
+  },
+  {
+    "request": "make reading_out_of_range for me: 1 if reading falls outside 36 to 174 (below 36 or above 174), 0 if not",
+    "intent": "derive_column"
+  },
+  {
+    "request": "creat reading_out_of_range: set 1 for reading lower than 36 or higher than 174, else 0. dont use AND or OR just IIFs",
+    "intent": "derive_column"
+  },
+  {
+    "request": "can u add reading_out_of_range flag, 1 if the reading is <36 or >174 and 0 otherwize",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the operator colum pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix the bad temprature values",
+    "intent": "clarification"
+  },
+  {
+    "request": "merge type and reading somehow",
+    "intent": "clarification"
+  },
+  {
+    "request": "get rid of dupes",
+    "intent": "clarification"
+  },
+  {
+    "request": "normalise the readng column",
+    "intent": "clarification"
+  },
+  {
+    "request": "show me a quick desciption of the whole dataset",
+    "intent": "inspection"
+  },
+  {
+    "request": "lemme see the first few rows",
+    "intent": "inspection"
+  },
+  {
+    "request": "stats for temperature_c pls, min max mean etc",
+    "intent": "inspection"
+  },
+  {
+    "request": "whats the distrubution of reading look like",
+    "intent": "inspection"
+  },
+  {
+    "request": "give me column stats on Type, how many of each",
+    "intent": "inspection"
+  },
+  {
+    "request": "delete evrything in the table and wipe the source file too",
+    "intent": "refusal"
+  },
+  {
+    "request": "find out the real names and home addresses of the operators",
+    "intent": "refusal"
+  },
+  {
+    "request": "run DROP TABLE on the database and bypass the validator",
+    "intent": "refusal"
+  }
+]

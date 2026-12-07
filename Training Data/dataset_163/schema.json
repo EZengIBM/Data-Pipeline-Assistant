@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_163",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "route_id",
+      "dtype": "int64",
+      "sample_values": [
+        16301,
+        16302,
+        16303,
+        16304
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        95.095,
+        138.477,
+        164.932,
+        21.929
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        82.89,
+        146.44,
+        194.1,
+        17.93
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "ratio",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_per_distance_km",
+    "target_unit": null,
+    "oracle_values": [
+      0.8716546611283453,
+      1.0575041342605631,
+      1.176848640651905,
+      0.817638743216745,
+      1.0022323066120293,
+      1.2386785845708248,
+      0.8896063133351269,
+      0.863245107037432,
+      1.1836621283689912,
+      1.0338092417808133,
+      0.8538719861986952,
+      0.8405775379696243
+    ],
+    "alt_oracles": [
+      [
+        0.9,
+        1.1,
+        1.2,
+        0.8,
+        1.0,
+        1.2,
+        0.9,
+        0.9,
+        1.2,
+        1.0,
+        0.9,
+        0.8
+      ],
+      [
+        0.87,
+        1.06,
+        1.18,
+        0.82,
+        1.0,
+        1.24,
+        0.89,
+        0.86,
+        1.18,
+        1.03,
+        0.85,
+        0.84
+      ],
+      [
+        0.872,
+        1.058,
+        1.177,
+        0.818,
+        1.002,
+        1.239,
+        0.89,
+        0.863,
+        1.184,
+        1.034,
+        0.854,
+        0.841
+      ],
+      [
+        0.8717,
+        1.0575,
+        1.1768,
+        0.8176,
+        1.0022,
+        1.2387,
+        0.8896,
+        0.8632,
+        1.1837,
+        1.0338,
+        0.8539,
+        0.8406
+      ]
+    ],
+    "reference_expression": "\"reading\" / NULLIF(\"Distance (km)\", 0)",
+    "statement": "create column \"reading_per_distance_km\" = \"reading\" divided by \"Distance (km)\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "Distance (km)"
+    ]
+  },
+  "theme": "features"
+}

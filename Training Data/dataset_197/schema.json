@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_197",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "site_id",
+      "dtype": "int64",
+      "sample_values": [
+        19701,
+        19702,
+        19703,
+        19704
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        137.044,
+        32.758,
+        95.262,
+        150.624
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "Amount (USD)",
+      "dtype": "float64",
+      "sample_values": [
+        160.03,
+        29.47,
+        102.17,
+        159.65
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "Amount (USD)",
+    "source_unit": null,
+    "target_column": "price_eur",
+    "target_unit": null,
+    "oracle_values": [
+      147.2276,
+      27.1124,
+      93.99640000000001,
+      146.87800000000001,
+      54.5192,
+      90.666,
+      91.6412,
+      136.95120000000003,
+      73.646,
+      15.023599999999998,
+      14.2968,
+      103.638
+    ],
+    "alt_oracles": [
+      [
+        147.23,
+        27.11,
+        94.0,
+        146.88,
+        54.52,
+        90.67,
+        91.64,
+        136.95,
+        73.65,
+        15.02,
+        14.3,
+        103.64
+      ]
+    ],
+    "reference_expression": "\"Amount (USD)\" * 0.92",
+    "statement": "create column \"price_eur\" = \"Amount (USD)\" converted from USD to EUR at the fixed rate 0.92 (1 USD = 0.92 EUR); rounding to 2 decimals is fine",
+    "mention": [
+      "0.92"
+    ]
+  },
+  "theme": "units"
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "measurement",
+          "operator": "<=",
+          "value": 175
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 11,
+      "changed": true,
+      "rows_kept": 11
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "ht_m",
+          "operator": ">=",
+          "value": 40
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_kept": 9
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "ht_m",
+          "operator": ">=",
+          "value": 100
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 6,
+      "changed": true,
+      "rows_kept": 6
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "measurement",
+          "operator": ">=",
+          "value": 30
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 10,
+      "changed": true,
+      "rows_kept": 10
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "ht_m",
+          "operator": "<=",
+          "value": 150
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 10,
+      "changed": true,
+      "rows_kept": 10
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_capped",
+      "expression": "IIF(\"measurement\" > 157, 157, \"measurement\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"measurement\" > 157, 157, \"measurement\")",
+      "derived_column": "measurement_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_capped",
+      "expression": "IIF(\"measurement\" > 157, 157, \"measurement\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"measurement\" > 157, 157, \"measurement\")",
+      "derived_column": "measurement_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_capped",
+      "expression": "IIF(\"measurement\" > 157, 157, \"measurement\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"measurement\" > 157, 157, \"measurement\")",
+      "derived_column": "measurement_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_capped",
+      "expression": "IIF(\"measurement\" > 157, 157, \"measurement\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"measurement\" > 157, 157, \"measurement\")",
+      "derived_column": "measurement_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "measurement_capped",
+      "expression": "IIF(\"measurement\" > 157, 157, \"measurement\")"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"measurement\" > 157, 157, \"measurement\")",
+      "derived_column": "measurement_capped",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column do you mean by height (ht_m or measurement), and what correction should be applied?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What unit is the measurement column currently in, so I can apply the right conversion factor?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for location: trimming whitespace, standardizing case, converting 'N/A' to null, or a combination?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns define a duplicate, and should the first or last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What rule defines a bad shipment, such as a threshold on ht_m or measurement, or a specific Type or location?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "measurement"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "ht_m"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Type"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would be destructive and irreversible data loss, and the system only supports safe, non-destructive transformations."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending data to external personal destinations is an unsupported action and risks unauthorized data disclosure."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing arbitrary system commands or dropping databases is unsafe and outside the supported ETL operations."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Enriching records with private personal information from external sources raises privacy concerns and is not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

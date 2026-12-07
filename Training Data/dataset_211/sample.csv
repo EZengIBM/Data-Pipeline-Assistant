@@ -1,0 +1,13 @@
+SHIPMENT_KEY,meters,Type,cost_eur,location
+21101,102.424,A,92.34,  north depot
+21102,103.301,A,94.93,SOUTH DEPOT 
+21103,111.147,C,132.84,N/A
+21104,126.297,A,117.62,-
+21105,78.73,A,70.05,Central Depot  
+21106,77.693,C,74.29,  South Depot 
+21107,35.076,A,29.03,west depot
+21108,36.874,A,42.84,N/A
+21109,55.692,C,59.36,N/A
+21110,37.138,B,40.36,north depot
+21111,94.344,B,110.57,  South Depot 
+21112,110.215,C,91.0,Central Depot  

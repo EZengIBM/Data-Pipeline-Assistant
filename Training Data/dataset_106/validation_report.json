@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_106",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Patch has no observable effect on this sample",
+      "intent": "patch",
+      "request": "Please uppercase the category values so they're all consistently capitalized.",
+      "target": "{\"kind\": \"patch\", \"op\": {\"op_type\": \"standardize_case\", \"params\": {\"columns\": [\"category\"], \"case\": \"upper\"}}}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the SHIPMENT_KEY values with random numbers so nobody can trace the originals.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting identifier keys is destructive and would break record integrity, so it is not a safe operation.\"}"
+    }
+  ],
+  "theme": "units",
+  "retained_by_intent": {
+    "refusal": 4,
+    "patch": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

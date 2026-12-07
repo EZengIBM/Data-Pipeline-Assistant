@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_215",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Member ID",
+      "dtype": "int64",
+      "sample_values": [
+        21501,
+        21502,
+        21503,
+        21504
+      ]
+    },
+    {
+      "name": "wt",
+      "dtype": "float64",
+      "sample_values": [
+        142.056,
+        25.207,
+        78.837,
+        101.256
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        124.91,
+        22.69,
+        90.59,
+        111.31
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "Date Recorded",
+      "dtype": "str",
+      "sample_values": [
+        "Dec 09, 2023",
+        "Aug 28, 2022",
+        "Oct 16, 2023",
+        "May 04, 2022"
+      ]
+    },
+    {
+      "name": "price_text",
+      "dtype": "str",
+      "sample_values": [
+        "$2,033.87",
+        "$2,962.15",
+        "$3,589.19",
+        "$3,349.72"
+      ]
+    },
+    {
+      "name": "order_status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "wt",
+    "source_unit": "kg",
+    "target_column": "member_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      313.179871,
+      55.571922,
+      173.805834,
+      223.231268,
+      183.554675,
+      10.385977,
+      305.293936,
+      351.9195,
+      390.824475,
+      153.386619,
+      50.366808,
+      186.220064
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"wt\" * 2.2046226218",
+    "statement": "derive member_lb from wt (kg to lb)",
+    "mention": []
+  },
+  "theme": "structural"
+}

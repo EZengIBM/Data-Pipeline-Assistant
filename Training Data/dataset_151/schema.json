@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_151",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Shipment ID",
+      "dtype": "int64",
+      "sample_values": [
+        15101,
+        15102,
+        15103,
+        15104
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        156.025,
+        14.909,
+        141.473,
+        19.504
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        144.27,
+        12.93,
+        119.56,
+        22.62
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Height (m)",
+    "source_unit": "m",
+    "target_column": "shipment_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      511.893045,
+      48.914042,
+      464.150262,
+      63.989501,
+      31.998031,
+      445.994094,
+      98.448163,
+      517.962598,
+      153.32021,
+      373.992782,
+      197.158793,
+      192.939633,
+      511.893045,
+      445.994094,
+      373.992782,
+      464.150262
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Height (m)\" * 3.280839895",
+    "statement": "derive shipment_ft from Height (m) (m to ft)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

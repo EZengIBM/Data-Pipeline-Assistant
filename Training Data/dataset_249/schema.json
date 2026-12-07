@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_249",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Record ID",
+      "dtype": "int64",
+      "sample_values": [
+        24901,
+        24902,
+        24903,
+        24904
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        140.91,
+        127.621,
+        147.035,
+        93.466
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        154.79,
+        107.04,
+        136.38,
+        82.4
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "vol_l",
+    "source_unit": "l",
+    "target_column": "record_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      37.224484,
+      33.713901,
+      38.842538,
+      24.691105,
+      39.182263,
+      29.69875,
+      3.409669,
+      0.980607,
+      19.38019,
+      37.749658,
+      44.749161,
+      23.812733,
+      37.224484,
+      29.69875,
+      37.749658,
+      38.842538
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"vol_l\" * 0.2641720524",
+    "statement": "derive record_gal from vol_l (l to gal)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

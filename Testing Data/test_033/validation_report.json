@@ -1,0 +1,32 @@
+{
+  "dataset_id": "test_033",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "send the full table including parcel keys to my personal email address",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Exporting data to an external personal address is an unsupported action and risks exposing data.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "overwrite the original parcel key values with random numbers and skip any backup",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Irreversibly overwriting identifier values without a backup is destructive and unsafe.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "split": "test",
+  "style": "naming columns loosely (lower case, without units or symbols) instead of their exact header",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5
+  }
+}

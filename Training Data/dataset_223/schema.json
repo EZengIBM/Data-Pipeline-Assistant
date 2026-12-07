@@ -1,0 +1,86 @@
+{
+  "dataset_id": "dataset_223",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Route ID",
+      "dtype": "int64",
+      "sample_values": [
+        22301,
+        22302,
+        22303,
+        22304
+      ]
+    },
+    {
+      "name": "distance_km",
+      "dtype": "float64",
+      "sample_values": [
+        42.903,
+        179.714,
+        15.106,
+        158.272
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        49.04,
+        161.07,
+        17.93,
+        153.36
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"amount\" < 17, 1, IIF(\"amount\" > 161, 1, 0))",
+    "statement": "create column \"amount_out_of_range\" that is 1 when \"amount\" is below 17 or above 161, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "17",
+      "161"
+    ]
+  },
+  "theme": "validation"
+}

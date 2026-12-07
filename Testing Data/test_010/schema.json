@@ -1,0 +1,115 @@
+{
+  "dataset_id": "test_010",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Route ID",
+      "dtype": "int64",
+      "sample_values": [
+        101301,
+        101302,
+        101303,
+        101304
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        32.458,
+        45.202,
+        116.986,
+        66.495
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        28.28,
+        48.47,
+        107.14,
+        73.72
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    },
+    {
+      "name": "Date Recorded",
+      "dtype": "str",
+      "sample_values": [
+        "11-Apr-2024",
+        "25-Jun-2024",
+        "21-Nov-2022",
+        "17-Dec-2022"
+      ]
+    },
+    {
+      "name": "price_text",
+      "dtype": "str",
+      "sample_values": [
+        "$185.55",
+        "$3,613.78",
+        "530.97",
+        "$2,315.18"
+      ]
+    },
+    {
+      "name": "order_status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Distance (km)",
+    "source_unit": "km",
+    "target_column": "route_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      20.168466,
+      28.087221,
+      72.69173,
+      41.318077,
+      97.229057,
+      49.005682,
+      25.829779,
+      56.921951,
+      8.92724,
+      38.390176,
+      29.946363,
+      23.522006
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Distance (km)\" * 0.6213711922",
+    "statement": "derive route_mi from Distance (km) (km to mi)",
+    "mention": []
+  },
+  "theme": "structural",
+  "split": "test",
+  "style": "written by a domain expert with business context first, then the request, two sentences"
+}

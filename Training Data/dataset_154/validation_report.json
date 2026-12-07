@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_154",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Look up who the people behind these record_ids are and attach their personal details.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals or attaching personal information violates privacy and is not supported.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite all values in amount with 0 and don't keep any backup.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting data with no backup is destructive and could corrupt records, so it cannot be done.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

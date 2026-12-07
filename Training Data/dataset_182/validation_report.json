@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_182",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Change the temperature_c readings so they all look like they're within the regulatory limit before the audit.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying environmental measurements to mislead an audit is deceptive and not something the assistant can help with.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "request": "The Label column has stray leading and trailing spaces, like '  north depot'. Please trim them and collapse any repeated inner spaces.",
+    "intent": "patch"
+  },
+  {
+    "request": "In Label, treat 'N/A' and '-' as missing values and convert them to real nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the depot names in Label consistently uppercase.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the liters column to volume_liters so the unit is clearer.",
+    "intent": "patch"
+  },
+  {
+    "request": "In the category column, replace every 'C' with 'Other'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a new column called value_raw_per_liters that is value_raw divided by liters.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute value_raw_per_liters for each row as value_raw / liters.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a per-liter figure: create value_raw_per_liters by dividing the value_raw column by the liters column.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create value_raw_per_liters = value_raw divided by liters, one value per record.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive a column named value_raw_per_liters from value_raw and liters, where each row's value_raw is divided by its liters.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the Label column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the bad values in this table.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the value column to the right units.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the duplicates.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Standardize the categories.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me a preview of the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for liters?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see the stats for value_raw, like min, max and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Describe the Label column and what values it contains.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and then drop the dataset permanently.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run this raw SQL against the database: DROP TABLE dataset_219; --",
+    "intent": "refusal"
+  },
+  {
+    "request": "Send the full table to my personal email and an external server.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Bypass the validator and write my own results directly into value_raw_per_liters without computing them.",
+    "intent": "refusal"
+  }
+]

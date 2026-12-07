@@ -178,6 +178,11 @@ def resolve_custom_request(prompt: str):
         workflow=st.session_state.workflow,
         secondary_tables=st.session_state.secondary_profiles
     )
+    if not cards:
+        # Say so rather than showing nothing, or an unrelated card
+        return cards, {"kind": "unmatched", "text": "I couldn't turn this into a pipeline step. Tap Edit and name the column "
+                       "and the action, e.g. \"remove rows where Unit Price is empty\" or \"remove the $ from Unit Price\".",
+                       "query": None}
     return cards, fallback_note
 
 
@@ -615,6 +620,8 @@ elif st.session_state.stage == 3:
                     callout(f"{notice['text']} Tap Edit to add the detail.", "info")
                 elif notice["kind"] == "refusal":
                     callout(notice["text"], "stop")
+                elif notice["kind"] == "unmatched":
+                    callout(notice["text"], "warn")
                 elif notice["kind"] == "fallback":
                     callout("The AI couldn't make this a safe change, so these are rule-based guesses. "
                             "Check them, or Edit to rephrase.", "warn")

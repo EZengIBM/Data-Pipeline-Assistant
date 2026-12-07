@@ -1,0 +1,145 @@
+{
+  "dataset_id": "test_014",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "station_id",
+      "dtype": "int64",
+      "sample_values": [
+        101701,
+        101702,
+        101703,
+        101704
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        125.568,
+        138.573,
+        68.894,
+        130.341
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        111.48,
+        128.75,
+        71.0,
+        162.05
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "sum",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_plus_temperature_c",
+    "target_unit": null,
+    "oracle_values": [
+      237.048,
+      267.323,
+      139.894,
+      292.391,
+      282.479,
+      59.181,
+      13.873999999999999,
+      47.724999999999994,
+      306.935,
+      76.713,
+      25.729,
+      262.12199999999996
+    ],
+    "alt_oracles": [
+      [
+        237.0,
+        267.3,
+        139.9,
+        292.4,
+        282.5,
+        59.2,
+        13.9,
+        47.7,
+        306.9,
+        76.7,
+        25.7,
+        262.1
+      ],
+      [
+        237.05,
+        267.32,
+        139.89,
+        292.39,
+        282.48,
+        59.18,
+        13.87,
+        47.72,
+        306.94,
+        76.71,
+        25.73,
+        262.12
+      ],
+      [
+        237.048,
+        267.323,
+        139.894,
+        292.391,
+        282.479,
+        59.181,
+        13.874,
+        47.725,
+        306.935,
+        76.713,
+        25.729,
+        262.122
+      ],
+      [
+        237.048,
+        267.323,
+        139.894,
+        292.391,
+        282.479,
+        59.181,
+        13.874,
+        47.725,
+        306.935,
+        76.713,
+        25.729,
+        262.122
+      ]
+    ],
+    "reference_expression": "\"reading\" + \"temperature_c\"",
+    "statement": "create column \"reading_plus_temperature_c\" = \"reading\" plus \"temperature_c\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "temperature_c"
+    ]
+  },
+  "theme": "features",
+  "split": "test",
+  "style": "from a non-native English speaker, simple grammar, slightly unusual word order"
+}

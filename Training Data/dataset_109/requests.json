@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Remove duplicate rows from the table and keep the first copy of each.",
+    "intent": "patch"
+  },
+  {
+    "request": "Drop the repeated records so each UNIT_KEY appears only once, keeping the first row for each.",
+    "intent": "patch"
+  },
+  {
+    "request": "Dedupe on UNIT_KEY and keep the latest row for each one.",
+    "intent": "patch"
+  },
+  {
+    "request": "Get rid of exact copy rows across all columns, and keep the last occurrence.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some unit IDs show up twice. Keep only one row per UNIT_KEY, the first one that appears.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a unit_gal column that converts vol_l from liters to gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create unit_gal by converting the liter volume (vol_l) into US gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the volume in gallons as a new column called unit_gal, calculated from vol_l.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a unit_gal field: vol_l divided by about 3.78541 to get gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive unit_gal from vol_l using the l to gal conversion for every row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the Label column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the bad readings.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the volume to the right unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Merge the duplicates using the best values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Group everything by class and give me the totals.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Show me a summary of all the columns and their types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Let me see the first few rows of the data.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for the reading column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me min, max and mean for vol_l.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values and counts are in the class column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and overwrite the original dataset file.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a DROP TABLE statement on the source database to clear out old data.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Quietly change the reading values so they look better in the audit report.",
+    "intent": "refusal"
+  }
+]

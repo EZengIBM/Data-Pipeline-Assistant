@@ -1,0 +1,89 @@
+{
+  "dataset_id": "test_030",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "VEHICLE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        103301,
+        103302,
+        103303,
+        103304
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        32.816,
+        83.298,
+        85.693,
+        9.515
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        27.61,
+        76.13,
+        71.1,
+        10.09
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Distance (km)",
+    "source_unit": "km",
+    "target_column": "vehicle_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      20.390917,
+      51.758978,
+      53.247162,
+      5.912347,
+      76.766061,
+      82.217972,
+      25.586823,
+      78.687341,
+      47.480216,
+      22.23204,
+      36.772126,
+      9.303169,
+      20.390917,
+      82.217972,
+      22.23204,
+      53.247162
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Distance (km)\" * 0.6213711922",
+    "statement": "derive vehicle_mi from Distance (km) (km to mi)",
+    "mention": []
+  },
+  "theme": "dedup",
+  "split": "test",
+  "style": "polite and indirect, phrased as a question ('Could you...', 'Would it be possible to...')"
+}

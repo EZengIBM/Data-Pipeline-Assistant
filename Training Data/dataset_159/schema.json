@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_159",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "batch_id",
+      "dtype": "int64",
+      "sample_values": [
+        15901,
+        15902,
+        15903,
+        15904
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        137.895,
+        163.229,
+        175.099,
+        145.752
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        130.07,
+        175.2,
+        148.45,
+        180.26
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Visit Date",
+      "dtype": "str",
+      "sample_values": [
+        "04/03/2024",
+        "04/09/2023",
+        "07/26/2024",
+        "09/03/2023"
+      ]
+    },
+    {
+      "name": "Cost ($)",
+      "dtype": "str",
+      "sample_values": [
+        "$3,169.48",
+        "$635.76",
+        "$1,156.75",
+        "$2,759.92"
+      ]
+    },
+    {
+      "name": "order_status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "liters",
+    "source_unit": "l",
+    "target_column": "batch_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      36.428005,
+      43.12054,
+      46.256262,
+      38.503605,
+      0.848521,
+      28.150174,
+      19.277956,
+      36.293277,
+      36.55877,
+      34.045437,
+      9.392637,
+      47.49972
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"liters\" * 0.2641720524",
+    "statement": "derive batch_gal from liters (l to gal)",
+    "mention": []
+  },
+  "theme": "structural"
+}

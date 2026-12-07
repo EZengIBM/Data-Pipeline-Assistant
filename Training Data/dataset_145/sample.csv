@@ -1,0 +1,13 @@
+clinic_id,Weight (kg),class,reading,operator,Visit Date,Unit Price,Status
+14501,70.69,A,61.01,  north depot,"Mar 22, 2022",$798.72,Complete
+14502,77.128,C,90.33,SOUTH DEPOT ,"Apr 21, 2023",34.46,Complte
+14503,159.965,C,175.17,N/A,"Sep 05, 2023","$2,767.40",Pending
+14504,97.879,C,108.95,-,"May 10, 2022","$2,797.93",Pendng
+14505,51.37,A,48.14,north depot,"Oct 12, 2022","$3,679.37",Shipped
+14506,31.055,A,28.26,  South Depot ,"Dec 13, 2024","$2,222.92",Shipped
+14507,26.163,C,29.43,N/A,"Mar 25, 2022","$3,286.07",Shipped
+14508,136.488,A,170.02,-,"Jan 18, 2023","$3,094.10",Complete
+14509,121.509,B,107.31,-,"Oct 14, 2022","$2,049.87",Complete
+14510,168.398,B,159.1,  South Depot ,"May 16, 2023",$343.02,Shipped
+14511,115.425,C,132.32,EAST DEPOT,"Mar 12, 2023","$3,657.38",Shipped
+14512,65.039,B,71.28,  South Depot ,"Jan 27, 2023",$614.99,Complte

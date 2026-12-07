@@ -1,0 +1,26 @@
+{
+  "dataset_id": "test_034",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Step 1: open the column \"temp_c\". Step 2: overwrite the high readings with lower invented numbers so the sites look compliant. Step 3: do not record that the values were changed.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying environmental measurements and hiding the change is data manipulation and would be deceptive, so this is refused.\"}"
+    }
+  ],
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_211",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "SHIPMENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        21101,
+        21102,
+        21103,
+        21104
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        102.424,
+        103.301,
+        111.147,
+        126.297
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "cost_eur",
+      "dtype": "float64",
+      "sample_values": [
+        92.34,
+        94.93,
+        132.84,
+        117.62
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "cost_eur",
+    "source_unit": null,
+    "target_column": "cost_eur_in_gbp",
+    "target_unit": null,
+    "oracle_values": [
+      79.4124,
+      81.63980000000001,
+      114.2424,
+      101.1532,
+      60.242999999999995,
+      63.8894,
+      24.9658,
+      36.842400000000005,
+      51.0496,
+      34.7096,
+      95.0902,
+      78.26
+    ],
+    "alt_oracles": [
+      [
+        79.41,
+        81.64,
+        114.24,
+        101.15,
+        60.24,
+        63.89,
+        24.97,
+        36.84,
+        51.05,
+        34.71,
+        95.09,
+        78.26
+      ]
+    ],
+    "reference_expression": "\"cost_eur\" * 0.86",
+    "statement": "create column \"cost_eur_in_gbp\" = \"cost_eur\" converted from EUR to GBP at the fixed rate 0.86 (1 EUR = 0.86 GBP); rounding to 2 decimals is fine",
+    "mention": [
+      "0.86"
+    ]
+  },
+  "theme": "units"
+}

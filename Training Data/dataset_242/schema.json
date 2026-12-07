@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_242",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "SAMPLE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        24201,
+        24202,
+        24203,
+        24204
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        40.322,
+        116.322,
+        62.86,
+        159.173
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        45.88,
+        129.9,
+        64.69,
+        186.34
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temperature_c",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      104.5796,
+      241.3796,
+      145.148,
+      318.5114,
+      341.7566,
+      141.2456,
+      122.7884,
+      283.1306,
+      254.8274,
+      85.5752,
+      292.0478,
+      177.116,
+      104.5796,
+      141.2456,
+      85.5752,
+      145.148
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temperature_c\" * 9 / 5 + 32",
+    "statement": "derive sample_f from temperature_c (c to f)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

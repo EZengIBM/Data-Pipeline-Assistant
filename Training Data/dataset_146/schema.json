@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_146",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "BASKET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        14601,
+        14602,
+        14603,
+        14604
+      ]
+    },
+    {
+      "name": "height_m",
+      "dtype": "float64",
+      "sample_values": [
+        32.194,
+        119.846,
+        134.788,
+        170.728
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        33.32,
+        134.99,
+        143.13,
+        144.91
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_capped",
+    "target_unit": null,
+    "oracle_values": [
+      33.32,
+      134.99,
+      135,
+      135,
+      125.19,
+      135,
+      100.0,
+      125.69,
+      127.76,
+      42.65,
+      19.67,
+      6.55
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"amount\" > 135, 135, \"amount\")",
+    "statement": "create column \"amount_capped\" equal to \"amount\" but never above 135 (values above 135 become 135), using IIF and a comparison",
+    "mention": [
+      "135"
+    ]
+  },
+  "theme": "validation"
+}

@@ -1,0 +1,13 @@
+BASKET_KEY,length_m,class,value_raw,Site Name,date_raw,Unit Price,order_status
+100601,37.478,A,35.74,  north depot,21.07.2024,459.90,Complete
+100602,48.08,B,38.84,SOUTH DEPOT ,20.12.2023,"$3,438.48",Complte
+100603,101.077,B,112.74,N/A,24.04.2023,3828.00,Pending
+100604,128.944,A,120.13,Central Depot  ,08.12.2022,"$3,191.24",Pendng
+100605,96.113,A,76.98,N/A,07.12.2023,3666.62,Shipped
+100606,17.187,C,16.9,  South Depot ,13.07.2022,$133.25,Shipped
+100607,113.409,C,138.99,EAST DEPOT,22.03.2022,$543.07,Pendng
+100608,95.08,A,106.58,N/A,15.03.2022,3412.36,Complete
+100609,101.398,C,111.83,Central Depot  ,23.08.2022,"$3,683.15",Pending
+100610,13.83,A,13.7,north depot,27.11.2024,1542.18,Shipped
+100611,158.4,B,136.59,north depot,13.12.2024,"$2,321.39",Pending
+100612,147.04,C,145.35,  South Depot ,25.04.2024,"$2,134.69",Complte

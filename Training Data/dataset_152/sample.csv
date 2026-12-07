@@ -1,0 +1,13 @@
+Sensor ID,Temp (C),class,measurement,operator,Visit Date,Cost ($),state_label
+15201,143.575,C,147.37,  north depot,2023/12/27,3259.45,Complete
+15202,88.53,C,100.37,SOUTH DEPOT ,2022/09/04,1213.89,Complte
+15203,36.21,B,39.79,N/A,2024/05/26,"$2,332.75",Pending
+15204,157.755,B,160.22,EAST DEPOT,2023/01/18,1304.15,Pendng
+15205,106.138,C,114.31,  South Depot ,2024/02/19,"$3,521.75",Shipped
+15206,24.822,C,24.63,  South Depot ,2022/09/11,"$2,983.23",Pendng
+15207,177.322,B,157.27,N/A,2024/01/04,"$2,681.42",Shipped
+15208,13.767,A,13.39,north depot,2023/01/25,"$1,170.61",Complete
+15209,115.977,A,143.07,west depot,2022/04/07,"$1,116.19",Pendng
+15210,174.134,C,171.41,north depot,2023/12/04,508.52,Pending
+15211,155.869,A,179.95,  South Depot ,2023/10/17,"$1,435.46",Pending
+15212,52.013,A,53.1,west depot,2024/12/03,1595.19,Shipped

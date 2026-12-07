@@ -65,7 +65,23 @@ The corpus generator uses the Anthropic API only for **synthetic** schema/reques
 python training/generate_verified_corpus.py --count 100 --output "Training Data"
 # Smoke-test one real teacher-generated dataset first:
 python training/generate_verified_corpus.py --count 100 --output "Training Data" --limit 1
+# Add themed datasets (101 and up) without touching existing folders; themes cycle through
+# missing values, deduplication, structural fixes, validation, encoding, units/currency and features:
+python training/generate_verified_corpus.py --pack 150 --output "Training Data"
 ```
+
+### Held-out test set and scoring
+
+```bash
+# 50 test datasets in their own folder ("Testing Data/test_001..."), never read by the trainer:
+python training/generate_verified_corpus.py --test-set 50 --model claude-advantage-assist
+# Score the model in models/ on them (also: --engine rules, or --engine app = model then rules):
+python training/score_model.py
+```
+
+Test tables use a different seed and id range from every training table (a test checks that none is identical), and each test dataset asks the teacher for one writing style the training prompts never request (terse chat, polite questions, typos, loose column names, ...), so the score measures generalisation, not memorised phrasing. The scorer sends each request with the app's own prompt, validates the reply with the app's `parse_action`, and judges it by its result on the saved sample: a patch is correct if it produces the same table as the gold patch, a derived column if its values match. It prints accuracy by intent, theme and style plus a confusion table, and writes every answer to `Testing Data/score_<engine>.json`.
+
+The pack's patch targets are re-computed with plain pandas as an independent check (rows removed by `drop_nulls`/`deduplicate`/numeric filters, dates parsed with the stated format, cells replaced), and each derived column is compared with a value computed from the parameters its request states (a cap, a rate, band cut-points). Out of scope because the app has no such operation: IQR/z-score outliers, scaling, one-step one-hot, group-by aggregation, joins in the model path, train/test split, near-duplicate matching.
 
 A dataset is kept only if every one of its intents (patch, derive_column, clarification, inspection, refusal) yields the required number of verified examples; otherwise it is marked `failed` in its `validation_report.json` and skipped by the trainer. A derived column must pass SQLGlot parsing and the function allowlist, run in SQLite on the sample without error, pass sanity checks (finite, bounded, not constant), and match the independent unit-conversion calculation.
 

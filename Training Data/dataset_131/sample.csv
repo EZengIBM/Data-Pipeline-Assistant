@@ -1,0 +1,13 @@
+Parcel ID,meters,segment_name,amount,Label,Visit Date,total_raw,state_label
+13101,121.966,C,126.34,  north depot,27.10.2023,"$3,035.94",Complete
+13102,161.066,A,198.36,SOUTH DEPOT ,15.12.2024,$837.56,Complte
+13103,44.209,A,51.3,N/A,26.08.2024,"$3,715.24",Pending
+13104,46.478,A,49.0,-,21.07.2022,"$3,066.53",Pendng
+13105,63.077,B,59.99,N/A,16.05.2022,524.97,Shipped
+13106,80.116,A,68.72,  South Depot ,12.05.2024,3519.30,Pendng
+13107,84.672,C,75.57,  South Depot ,08.01.2024,"$3,937.25",Pendng
+13108,115.355,B,128.77,west depot,18.12.2022,"$3,942.62",Complte
+13109,64.827,A,61.9,north depot,07.09.2022,185.20,Complete
+13110,175.772,C,149.84,north depot,27.03.2022,"$2,058.33",Shipped
+13111,158.713,A,181.6,north depot,19.07.2022,"$3,249.51",Shipped
+13112,18.68,B,16.7,  South Depot ,23.07.2022,$554.46,Complete

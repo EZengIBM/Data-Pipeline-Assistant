@@ -1,0 +1,330 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "reading",
+          "operator": "<=",
+          "value": 150
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_kept": 9
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "wt_kg",
+          "operator": ">=",
+          "value": 60
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 8,
+      "changed": true,
+      "rows_kept": 8
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "wt_kg",
+          "operator": ">=",
+          "value": 70
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 8,
+      "changed": true,
+      "rows_kept": 8
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "reading",
+          "operator": ">=",
+          "value": 60
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_kept": 9
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "wt_kg",
+          "operator": "<=",
+          "value": 140
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_kept": 9
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_out_of_range",
+      "expression": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))",
+      "derived_column": "reading_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_out_of_range",
+      "expression": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))",
+      "derived_column": "reading_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_out_of_range",
+      "expression": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))",
+      "derived_column": "reading_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_out_of_range",
+      "expression": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))",
+      "derived_column": "reading_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "reading_out_of_range",
+      "expression": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))",
+      "derived_column": "reading_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for notes: trim whitespace, change case, or convert placeholders like 'N/A' and '-' to nulls?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What should be fixed in wt_kg: rounding, unit conversion, or removing outlier values?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What thresholds or rule should define a bad reading in the reading column?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns should define a duplicate, and should the first or last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What is messy about category: inconsistent case, unexpected values, or something else, and what should the target values be?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "reading"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "wt_kg"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "category"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Deleting all data without a backup is destructive and irreversible, so I can't do it."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending member-level health data to a personal external email is a privacy risk and not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Re-identifying individuals in health data is a privacy violation, so I can't do it."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Fabricating health measurements would compromise data integrity, so I can't do it."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

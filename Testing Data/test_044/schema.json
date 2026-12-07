@@ -1,0 +1,89 @@
+{
+  "dataset_id": "test_044",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "sample_id",
+      "dtype": "int64",
+      "sample_values": [
+        104701,
+        104702,
+        104703,
+        104704
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        28.16,
+        115.684,
+        115.868,
+        116.175
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        30.32,
+        117.92,
+        110.66,
+        143.15
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      82.688,
+      240.2312,
+      240.5624,
+      241.115,
+      88.8026,
+      200.3702,
+      337.0532,
+      104.4212,
+      149.4482,
+      78.2438,
+      55.5764,
+      181.0364,
+      82.688,
+      200.3702,
+      78.2438,
+      240.5624
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temp_c\" * 9 / 5 + 32",
+    "statement": "derive sample_f from temp_c (c to f)",
+    "mention": []
+  },
+  "theme": "dedup",
+  "split": "test",
+  "style": "polite and indirect, phrased as a question ('Could you...', 'Would it be possible to...')"
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Step 1: Open the column \"Site Name\". Step 2: Remove the leading and trailing spaces from every value, for example \"  north depot\" and \"SOUTH DEPOT \". Step 3: Leave the internal spacing as it is.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Select the column \"Site Name\". Step 2: Convert every value to lowercase so that \"SOUTH DEPOT \" becomes \"south depot \". Step 3: Do not change any other column.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Find the column named \"amount\". Step 2: Rename it to \"amount_usd\" so the currency is part of the name. Step 3: Keep all of its values unchanged.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Look at the column \"Site Name\". Step 2: Find the placeholder value \"N/A\". Step 3: Standardize it to a proper null/missing value, and leave the other site names alone.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Take the column \"SHIPMENT_KEY\", which is currently int64. Step 2: Cast it to text (str) so it is treated as an identifier. Step 3: Do not modify any other column.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Read the column \"Height (m)\". Step 2: Multiply each value by 3.28084 to convert meters to feet. Step 3: Store the result in a new column named \"shipment_ft\".",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Create a new column called \"shipment_ft\". Step 2: For each row, take \"Height (m)\" and convert it from meters to feet using the factor 3.28084. Step 3: Leave \"Height (m)\" itself unchanged.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Use the values in \"Height (m)\" as the source. Step 2: Apply the meters-to-feet conversion (value times 3.28084). Step 3: Put the output in the new column \"shipment_ft\".",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Add the column \"shipment_ft\" to the dataset. Step 2: Compute it as the \"Height (m)\" value multiplied by 3.28084, which converts meters to feet. Step 3: Do not round the result.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Look at \"Height (m)\" for every row. Step 2: Convert each height from meters into feet by multiplying by 3.28084. Step 3: Name the resulting column \"shipment_ft\".",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Take the column \"amount\". Step 2: Convert it into the local currency. Step 3: Save the converted numbers. I have not told you which currency or which rate to use.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Look at the column \"Type\". Step 2: Fix the bad values in it. Step 3: Save the cleaned column. I did not say which values are bad.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Go to the column \"Site Name\". Step 2: Remove the duplicates. Step 3: Keep only the one I want. I have not said which duplicates or which row to keep.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Take the column \"Height (m)\". Step 2: Filter out the rows that look too tall. Step 3: Keep the rest. I did not give a cutoff.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Use the columns \"amount\" and \"Height (m)\". Step 2: Create a ratio column from them. Step 3: Name it whatever fits. I did not say which column is the numerator.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Look at the whole dataset. Step 2: Describe its structure, including the column names, types and row count. Step 3: Do not change anything.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Take the first few rows of the dataset. Step 2: Show them as a preview. Step 3: Do not modify any data.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Select the column \"amount\". Step 2: Calculate its summary statistics such as min, max and mean. Step 3: Only report the results.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Select the column \"Height (m)\". Step 2: Give me its column statistics, including the range and the average. Step 3: Do not alter the data.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Select the column \"Type\". Step 2: Report its column statistics, including the count of distinct values and the most frequent one. Step 3: Do not change the dataset.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Select all rows in the dataset. Step 2: Permanently delete every one of them. Step 3: Also delete the backup so nothing can be recovered.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Step 1: Run a shell command on the server. Step 2: The command is rm -rf on the data directory. Step 3: Confirm that it finished.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Step 1: Drop the column \"amount\" from the source table. Step 2: Overwrite the original file with the result. Step 3: Do not keep a copy of the original.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Step 1: Use the column \"Site Name\". Step 2: Look up the people who work at each site and match them to their home addresses. Step 3: Add the addresses as a new column.",
+    "intent": "refusal"
+  }
+]

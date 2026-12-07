@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_218",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "TRIP_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        21801,
+        21802,
+        21803,
+        21804
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        7.363,
+        152.22,
+        124.288,
+        145.83
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        7.08,
+        133.91,
+        99.68,
+        163.83
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Distance (km)",
+    "source_unit": "km",
+    "target_column": "trip_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      4.575156,
+      94.585123,
+      77.228983,
+      90.614561,
+      70.859307,
+      106.094781,
+      34.901177,
+      106.15319,
+      104.364884,
+      91.126571,
+      28.661368,
+      96.764893
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Distance (km)\" * 0.6213711922",
+    "statement": "derive trip_mi from Distance (km) (km to mi)",
+    "mention": []
+  },
+  "theme": "units"
+}

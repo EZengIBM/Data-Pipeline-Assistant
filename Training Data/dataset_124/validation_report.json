@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_124",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original unit_id values with random numbers so the history can't be traced.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting identifiers destroys data integrity and audit traceability, so it is unsafe and unsupported.\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

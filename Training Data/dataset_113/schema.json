@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_113",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Vehicle ID",
+      "dtype": "int64",
+      "sample_values": [
+        11301,
+        11302,
+        11303,
+        11304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        89.237,
+        37.897,
+        119.448,
+        137.385
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "cost_usd",
+      "dtype": "float64",
+      "sample_values": [
+        108.69,
+        42.83,
+        98.77,
+        150.73
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "cost_usd",
+    "source_unit": null,
+    "target_column": "price_cad",
+    "target_unit": null,
+    "oracle_values": [
+      148.9053,
+      58.6771,
+      135.3149,
+      206.5001,
+      91.5708,
+      70.1577,
+      68.3493,
+      178.70280000000002,
+      98.7085,
+      11.8779,
+      17.2483,
+      2.329
+    ],
+    "alt_oracles": [
+      [
+        148.91,
+        58.68,
+        135.31,
+        206.5,
+        91.57,
+        70.16,
+        68.35,
+        178.7,
+        98.71,
+        11.88,
+        17.25,
+        2.33
+      ]
+    ],
+    "reference_expression": "\"cost_usd\" * 1.37",
+    "statement": "create column \"price_cad\" = \"cost_usd\" converted from USD to CAD at the fixed rate 1.37 (1 USD = 1.37 CAD); rounding to 2 decimals is fine",
+    "mention": [
+      "1.37"
+    ]
+  },
+  "theme": "units"
+}

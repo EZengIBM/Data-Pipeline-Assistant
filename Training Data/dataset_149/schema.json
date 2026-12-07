@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_149",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Batch ID",
+      "dtype": "int64",
+      "sample_values": [
+        14901,
+        14902,
+        14903,
+        14904
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        151.7,
+        48.708,
+        105.294,
+        13.436
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        141.8,
+        40.96,
+        112.49,
+        15.46
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "sum",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_plus_liters",
+    "target_unit": null,
+    "oracle_values": [
+      293.5,
+      89.668,
+      217.784,
+      28.896,
+      288.76800000000003,
+      231.03,
+      226.32,
+      6.205,
+      232.765,
+      245.888,
+      302.069,
+      349.84299999999996
+    ],
+    "alt_oracles": [
+      [
+        293.5,
+        89.7,
+        217.8,
+        28.9,
+        288.8,
+        231.0,
+        226.3,
+        6.2,
+        232.8,
+        245.9,
+        302.1,
+        349.8
+      ],
+      [
+        293.5,
+        89.67,
+        217.78,
+        28.9,
+        288.77,
+        231.03,
+        226.32,
+        6.21,
+        232.76,
+        245.89,
+        302.07,
+        349.84
+      ],
+      [
+        293.5,
+        89.668,
+        217.784,
+        28.896,
+        288.768,
+        231.03,
+        226.32,
+        6.205,
+        232.765,
+        245.888,
+        302.069,
+        349.843
+      ],
+      [
+        293.5,
+        89.668,
+        217.784,
+        28.896,
+        288.768,
+        231.03,
+        226.32,
+        6.205,
+        232.765,
+        245.888,
+        302.069,
+        349.843
+      ]
+    ],
+    "reference_expression": "\"reading\" + \"liters\"",
+    "statement": "create column \"reading_plus_liters\" = \"reading\" plus \"liters\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "liters"
+    ]
+  },
+  "theme": "features"
+}

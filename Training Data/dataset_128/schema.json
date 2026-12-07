@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_128",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Trip ID",
+      "dtype": "int64",
+      "sample_values": [
+        12801,
+        12802,
+        12803,
+        12804
+      ]
+    },
+    {
+      "name": "distance_km",
+      "dtype": "float64",
+      "sample_values": [
+        140.135,
+        70.588,
+        89.829,
+        25.235
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        132.27,
+        79.26,
+        104.73,
+        30.05
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "total",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_total",
+    "target_unit": null,
+    "oracle_values": [
+      18535.65645,
+      5594.80488,
+      9407.79117,
+      758.31175,
+      16785.967800000002,
+      3239.42056,
+      11068.843499999999,
+      98.21328,
+      9018.478299999999,
+      5642.471320000001,
+      11095.465040000001,
+      19968.940389999996
+    ],
+    "alt_oracles": [
+      [
+        18535.7,
+        5594.8,
+        9407.8,
+        758.3,
+        16786.0,
+        3239.4,
+        11068.8,
+        98.2,
+        9018.5,
+        5642.5,
+        11095.5,
+        19968.9
+      ],
+      [
+        18535.66,
+        5594.8,
+        9407.79,
+        758.31,
+        16785.97,
+        3239.42,
+        11068.84,
+        98.21,
+        9018.48,
+        5642.47,
+        11095.47,
+        19968.94
+      ],
+      [
+        18535.656,
+        5594.805,
+        9407.791,
+        758.312,
+        16785.968,
+        3239.421,
+        11068.843,
+        98.213,
+        9018.478,
+        5642.471,
+        11095.465,
+        19968.94
+      ],
+      [
+        18535.6564,
+        5594.8049,
+        9407.7912,
+        758.3117,
+        16785.9678,
+        3239.4206,
+        11068.8435,
+        98.2133,
+        9018.4783,
+        5642.4713,
+        11095.465,
+        19968.9404
+      ]
+    ],
+    "reference_expression": "\"measurement\" * \"distance_km\"",
+    "statement": "create column \"measurement_total\" = \"measurement\" times \"distance_km\" (rounding is fine)",
+    "mention": [
+      "measurement",
+      "distance_km"
+    ]
+  },
+  "theme": "features"
+}

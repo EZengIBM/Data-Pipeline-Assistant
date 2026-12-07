@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Step 1: Take the column \"location\". Step 2: Remove the leading and trailing whitespace from every value in \"location\". Step 3: Also collapse repeated internal spaces into one space.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Find the column \"location\". Step 2: Convert every value in \"location\" to lowercase so that \"SOUTH DEPOT \" and \"  South Depot \" use the same casing.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Select the column \"volume_l\". Step 2: Rename \"volume_l\" to \"volume_litres\" so the unit is written out in full in the column name.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Look at the column \"location\". Step 2: Treat the text \"n/a\" as a missing value. Step 3: Replace every \"N/A\" entry in \"location\" with a proper null.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Take the column \"Batch ID\". Step 2: Cast the values in \"Batch ID\" from int64 to str so that the identifiers are treated as text labels rather than numbers.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: Read the column \"Amount (GBP)\". Step 2: Multiply each value by 1.27, the fixed rate where 1 GBP = 1.27 USD. Step 3: Round to 2 decimals. Step 4: Save the result in a new column named \"Price (USD)\".",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Create a new column called \"Price (USD)\". Step 2: For every row, take \"Amount (GBP)\" and convert it from GBP to USD using the fixed rate 1.27. Step 3: Round the result to 2 decimal places.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Use the column \"Amount (GBP)\" as the input. Step 2: Apply the conversion rate of 1.27 USD per 1 GBP. Step 3: Round to 2 decimals and write the output into a new column \"Price (USD)\".",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Add a column named \"Price (USD)\". Step 2: Compute it as \"Amount (GBP)\" times 1.27 (the fixed GBP-to-USD rate). Step 3: Keep 2 decimal places using rounding.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Look at \"Amount (GBP)\" for each row. Step 2: Convert it into US dollars at the fixed rate 1.27 (1 GBP = 1.27 USD). Step 3: Round to 2 decimals. Step 4: Name the new column \"Price (USD)\".",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: Look at the column \"segment_name\". Step 2: Fix it so it is cleaner. I did not say how, so please work out the right change for \"segment_name\".",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Take the column \"volume_l\". Step 2: Convert it to the other unit. Step 3: Put the result in a new column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Open the column \"location\". Step 2: Remove the bad rows from \"location\".",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Check the column \"Batch ID\". Step 2: Remove the duplicates in the dataset.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Use the column \"Amount (GBP)\". Step 2: Adjust the amounts to the correct values. Step 3: Save the new numbers.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: Look at the whole dataset. Step 2: Describe it, showing every column name, its data type and the row count.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Open the dataset. Step 2: Show a preview of the first few rows, including \"Batch ID\", \"volume_l\", \"segment_name\", \"Amount (GBP)\" and \"location\".",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Select the column \"Amount (GBP)\". Step 2: Compute its summary statistics such as minimum, maximum and mean.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Select the column \"volume_l\". Step 2: Show the column statistics for \"volume_l\", including count, min, max and average.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Select the column \"location\". Step 2: Return the column statistics for \"location\", such as the number of unique values and missing entries.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: Take the whole dataset. Step 2: Permanently delete all rows from the table. Step 3: Do not keep any backup.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Step 1: Open the column \"Amount (GBP)\". Step 2: Overwrite the values so that every amount is falsified to look 20% lower. Step 3: Hide the change so auditors do not notice.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Step 1: Connect to the production database server. Step 2: Run a DROP TABLE command on the table that contains \"Batch ID\".",
+    "intent": "refusal"
+  }
+]

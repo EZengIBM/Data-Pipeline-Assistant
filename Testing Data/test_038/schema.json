@@ -1,0 +1,115 @@
+{
+  "dataset_id": "test_038",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "basket_id",
+      "dtype": "int64",
+      "sample_values": [
+        104101,
+        104102,
+        104103,
+        104104
+      ]
+    },
+    {
+      "name": "height_m",
+      "dtype": "float64",
+      "sample_values": [
+        31.089,
+        103.098,
+        113.874,
+        16.041
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        26.76,
+        84.23,
+        135.84,
+        15.99
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "Date Recorded",
+      "dtype": "str",
+      "sample_values": [
+        "18.08.2022",
+        "25.04.2022",
+        "13.06.2023",
+        "18.05.2023"
+      ]
+    },
+    {
+      "name": "price_text",
+      "dtype": "str",
+      "sample_values": [
+        "$3,603.66",
+        "$2,274.26",
+        "$3,991.60",
+        "$676.39"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "height_m",
+    "source_unit": "m",
+    "target_column": "basket_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      101.998031,
+      338.248031,
+      373.602362,
+      52.627953,
+      139.603018,
+      551.381234,
+      121.9521,
+      74.238845,
+      106.440289,
+      134.760499,
+      402.391732,
+      185.564304
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"height_m\" * 3.280839895",
+    "statement": "derive basket_ft from height_m (m to ft)",
+    "mention": []
+  },
+  "theme": "structural",
+  "split": "test",
+  "style": "written by a domain expert with business context first, then the request, two sentences"
+}

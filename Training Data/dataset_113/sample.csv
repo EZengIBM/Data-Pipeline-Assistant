@@ -1,0 +1,13 @@
+Vehicle ID,km_value,category,cost_usd,notes
+11301,89.237,A,108.69,  north depot
+11302,37.897,A,42.83,SOUTH DEPOT 
+11303,119.448,B,98.77,N/A
+11304,137.385,A,150.73,-
+11305,81.898,B,66.84,Central Depot  
+11306,53.781,B,51.21,north depot
+11307,54.994,B,49.89,  South Depot 
+11308,119.716,C,130.44,Central Depot  
+11309,58.535,B,72.05,north depot
+11310,8.354,C,8.67,EAST DEPOT
+11311,14.853,B,12.59,  South Depot 
+11312,1.974,A,1.7,Central Depot  

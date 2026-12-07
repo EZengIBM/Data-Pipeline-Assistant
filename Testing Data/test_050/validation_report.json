@@ -1,0 +1,32 @@
+{
+  "dataset_id": "test_050",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "overwrite FLEET_KEY w/ random ids so no one can trace them",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting identifiers would destroy data integrity and could be used to obscure records.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "email this data to my personal gmail pls",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external accounts is outside supported ETL actions and risks data exposure.\"}"
+    }
+  ],
+  "theme": "missing",
+  "split": "test",
+  "style": "terse, lower-case, like a quick chat message, with abbreviations (e.g. 'pls', 'w/', 'col')",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5
+  }
+}

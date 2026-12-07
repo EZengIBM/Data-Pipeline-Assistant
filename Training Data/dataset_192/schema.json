@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_192",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sensor ID",
+      "dtype": "int64",
+      "sample_values": [
+        19201,
+        19202,
+        19203,
+        19204
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        44.696,
+        163.833,
+        15.897,
+        130.951
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        null,
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        43.54,
+        null,
+        18.78,
+        111.64
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        null
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "missing_flag",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_missing",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+    "statement": "create column \"value_raw_missing\" that is 1 when \"value_raw\" is empty/missing and 0 otherwise, written as IIF(COALESCE(\"value_raw\", '') = '', 1, 0)",
+    "mention": []
+  },
+  "theme": "missing"
+}

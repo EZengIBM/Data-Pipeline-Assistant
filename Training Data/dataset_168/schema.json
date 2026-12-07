@@ -1,0 +1,96 @@
+{
+  "dataset_id": "dataset_168",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "route_id",
+      "dtype": "int64",
+      "sample_values": [
+        16801,
+        16802,
+        16803,
+        16804
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        117.361,
+        142.415,
+        147.911,
+        78.036
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        134.59,
+        149.9,
+        156.28,
+        78.97
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "gold"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_band",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      2,
+      2,
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" < 114, 0, IIF(\"value_raw\" < 149, 1, 2))",
+    "statement": "create column \"value_raw_band\": 0 when \"value_raw\" is below 114, 1 when it is below 149, otherwise 2 (nested IIF)",
+    "mention": [
+      "114",
+      "149"
+    ]
+  },
+  "theme": "encoding"
+}

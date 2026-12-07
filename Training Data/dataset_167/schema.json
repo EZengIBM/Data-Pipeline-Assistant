@@ -1,0 +1,86 @@
+{
+  "dataset_id": "dataset_167",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "STATION_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        16701,
+        16702,
+        16703,
+        16704
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        130.289,
+        111.192,
+        31.073,
+        87.259
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        127.34,
+        102.16,
+        26.53,
+        81.54
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" < 14, 1, IIF(\"value_raw\" > 143, 1, 0))",
+    "statement": "create column \"value_raw_out_of_range\" that is 1 when \"value_raw\" is below 14 or above 143, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "14",
+      "143"
+    ]
+  },
+  "theme": "validation"
+}

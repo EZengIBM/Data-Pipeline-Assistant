@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_145",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this whole dataset to my personal Gmail account.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending health data to external personal accounts is unsupported and risks a privacy breach.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Change the readings for clinic 14503 so they look normal and the audit passes.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying clinical data is unethical and could cause harm, so this cannot be done.\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

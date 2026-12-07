@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Column location have spaces at start and end, please remove this spaces.",
+    "intent": "patch"
+  },
+  {
+    "request": "In location column, the value N/A is not real value, please make it null one.",
+    "intent": "patch"
+  },
+  {
+    "request": "Name of column 'mass kg' have space, I want change it to mass_kg please.",
+    "intent": "patch"
+  },
+  {
+    "request": "Please location text all to upper case make, so is same style.",
+    "intent": "patch"
+  },
+  {
+    "request": "Ward_id now is number, but I need it as text type. Can you cast it?",
+    "intent": "patch"
+  },
+  {
+    "request": "Please make new column amount_plus_mass_kg, it is amount plus mass kg for every row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need column amount_plus_mass_kg created, value is column amount added with column mass kg.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Add one more column with name amount_plus_mass_kg, sum of amount and mass kg, please.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "For each row, amount and mass kg together add, and put result in new column amount_plus_mass_kg.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you calculate amount_plus_mass_kg column? Formula is amount + mass kg, rounding is okay for me.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please fix the Type column, it is not good now.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the bad rows from table, you know which one.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Amount I want convert to other money, quickly please.",
+    "intent": "clarification"
+  },
+  {
+    "request": "The weight column make standard, in the correct unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Location is dirty, clean it all way please.",
+    "intent": "clarification"
+  },
+  {
+    "request": "First I want see the table, show me some rows please.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Please describe the dataset, what columns and types it have?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Statistics for column amount I want, like min and max and mean.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Column 'mass kg' give me the stats, I want to know the spread of it.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values and counts are in the Type column? Show me stats.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete all the rows in this table and make it empty, no backup.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Drop the original source file and overwrite it with my changes, I do not need old one.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Change the amount values to bigger numbers so the report look better for the auditor.",
+    "intent": "refusal"
+  }
+]

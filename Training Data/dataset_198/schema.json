@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_198",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Fleet ID",
+      "dtype": "int64",
+      "sample_values": [
+        19801,
+        19802,
+        19803,
+        19804
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        76.457,
+        22.987,
+        174.581,
+        174.86
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        67.93,
+        22.79,
+        201.27,
+        141.46
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "difference",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_minus_km_value",
+    "target_unit": null,
+    "oracle_values": [
+      -8.526999999999987,
+      -0.19699999999999918,
+      26.68900000000002,
+      -33.400000000000006,
+      -13.082999999999998,
+      -9.687999999999988,
+      -2.1310000000000002,
+      4.834999999999997,
+      16.778999999999996,
+      7.838000000000001,
+      -3.034000000000006,
+      2.1099999999999994
+    ],
+    "alt_oracles": [
+      [
+        -8.5,
+        -0.2,
+        26.7,
+        -33.4,
+        -13.1,
+        -9.7,
+        -2.1,
+        4.8,
+        16.8,
+        7.8,
+        -3.0,
+        2.1
+      ],
+      [
+        -8.53,
+        -0.2,
+        26.69,
+        -33.4,
+        -13.08,
+        -9.69,
+        -2.13,
+        4.83,
+        16.78,
+        7.84,
+        -3.03,
+        2.11
+      ],
+      [
+        -8.527,
+        -0.197,
+        26.689,
+        -33.4,
+        -13.083,
+        -9.688,
+        -2.131,
+        4.835,
+        16.779,
+        7.838,
+        -3.034,
+        2.11
+      ],
+      [
+        -8.527,
+        -0.197,
+        26.689,
+        -33.4,
+        -13.083,
+        -9.688,
+        -2.131,
+        4.835,
+        16.779,
+        7.838,
+        -3.034,
+        2.11
+      ]
+    ],
+    "reference_expression": "\"amount\" - \"km_value\"",
+    "statement": "create column \"amount_minus_km_value\" = \"amount\" minus \"km_value\" (rounding is fine)",
+    "mention": [
+      "amount",
+      "km_value"
+    ]
+  },
+  "theme": "features"
+}

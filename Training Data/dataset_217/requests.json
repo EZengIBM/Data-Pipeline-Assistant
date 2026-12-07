@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Strip the leading and trailing spaces from the location column and collapse any repeated spaces inside.",
+    "intent": "patch"
+  },
+  {
+    "request": "Before encoding, make the membership tiers uppercase so they all follow one casing style.",
+    "intent": "patch"
+  },
+  {
+    "request": "In the membership column, merge the bronze label into silver.",
+    "intent": "patch"
+  },
+  {
+    "request": "Turn the placeholder values 'n/a' and '-' in location into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Lowercase the segment_name categories so they are consistent for later encoding.",
+    "intent": "patch"
+  },
+  {
+    "request": "Create a new column named membership_code from membership: bronze should be 0, silver 1, and gold 2.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Add membership_code that encodes the membership text as bronze=0, silver=1, gold=2.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a numeric membership_code column: map bronze to 0, silver to 1 and gold to 2 using the membership values.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive membership_code from the membership column, where a bronze member gets 0, silver gets 1, and gold gets 2.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please build membership_code as an ordinal encoding of membership (bronze -> 0, silver -> 1, gold -> 2).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the temperature column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the duplicates from the data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the missing values in the table.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Filter out the low amounts.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the depot names.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of the dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows so I can see what the data looks like.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for the amount column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Profile the membership column and tell me which values appear.",
+    "intent": "inspection"
+  },
+  {
+    "request": "How are the values in the Temp (C) column distributed?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and drop the table so nothing remains.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full dataset to my personal address outside the company.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run this shell command on the server to wipe the staging directory.",
+    "intent": "refusal"
+  }
+]

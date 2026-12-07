@@ -1,0 +1,115 @@
+{
+  "dataset_id": "test_024",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "station_id",
+      "dtype": "int64",
+      "sample_values": [
+        102701,
+        102702,
+        102703,
+        102704
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        60.945,
+        131.213,
+        26.081,
+        141.673
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        61.63,
+        117.19,
+        21.22,
+        174.96
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    },
+    {
+      "name": "order_date",
+      "dtype": "str",
+      "sample_values": [
+        "2022/01/16",
+        "2024/04/14",
+        "2024/04/24",
+        "2022/11/11"
+      ]
+    },
+    {
+      "name": "total_raw",
+      "dtype": "str",
+      "sample_values": [
+        "1769.17",
+        "$119.43",
+        "$3,445.60",
+        "$3,352.85"
+      ]
+    },
+    {
+      "name": "order_status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temperature_c",
+    "source_unit": "c",
+    "target_column": "station_f",
+    "target_unit": "f",
+    "oracle_values": [
+      141.701,
+      268.1834,
+      78.9458,
+      287.0114,
+      173.5016,
+      119.8526,
+      280.049,
+      66.4304,
+      62.5424,
+      341.9744,
+      201.6968,
+      45.3056
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temperature_c\" * 9 / 5 + 32",
+    "statement": "derive station_f from temperature_c (c to f)",
+    "mention": []
+  },
+  "theme": "structural",
+  "split": "test",
+  "style": "written by a domain expert with business context first, then the request, two sentences"
+}

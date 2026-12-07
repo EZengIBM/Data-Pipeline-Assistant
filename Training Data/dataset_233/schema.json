@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_233",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Route ID",
+      "dtype": "int64",
+      "sample_values": [
+        23301,
+        23302,
+        23303,
+        23304
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        158.799,
+        67.37,
+        134.103,
+        44.582
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        185.74,
+        61.58,
+        142.14,
+        55.37
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "sum",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_plus_distance_km",
+    "target_unit": null,
+    "oracle_values": [
+      344.539,
+      128.95,
+      276.243,
+      99.952,
+      329.729,
+      11.265,
+      15.965,
+      69.075,
+      104.087,
+      254.33599999999998,
+      130.81799999999998,
+      78.52600000000001
+    ],
+    "alt_oracles": [
+      [
+        344.5,
+        128.9,
+        276.2,
+        100.0,
+        329.7,
+        11.3,
+        16.0,
+        69.1,
+        104.1,
+        254.3,
+        130.8,
+        78.5
+      ],
+      [
+        344.54,
+        128.95,
+        276.24,
+        99.95,
+        329.73,
+        11.27,
+        15.96,
+        69.08,
+        104.09,
+        254.34,
+        130.82,
+        78.53
+      ],
+      [
+        344.539,
+        128.95,
+        276.243,
+        99.952,
+        329.729,
+        11.265,
+        15.965,
+        69.075,
+        104.087,
+        254.336,
+        130.818,
+        78.526
+      ],
+      [
+        344.539,
+        128.95,
+        276.243,
+        99.952,
+        329.729,
+        11.265,
+        15.965,
+        69.075,
+        104.087,
+        254.336,
+        130.818,
+        78.526
+      ]
+    ],
+    "reference_expression": "\"measurement\" + \"Distance (km)\"",
+    "statement": "create column \"measurement_plus_distance_km\" = \"measurement\" plus \"Distance (km)\" (rounding is fine)",
+    "mention": [
+      "measurement",
+      "Distance (km)"
+    ]
+  },
+  "theme": "features"
+}

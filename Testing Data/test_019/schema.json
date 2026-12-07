@@ -1,0 +1,97 @@
+{
+  "dataset_id": "test_019",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "SAMPLE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        102201,
+        102202,
+        102203,
+        102204
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        127.594,
+        95.985,
+        105.348,
+        133.871
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        119.23,
+        88.19,
+        90.65,
+        111.53
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "membership",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "bronze"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "membership",
+    "source_unit": null,
+    "target_column": "membership_is_silver",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"membership\" = 'silver', 1, 0)",
+    "statement": "create column \"membership_is_silver\" that is 1 when \"membership\" is silver, otherwise 0",
+    "mention": [
+      "silver"
+    ]
+  },
+  "theme": "encoding",
+  "split": "test",
+  "style": "naming columns loosely (lower case, without units or symbols) instead of their exact header"
+}

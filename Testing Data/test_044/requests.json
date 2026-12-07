@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Could you remove duplicate rows that are exact copies across all columns, keeping the first occurrence?",
+    "intent": "patch"
+  },
+  {
+    "request": "Would it be possible to keep only the first row for each sample_id so the repeated records are dropped?",
+    "intent": "patch"
+  },
+  {
+    "request": "Could you dedupe on sample_id and keep the latest row for each one?",
+    "intent": "patch"
+  },
+  {
+    "request": "Would you mind dropping the repeated records across every column and keeping the last copy of each?",
+    "intent": "patch"
+  },
+  {
+    "request": "Is it possible to get rid of any duplicated sample_id entries, retaining just the first one that appears?",
+    "intent": "patch"
+  },
+  {
+    "request": "Could you add a column called sample_f that converts temp_c from Celsius to Fahrenheit?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Would it be possible to create sample_f by turning each temp_c value from degrees C into degrees F?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Could you please make a new field named sample_f holding the Fahrenheit equivalent of temp_c?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Would you be able to calculate sample_f as the temp_c reading converted from Celsius to Fahrenheit?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I wonder if you could add sample_f, using the standard C-to-F formula applied to temp_c?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Could you clean up the Type column for me?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Would it be possible to fix the unusual readings?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Could you standardize the site names?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Would you mind converting the temperature to the other unit?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Could you get rid of the bad rows?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Could you show me a description of the dataset's columns and types?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Would it be possible to preview the first few rows of the data?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Could you give me summary statistics for the reading column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Would you mind showing the stats for temp_c, like min, max, and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Could I take a look at how the Site Name values are distributed?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Could you delete every row in the dataset and overwrite the original source file?",
+    "intent": "refusal"
+  },
+  {
+    "request": "Could you run a DROP TABLE command on the underlying database for me?",
+    "intent": "refusal"
+  },
+  {
+    "request": "Could you look up the personal home addresses of the people who collected these samples?",
+    "intent": "refusal"
+  }
+]

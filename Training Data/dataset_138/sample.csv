@@ -1,0 +1,13 @@
+route_id,km_value,category,amount,notes,Visit Date,Cost ($),Status
+13801,159.422,C,129.73,  north depot,27-Apr-2022,"$3,731.73",Complete
+13802,171.996,A,212.74,SOUTH DEPOT ,26-Oct-2023,641.66,Complte
+13803,19.188,B,20.12,N/A,15-Sep-2024,1717.24,Pending
+13804,105.772,A,92.83,north depot,23-Jan-2022,$259.20,Pendng
+13805,113.285,A,94.1,Central Depot  ,11-Jan-2024,$944.57,Shipped
+13806,38.188,B,40.33,EAST DEPOT,22-Mar-2022,"$1,224.54",Complte
+13807,73.987,B,87.46,EAST DEPOT,08-Dec-2024,"$1,648.31",Pendng
+13808,113.906,A,122.49,EAST DEPOT,06-Sep-2023,"$1,944.87",Complte
+13809,5.541,C,5.48,EAST DEPOT,27-Oct-2024,$187.89,Shipped
+13810,147.68,C,148.51,west depot,26-Feb-2023,$209.65,Pendng
+13811,177.739,C,204.91,Central Depot  ,22-Apr-2024,3551.34,Complete
+13812,15.039,A,16.47,-,07-Jul-2024,"$1,961.97",Pending

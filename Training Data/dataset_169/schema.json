@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_169",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "record_id",
+      "dtype": "int64",
+      "sample_values": [
+        16901,
+        16902,
+        16903,
+        16904
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        46.097,
+        3.175,
+        104.789,
+        135.414
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "Unit Price (GBP)",
+      "dtype": "float64",
+      "sample_values": [
+        45.48,
+        3.7,
+        106.34,
+        151.9
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "Unit Price (GBP)",
+    "source_unit": null,
+    "target_column": "unit_price_gbp_in_usd",
+    "target_unit": null,
+    "oracle_values": [
+      57.7596,
+      4.699000000000001,
+      135.05180000000001,
+      192.913,
+      90.4494,
+      77.3811,
+      203.7334,
+      164.1983,
+      114.8207,
+      19.2913,
+      257.6703,
+      162.1663
+    ],
+    "alt_oracles": [
+      [
+        57.76,
+        4.7,
+        135.05,
+        192.91,
+        90.45,
+        77.38,
+        203.73,
+        164.2,
+        114.82,
+        19.29,
+        257.67,
+        162.17
+      ]
+    ],
+    "reference_expression": "\"Unit Price (GBP)\" * 1.27",
+    "statement": "create column \"unit_price_gbp_in_usd\" = \"Unit Price (GBP)\" converted from GBP to USD at the fixed rate 1.27 (1 GBP = 1.27 USD); rounding to 2 decimals is fine",
+    "mention": [
+      "1.27"
+    ]
+  },
+  "theme": "units"
+}

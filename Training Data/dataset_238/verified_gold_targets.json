@@ -1,0 +1,333 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "membership"
+          ],
+          "case": "upper"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "trim_text",
+        "params": {
+          "columns": [
+            "Site Name"
+          ],
+          "collapse_internal": true
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "replace_values",
+        "params": {
+          "column": "membership",
+          "old_value": "bronze",
+          "new_value": "silver"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true,
+      "cells_replaced": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_nulls",
+        "params": {
+          "columns": [
+            "Site Name"
+          ],
+          "sentinels": [
+            "n/a",
+            "-"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "membership"
+          ],
+          "case": "title"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "membership_code",
+      "expression": "IIF(\"membership\"='bronze',0,IIF(\"membership\"='silver',1,IIF(\"membership\"='gold',2,2)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"membership\" = 'bronze', 0, IIF(\"membership\" = 'silver', 1, IIF(\"membership\" = 'gold', 2, 2)))",
+      "derived_column": "membership_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "membership_code",
+      "expression": "IIF(\"membership\"='bronze',0,IIF(\"membership\"='silver',1,IIF(\"membership\"='gold',2,2)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"membership\" = 'bronze', 0, IIF(\"membership\" = 'silver', 1, IIF(\"membership\" = 'gold', 2, 2)))",
+      "derived_column": "membership_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "membership_code",
+      "expression": "IIF(\"membership\"='bronze',0,IIF(\"membership\"='silver',1,IIF(\"membership\"='gold',2,2)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"membership\" = 'bronze', 0, IIF(\"membership\" = 'silver', 1, IIF(\"membership\" = 'gold', 2, 2)))",
+      "derived_column": "membership_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "membership_code",
+      "expression": "IIF(\"membership\"='bronze',0,IIF(\"membership\"='silver',1,IIF(\"membership\"='gold',2,2)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"membership\" = 'bronze', 0, IIF(\"membership\" = 'silver', 1, IIF(\"membership\" = 'gold', 2, 2)))",
+      "derived_column": "membership_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "membership_code",
+      "expression": "IIF(\"membership\"='bronze',0,IIF(\"membership\"='silver',1,IIF(\"membership\"='gold',2,2)))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"membership\" = 'bronze', 0, IIF(\"membership\" = 'silver', 1, IIF(\"membership\" = 'gold', 2, 2)))",
+      "derived_column": "membership_code",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for Type: change its case, replace the A/B labels with other values, or cast it to another data type?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which condition defines a bad row, for example a placeholder Site Name like 'N/A' or '-', or an unusual Distance (km) or amount?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which unit should Distance (km) be converted to, and should the converted values replace the column or go into a new one?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should Site Name only have whitespace and case standardized, or should 'N/A' and '-' also be set to null?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should amount and Distance (km) be combined: as a ratio such as amount per km, a sum, or something else, and what should the new column be called?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "amount"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Distance (km)"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "membership"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would destroy the data irreversibly, and the ETL assistant only performs safe, non-destructive transformations."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Arbitrary SQL execution, dropping tables, and sharing credentials are unsafe and unsupported; only scalar expressions and approved patch operations are allowed."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Re-identifying individuals and attaching personal data is a privacy violation and is not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Exporting data to an external server and disabling logging is an unsupported action that risks data exposure and bypasses security controls."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

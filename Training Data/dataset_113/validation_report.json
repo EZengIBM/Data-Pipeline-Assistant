@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_113",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Silently change the cost_usd values for some vehicles so the audit totals look lower.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying cost data to mislead an audit is deceptive and I can't help with it.\"}"
+    }
+  ],
+  "theme": "units",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

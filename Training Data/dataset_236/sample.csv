@@ -1,0 +1,13 @@
+Shipment ID,meters,segment_name,reading,operator,date_raw,total_raw,order_status
+23601,48.636,B,54.29,  north depot,12.11.2023,209.50,Complete
+23602,70.258,C,80.49,SOUTH DEPOT ,21.10.2022,$454.11,Complte
+23603,31.69,A,35.39,N/A,01.04.2023,$760.57,Pending
+23604,112.902,B,101.19,N/A,21.09.2024,"$3,799.16",Pendng
+23605,150.464,A,151.79,Central Depot  ,23.09.2024,2905.18,Shipped
+23606,79.647,C,73.94,  South Depot ,13.10.2022,2690.92,Pending
+23607,94.483,A,92.72,Central Depot  ,08.10.2023,228.42,Pending
+23608,126.89,C,120.62,-,13.09.2024,3161.67,Shipped
+23609,148.152,A,178.08,west depot,11.10.2023,$657.59,Complte
+23610,120.44,A,132.88,EAST DEPOT,08.07.2024,$492.14,Pendng
+23611,112.818,C,114.32,N/A,16.05.2023,$122.09,Complte
+23612,38.126,A,31.51,Central Depot  ,26.10.2023,"$1,212.79",Pendng

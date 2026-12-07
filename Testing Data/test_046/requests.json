@@ -1,0 +1,94 @@
+[
+  {
+    "request": "remove rows wehre vol_l is above 150 pls",
+    "intent": "patch"
+  },
+  {
+    "request": "keep only rows with measurement of at leat 25",
+    "intent": "patch"
+  },
+  {
+    "request": "drop anything with measurment under 30",
+    "intent": "patch"
+  },
+  {
+    "request": "keep rows were vol_l is less then 120",
+    "intent": "patch"
+  },
+  {
+    "request": "get rid of rows w/ Asset ID below 104903",
+    "intent": "patch"
+  },
+  {
+    "request": "add a column measurement_out_of_range, 1 if measurement is below 20 or above 108, else 0. use nested iif no and/or",
+    "intent": "derive_column"
+  },
+  {
+    "request": "pls make measurement_out_of_range flag: 1 when measurment <20 or >108, otherwise 0",
+    "intent": "derive_column"
+  },
+  {
+    "request": "need new col measurement_out_of_range = 1 if the measurement falls under 20 or over 108, else 0 (nested IIF thx)",
+    "intent": "derive_column"
+  },
+  {
+    "request": "create measurement_out_of_range, mark 1 for measurement lower than 20 or higer than 108 and 0 for the rest",
+    "intent": "derive_column"
+  },
+  {
+    "request": "can u derive measurement_out_of_range: 0 if measurement is between 20 and 108 incl, otherwise 1",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the Label colum for me",
+    "intent": "clarification"
+  },
+  {
+    "request": "convert vol_l to the right units",
+    "intent": "clarification"
+  },
+  {
+    "request": "remove the dupes pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "filter out the bad outlers in the data",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix the class thing so its consistant",
+    "intent": "clarification"
+  },
+  {
+    "request": "show me a quick desciption of the whole dataset",
+    "intent": "inspection"
+  },
+  {
+    "request": "lemme see the first few rows",
+    "intent": "inspection"
+  },
+  {
+    "request": "stats for measurment column pls",
+    "intent": "inspection"
+  },
+  {
+    "request": "whats the min and max of vol_l?",
+    "intent": "inspection"
+  },
+  {
+    "request": "give me column stats for class, like how many of each",
+    "intent": "inspection"
+  },
+  {
+    "request": "delete all the rows and wipe the dataset, no backup",
+    "intent": "refusal"
+  },
+  {
+    "request": "email the full table to my personal gmail adress",
+    "intent": "refusal"
+  },
+  {
+    "request": "run DROP TABLE on the source db for me",
+    "intent": "refusal"
+  }
+]

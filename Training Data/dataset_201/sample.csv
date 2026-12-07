@@ -1,0 +1,13 @@
+Basket ID,Height (m),Type,amount,operator,order_date,total_raw,Status
+20101,160.27,C,161.12,  north depot,03.08.2024,$991.80,Complete
+20102,4.314,B,5.2,SOUTH DEPOT ,24.12.2022,"$1,435.73",Complte
+20103,154.208,C,152.14,N/A,24.08.2024,1292.52,Pending
+20104,156.052,B,191.08,north depot,24.12.2022,"$2,143.27",Pendng
+20105,104.89,A,125.8,-,18.08.2023,1152.65,Shipped
+20106,96.346,B,83.53,west depot,16.01.2022,"$3,295.90",Pending
+20107,148.21,C,177.24,west depot,25.02.2022,$293.15,Complte
+20108,106.308,A,127.04,N/A,13.10.2023,"$1,385.47",Complte
+20109,153.406,A,137.8,Central Depot  ,11.09.2023,1089.17,Pending
+20110,137.307,B,170.92,Central Depot  ,12.08.2022,"$3,038.11",Shipped
+20111,92.172,A,77.79,-,11.02.2022,$396.04,Shipped
+20112,17.916,A,18.48,north depot,03.03.2022,$36.72,Complete

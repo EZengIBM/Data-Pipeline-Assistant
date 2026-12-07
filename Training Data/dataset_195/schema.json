@@ -1,0 +1,86 @@
+{
+  "dataset_id": "dataset_195",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "member_id",
+      "dtype": "int64",
+      "sample_values": [
+        19501,
+        19502,
+        19503,
+        19504
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        1.566,
+        115.425,
+        25.967,
+        113.323
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        1.64,
+        135.88,
+        26.75,
+        120.16
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" < 26, 1, IIF(\"value_raw\" > 123, 1, 0))",
+    "statement": "create column \"value_raw_out_of_range\" that is 1 when \"value_raw\" is below 26 or above 123, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "26",
+      "123"
+    ]
+  },
+  "theme": "validation"
+}

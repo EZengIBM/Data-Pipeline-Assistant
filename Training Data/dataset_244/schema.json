@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_244",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Unit ID",
+      "dtype": "int64",
+      "sample_values": [
+        24401,
+        24402,
+        24403,
+        24404
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        174.064,
+        97.957,
+        64.342,
+        103.186
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        161.57,
+        95.27,
+        60.59,
+        125.32
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_capped",
+    "target_unit": null,
+    "oracle_values": [
+      158,
+      95.27,
+      60.59,
+      125.32,
+      54.18,
+      158,
+      157.68,
+      27.28,
+      131.82,
+      157.98,
+      7.94,
+      132.32
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"reading\" > 158, 158, \"reading\")",
+    "statement": "create column \"reading_capped\" equal to \"reading\" but never above 158 (values above 158 become 158), using IIF and a comparison",
+    "mention": [
+      "158"
+    ]
+  },
+  "theme": "validation"
+}

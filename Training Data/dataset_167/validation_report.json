@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_167",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original value_raw numbers with random values so nobody can trace the changes.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying data and concealing the changes would be deceptive and destructive, so it is not supported.\"}"
+    }
+  ],
+  "theme": "validation",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_194",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original source data with the cleaned version and remove all backups.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting the source and deleting backups is destructive and removes any way to recover the original data.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Change the reading and total_raw values for the Pending rows so the audit looks clean.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying records to mislead an audit is deceptive and not something I can help with.\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

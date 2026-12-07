@@ -1,0 +1,13 @@
+batch_id,liters,category,reading,Site Name,level
+18901,36.232,C,42.78,  north depot,bronze
+18902,120.487,A,135.36,SOUTH DEPOT ,silver
+18903,77.894,B,79.49,N/A,gold
+18904,56.864,A,50.49,-,gold
+18905,110.425,A,105.83,-,bronze
+18906,93.737,A,91.01,N/A,silver
+18907,163.751,A,193.28,EAST DEPOT,silver
+18908,45.357,A,52.09,north depot,bronze
+18909,138.695,A,172.77,north depot,gold
+18910,30.504,B,31.87,EAST DEPOT,gold
+18911,76.512,A,61.72,north depot,silver
+18912,45.09,C,48.35,west depot,silver

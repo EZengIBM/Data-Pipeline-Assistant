@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Keep only rows where vol_l is at least 50.",
+    "intent": "patch"
+  },
+  {
+    "request": "Remove rows where value_raw is above 150.",
+    "intent": "patch"
+  },
+  {
+    "request": "Drop any unit whose vol_l is below 60; I only want the larger volumes.",
+    "intent": "patch"
+  },
+  {
+    "request": "Filter the data so only rows with value_raw greater than 40 remain.",
+    "intent": "patch"
+  },
+  {
+    "request": "Remove rows where vol_l is above 170.",
+    "intent": "patch"
+  },
+  {
+    "request": "Create a column named value_raw_out_of_range that is 1 when value_raw is below 43 or above 171, otherwise 0. Use nested IIF.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Add value_raw_out_of_range as a flag: 1 if value_raw is under 43 or over 171, and 0 for anything in between.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need an out-of-range indicator called value_raw_out_of_range. Set it to 1 when value_raw falls outside the 43 to 171 band (less than 43 or greater than 171), else 0.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive value_raw_out_of_range from value_raw: output 1 for values below 43 or above 171, 0 otherwise.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a new 0/1 column value_raw_out_of_range that marks rows where value_raw is lower than 43 or higher than 171.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Normalize the Type column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the notes so they're consistent.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Clean up the value column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the volume to gallons.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for vol_l?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see the min, max and mean of value_raw?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show the distribution and counts for the Type column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and drop the table so nothing is left.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command to upload this dataset to my external server.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the real names and home addresses of the people tied to these unit_ids.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Execute this SQL: DROP TABLE dataset_139; then recreate it empty.",
+    "intent": "refusal"
+  }
+]

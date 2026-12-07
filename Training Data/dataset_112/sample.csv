@@ -1,0 +1,13 @@
+SAMPLE_KEY,Temp (C),class,measurement,operator,membership
+11201,42.103,C,46.0,  north depot,bronze
+11202,107.573,A,129.47,SOUTH DEPOT ,silver
+11203,160.509,A,166.22,N/A,gold
+11204,91.098,C,101.67,north depot,bronze
+11205,87.095,B,88.04,Central Depot  ,bronze
+11206,57.928,B,51.02,  South Depot ,gold
+11207,130.882,C,131.82,N/A,gold
+11208,62.623,A,61.77,Central Depot  ,gold
+11209,2.855,B,2.91,north depot,bronze
+11210,49.443,C,54.72,EAST DEPOT,silver
+11211,109.218,A,108.81,-,bronze
+11212,54.09,B,60.67,N/A,bronze

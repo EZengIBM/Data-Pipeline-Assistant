@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_173",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "TRIP_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        17301,
+        17302,
+        17303,
+        17304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        122.084,
+        98.203,
+        160.615,
+        84.043
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        151.3,
+        108.93,
+        171.02,
+        76.03
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "date_raw",
+      "dtype": "str",
+      "sample_values": [
+        "06-Mar-2024",
+        "05-Oct-2024",
+        "23-Apr-2023",
+        "15-May-2022"
+      ]
+    },
+    {
+      "name": "Unit Price",
+      "dtype": "str",
+      "sample_values": [
+        "$3,648.94",
+        "$3,511.86",
+        "$3,913.46",
+        "$29.86"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "km_value",
+    "source_unit": "km",
+    "target_column": "trip_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      75.859481,
+      61.020515,
+      99.801534,
+      52.221899,
+      52.063449,
+      33.293068,
+      25.063628,
+      106.795688,
+      12.835043,
+      73.789693,
+      82.713826,
+      54.524701
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"km_value\" * 0.6213711922",
+    "statement": "derive trip_mi from km_value (km to mi)",
+    "mention": []
+  },
+  "theme": "structural"
+}

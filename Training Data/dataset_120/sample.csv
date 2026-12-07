@@ -1,0 +1,13 @@
+patient_id,kg_value,segment_name,amount,operator
+12001,100.957,A,91.33,  north depot
+12002,20.634,B,23.49,SOUTH DEPOT 
+12003,141.077,A,140.11,N/A
+12004,14.03,C,13.68,north depot
+12005,18.397,B,17.24,N/A
+12006,166.982,B,142.61,-
+12007,69.158,C,70.94,Central Depot  
+12008,138.935,B,126.7,  South Depot 
+12009,46.338,B,40.48,EAST DEPOT
+12010,108.048,A,116.19,N/A
+12011,56.935,A,57.16,west depot
+12012,67.23,C,68.21,-

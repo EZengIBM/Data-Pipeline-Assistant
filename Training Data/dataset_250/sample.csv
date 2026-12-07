@@ -1,0 +1,13 @@
+ward_id,wt_kg,Type,amount,location,Date Recorded,price_text,status
+25001,108.211,B,133.8,  north depot,"Jun 03, 2022",1467.14,Complete
+25002,74.503,B,90.52,SOUTH DEPOT ,"Feb 26, 2023",1080.87,Complte
+25003,9.15,B,9.29,N/A,"Sep 09, 2023",2534.15,Pending
+25004,101.802,B,123.77,EAST DEPOT,"Oct 04, 2024","$1,191.42",Pendng
+25005,6.304,A,5.22,N/A,"Mar 17, 2022","$3,800.91",Shipped
+25006,51.497,B,42.84,EAST DEPOT,"May 03, 2022",$462.08,Complete
+25007,138.51,B,152.15,EAST DEPOT,"Jul 05, 2023",967.40,Complte
+25008,109.099,A,105.07,EAST DEPOT,"Feb 24, 2023","$1,500.39",Complete
+25009,38.741,A,47.83,Central Depot  ,"Nov 07, 2022","$3,992.83",Pendng
+25010,125.922,B,146.93,  South Depot ,"Mar 28, 2023",827.19,Complte
+25011,34.58,B,33.36,  South Depot ,"Dec 06, 2024",3059.68,Complete
+25012,47.543,A,54.57,west depot,"Aug 20, 2024",1833.08,Shipped

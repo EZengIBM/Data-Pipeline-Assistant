@@ -1,0 +1,88 @@
+{
+  "dataset_id": "test_032",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "MEMBER_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        103501,
+        103502,
+        103503,
+        103504
+      ]
+    },
+    {
+      "name": "wt_kg",
+      "dtype": "float64",
+      "sample_values": [
+        93.044,
+        56.26,
+        108.575,
+        150.627
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        101.6,
+        51.61,
+        134.45,
+        145.21
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"reading\" < 53, 1, IIF(\"reading\" > 150, 1, 0))",
+    "statement": "create column \"reading_out_of_range\" that is 1 when \"reading\" is below 53 or above 150, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "53",
+      "150"
+    ]
+  },
+  "theme": "validation",
+  "split": "test",
+  "style": "with small typos and casual spelling, as typed in a hurry"
+}

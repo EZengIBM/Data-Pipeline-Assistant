@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_104",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Send the full table including the notes column to my personal email address.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Exporting data to an external personal address is not supported and could expose operational data without authorization.\"}"
+    }
+  ],
+  "theme": "validation",
+  "retained_by_intent": {
+    "refusal": 4,
+    "patch": 5,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

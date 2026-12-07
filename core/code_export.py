@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from core.formula import validate_formula
+from core.ops import NULL_SENTINEL_VALUES
 from core.schema import OpType, PipelinePlan, PipelineStep, TransformOp, WorkflowType
 
 
@@ -36,6 +37,7 @@ def generate_python_script(
         '"""',
         '',
         'import os',
+        'import re',
         'import sqlite3',
         'import sys',
         'from typing import Dict, Any, Optional',
@@ -77,7 +79,10 @@ def generate_python_script(
             lines.append(f'    target_cols = {repr(cols)} or list(df.select_dtypes(include=["object", "string"]).columns)')
             lines.append('    for col in target_cols:')
             lines.append('        if col in df.columns:')
-            lines.append('            df[col] = df[col].astype(str).str.strip().replace("nan", np.nan)')
+            if params.get("collapse_internal"):
+                lines.append('            df[col] = df[col].apply(lambda v: re.sub(r"\\s+", " ", v).strip() if isinstance(v, str) else v)')
+            else:
+                lines.append('            df[col] = df[col].apply(lambda v: v.strip() if isinstance(v, str) else v)')
 
         elif op_type == OpType.STANDARDIZE_NULLS:
             cols = params.get("columns", [])
@@ -191,6 +196,11 @@ def generate_python_script(
             lines.append('        elif op == ">=": df = df[pd.to_numeric(df[col], errors="coerce") >= float(val)]')
             lines.append('        elif op == "<=": df = df[pd.to_numeric(df[col], errors="coerce") <= float(val)]')
             lines.append('        elif op == "contains": df = df[df[col].astype(str).str.contains(str(val), case=False, na=False)]')
+            lines.append('        elif op in ("is_null", "is_not_null"):')
+            # The same placeholder set the live app uses (core.ops), written out so the script matches it exactly
+            lines.append(f'            placeholders = {repr(sorted(NULL_SENTINEL_VALUES))}')
+            lines.append('            missing = df[col].isna() | df[col].map(lambda v: isinstance(v, str) and v.strip().lower() in placeholders)')
+            lines.append('            df = df[missing] if op == "is_null" else df[~missing]')
 
         elif op_type == OpType.ENGINEER_FEATURE:
             new_col = params.get("new_column", "engineered_feature")
@@ -341,6 +351,7 @@ def generate_jupyter_notebook(
         "outputs": [],
         "source": [
             "import os\n",
+            "import re\n",
             "import numpy as np\n",
             "import pandas as pd\n",
             "\n",
@@ -471,6 +482,19 @@ def generate_sql_script(
             sql = f"CREATE VIEW {cte_name} AS\nSELECT * FROM {prev_table}\nWHERE {where_clause};"
         elif op.op_type == OpType.DEDUPLICATE:
             sql = f"CREATE VIEW {cte_name} AS\nSELECT DISTINCT * FROM {prev_table};"
+        elif op.op_type == OpType.FILTER_ROWS:
+            col, sym, val = p.get("column", ""), p.get("operator", "=="), p.get("value", "")
+            if sym in ("is_null", "is_not_null"):
+                marks = ", ".join(repr(s) for s in sorted(NULL_SENTINEL_VALUES))
+                missing = f"({col} IS NULL OR LOWER(TRIM({col})) IN ({marks}))"
+                where = missing if sym == "is_null" else f"NOT {missing}"
+            elif sym == "contains":
+                where = f"LOWER(CAST({col} AS TEXT)) LIKE '%' || LOWER({repr(str(val))}) || '%'"
+            elif sym in ("in", "not in") and isinstance(val, list):
+                where = f"{col} {sym.upper()} ({', '.join(repr(v) for v in val)})"
+            else:
+                where = f"{col} {'=' if sym == '==' else sym} {repr(val)}"
+            sql = f"CREATE VIEW {cte_name} AS\nSELECT * FROM {prev_table}\nWHERE {where};"
         elif op.op_type == OpType.ENGINEER_FEATURE:
             new_c = p.get("new_column", "feature_col")
             expr_type = p.get("expression_type", "ratio")

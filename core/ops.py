@@ -77,7 +77,8 @@ def trim_text_op(
         if col in df_out.columns:
             series = df_out[col]
             if params.get("collapse_internal"):
-                trimmed = series.apply(lambda x: re.sub(_WS_PATTERN, " ", x).strip() if isinstance(x, str) else x)
+                # A run of whitespace becomes ONE space ('a   b' -> 'a b'); the pattern needs the + to match a run
+                trimmed = series.apply(lambda x: re.sub(rf"{_WS_PATTERN}+", " ", x).strip() if isinstance(x, str) else x)
             else:
                 trimmed = series.apply(lambda x: re.sub(rf"^{_WS_PATTERN}+|{_WS_PATTERN}+$", "", x) if isinstance(x, str) else x)
             diff_mask = (series != trimmed) & series.notna()
@@ -350,7 +351,13 @@ def filter_rows_op(
 
     rows_before = len(df_out)
     if column and column in df_out.columns:
-        if operator == "==":
+        if operator in ("is_null", "is_not_null"):
+            # Keep the rows that do (is_not_null) or don't (is_null) have a value. A missing value is a true null
+            # or text that is only a placeholder ('N/A', '-', '?', blank); the same sentinels standardize_nulls uses.
+            missing = df_out[column].isna() | df_out[column].map(
+                lambda v: isinstance(v, str) and v.strip().lower() in NULL_SENTINEL_VALUES)
+            df_out = df_out[missing] if operator == "is_null" else df_out[~missing]
+        elif operator == "==":
             df_out = df_out[df_out[column] == value]
         elif operator == "!=":
             df_out = df_out[df_out[column] != value]
@@ -664,6 +671,10 @@ def generate_sql_for_op(table_name: str, op: TransformOp, current_columns: List[
         col = params.get("column", "")
         op_sym = params.get("operator", "==")
         val = params.get("value", "")
+        if op_sym in ("is_null", "is_not_null"):
+            placeholders = ", ".join(repr(s) for s in sorted(NULL_SENTINEL_VALUES))
+            is_missing = f'("{col}" IS NULL OR LOWER(TRIM("{col}")) IN ({placeholders}))'
+            return f'SELECT * FROM {table_name} WHERE {"" if op_sym == "is_null" else "NOT "}{is_missing}'
         sql_op = "=" if op_sym == "==" else op_sym
         return f'SELECT * FROM {table_name} WHERE "{col}" {sql_op} {repr(val)}'
 

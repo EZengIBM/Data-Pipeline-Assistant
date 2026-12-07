@@ -1,0 +1,13 @@
+SAMPLE_KEY,Temp (C),segment_name,amount,Label
+23201,18.781,A,18.75,  north depot
+23202,54.227,C,61.86,SOUTH DEPOT 
+23203,6.013,C,6.67,N/A
+23204,41.003,C,45.91,EAST DEPOT
+23205,54.887,B,47.76,  South Depot 
+23206,178.835,A,179.88,N/A
+23207,104.964,C,114.64,west depot
+23208,21.27,B,24.03,Central Depot  
+23209,141.988,C,146.08,  South Depot 
+23210,69.339,A,77.95,west depot
+23211,4.862,B,4.54,Central Depot  
+23212,4.179,B,4.07,north depot

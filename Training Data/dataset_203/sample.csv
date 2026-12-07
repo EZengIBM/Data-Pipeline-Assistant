@@ -1,0 +1,13 @@
+FLEET_KEY,km_value,class,amount,Label,membership
+20301,123.152,C,109.2,  north depot,bronze
+20302,74.337,C,70.23,SOUTH DEPOT ,silver
+20303,52.825,A,45.94,N/A,gold
+20304,131.466,C,110.73,N/A,bronze
+20305,46.597,C,39.69,north depot,gold
+20306,129.615,C,160.07,N/A,gold
+20307,127.875,B,158.11,west depot,bronze
+20308,55.092,A,57.22,EAST DEPOT,gold
+20309,33.987,B,28.65,N/A,bronze
+20310,170.328,C,142.43,-,gold
+20311,113.354,B,107.96,EAST DEPOT,bronze
+20312,62.415,B,69.65,EAST DEPOT,gold

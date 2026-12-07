@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_152",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sensor ID",
+      "dtype": "int64",
+      "sample_values": [
+        15201,
+        15202,
+        15203,
+        15204
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        143.575,
+        88.53,
+        36.21,
+        157.755
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        147.37,
+        100.37,
+        39.79,
+        160.22
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "Visit Date",
+      "dtype": "str",
+      "sample_values": [
+        "2023/12/27",
+        "2022/09/04",
+        "2024/05/26",
+        "2023/01/18"
+      ]
+    },
+    {
+      "name": "Cost ($)",
+      "dtype": "str",
+      "sample_values": [
+        "3259.45",
+        "1213.89",
+        "$2,332.75",
+        "1304.15"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Temp (C)",
+    "source_unit": "c",
+    "target_column": "sensor_f",
+    "target_unit": "f",
+    "oracle_values": [
+      290.435,
+      191.354,
+      97.178,
+      315.959,
+      223.0484,
+      76.6796,
+      351.1796,
+      56.7806,
+      240.7586,
+      345.4412,
+      312.5642,
+      125.6234
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Temp (C)\" * 9 / 5 + 32",
+    "statement": "derive sensor_f from Temp (C) (c to f)",
+    "mention": []
+  },
+  "theme": "structural"
+}

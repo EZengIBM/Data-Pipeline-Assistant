@@ -1,0 +1,13 @@
+route_id,Distance (km),Type,value_raw,notes,level
+16801,117.361,A,134.59,  north depot,bronze
+16802,142.415,B,149.9,SOUTH DEPOT ,silver
+16803,147.911,B,156.28,N/A,gold
+16804,78.036,B,78.97,west depot,gold
+16805,91.285,A,99.77,  South Depot ,bronze
+16806,146.309,C,126.75,-,gold
+16807,110.145,C,134.02,west depot,bronze
+16808,172.383,B,173.09,  South Depot ,silver
+16809,55.425,A,54.5,north depot,bronze
+16810,150.485,B,128.99,N/A,bronze
+16811,155.413,A,187.73,-,gold
+16812,92.958,C,114.11,north depot,silver

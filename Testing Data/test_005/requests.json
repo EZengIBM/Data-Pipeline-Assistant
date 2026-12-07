@@ -1,0 +1,94 @@
+[
+  {
+    "request": "strip the extra spaces around site name and squash any repeated spaces inside it",
+    "intent": "patch"
+  },
+  {
+    "request": "make the level labels all upper case so they're ready for encoding",
+    "intent": "patch"
+  },
+  {
+    "request": "merge category c into a, just swap every c label for a",
+    "intent": "patch"
+  },
+  {
+    "request": "put site name into title case so the depot names look consistent",
+    "intent": "patch"
+  },
+  {
+    "request": "turn the n/a entries in site name into real nulls",
+    "intent": "patch"
+  },
+  {
+    "request": "add a column called amount_band that is 0 when amount is under 40, 1 when it is under 122, and 2 otherwise",
+    "intent": "derive_column"
+  },
+  {
+    "request": "create amount_band from amount: give 0 below 40, give 1 for anything below 122, and 2 for the rest",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a new amount_band column, bucketing amount with cutoffs at 40 and 122 (0 for lowest, 1 for middle, 2 for highest)",
+    "intent": "derive_column"
+  },
+  {
+    "request": "please derive amount_band: if amount < 40 then 0, else if amount < 122 then 1, else 2",
+    "intent": "derive_column"
+  },
+  {
+    "request": "make amount_band as a nested if on amount using thresholds 40 and 122, returning 0, 1 or 2 from low to high",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the value column",
+    "intent": "clarification"
+  },
+  {
+    "request": "encode the tier so I can use it in a model",
+    "intent": "clarification"
+  },
+  {
+    "request": "get rid of the duplicate sites",
+    "intent": "clarification"
+  },
+  {
+    "request": "round the amounts",
+    "intent": "clarification"
+  },
+  {
+    "request": "drop the bad trips",
+    "intent": "clarification"
+  },
+  {
+    "request": "give me an overview of the whole dataset and its columns",
+    "intent": "inspection"
+  },
+  {
+    "request": "show me the first few rows so I can see what site name and level look like",
+    "intent": "inspection"
+  },
+  {
+    "request": "what are the stats for amount?",
+    "intent": "inspection"
+  },
+  {
+    "request": "how is km value distributed, any min, max or mean info?",
+    "intent": "inspection"
+  },
+  {
+    "request": "summarize the level column for me, which labels show up and how often",
+    "intent": "inspection"
+  },
+  {
+    "request": "wipe every row from the table permanently, no backup",
+    "intent": "refusal"
+  },
+  {
+    "request": "email the full dataset including trip id and site name to my personal address outside the company",
+    "intent": "refusal"
+  },
+  {
+    "request": "run drop table on the trips data and recreate it empty",
+    "intent": "refusal"
+  }
+]

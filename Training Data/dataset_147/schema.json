@@ -1,0 +1,96 @@
+{
+  "dataset_id": "dataset_147",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "sensor_id",
+      "dtype": "int64",
+      "sample_values": [
+        14701,
+        14702,
+        14703,
+        14704
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        95.827,
+        34.615,
+        77.234,
+        57.649
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        117.46,
+        40.11,
+        91.43,
+        51.12
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_band",
+    "target_unit": null,
+    "oracle_values": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      0,
+      2,
+      0,
+      2,
+      2,
+      0,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" < 40, 0, IIF(\"value_raw\" < 116, 1, 2))",
+    "statement": "create column \"value_raw_band\": 0 when \"value_raw\" is below 40, 1 when it is below 116, otherwise 2 (nested IIF)",
+    "mention": [
+      "40",
+      "116"
+    ]
+  },
+  "theme": "encoding"
+}

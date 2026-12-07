@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_204",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "unit_id",
+      "dtype": "int64",
+      "sample_values": [
+        20401,
+        20402,
+        20403,
+        20404
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        179.551,
+        168.333,
+        84.015,
+        44.293
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        163.97,
+        162.39,
+        102.77,
+        42.4
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "vol_l",
+    "source_unit": "l",
+    "target_column": "unit_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      47.432356,
+      44.468874,
+      22.194415,
+      11.700973,
+      11.665045,
+      29.416351,
+      3.153686,
+      45.200631,
+      6.248726,
+      17.314893,
+      17.211338,
+      30.242417
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"vol_l\" * 0.2641720524",
+    "statement": "derive unit_gal from vol_l (l to gal)",
+    "mention": []
+  },
+  "theme": "units"
+}

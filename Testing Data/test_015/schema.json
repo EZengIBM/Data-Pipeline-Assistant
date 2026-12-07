@@ -1,0 +1,85 @@
+{
+  "dataset_id": "test_015",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "ROUTE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        101801,
+        101802,
+        101803,
+        101804
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        71.038,
+        167.437,
+        102.512,
+        35.204
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        null,
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        67.01,
+        null,
+        108.85,
+        35.12
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        null
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "missing_flag",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_missing",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(COALESCE(\"amount\", '') = '', 1, 0)",
+    "statement": "create column \"amount_missing\" that is 1 when \"amount\" is empty/missing and 0 otherwise, written as IIF(COALESCE(\"amount\", '') = '', 1, 0)",
+    "mention": []
+  },
+  "theme": "missing",
+  "split": "test",
+  "style": "terse, lower-case, like a quick chat message, with abbreviations (e.g. 'pls', 'w/', 'col')"
+}

@@ -1,0 +1,13 @@
+TRIP_KEY,km_value,category,amount,operator,date_raw,Unit Price,state_label
+17301,122.084,A,151.3,  north depot,06-Mar-2024,"$3,648.94",Complete
+17302,98.203,B,108.93,SOUTH DEPOT ,05-Oct-2024,"$3,511.86",Complte
+17303,160.615,C,171.02,N/A,23-Apr-2023,"$3,913.46",Pending
+17304,84.043,C,76.03,EAST DEPOT,15-May-2022,$29.86,Pendng
+17305,83.788,B,80.59,  South Depot ,26-Aug-2024,"$2,758.86",Shipped
+17306,53.58,A,60.76,EAST DEPOT,09-Oct-2024,$448.23,Complete
+17307,40.336,B,43.25,north depot,04-May-2022,$435.75,Complete
+17308,171.871,C,166.87,  South Depot ,14-Jan-2023,"$1,567.79",Shipped
+17309,20.656,A,17.04,  South Depot ,06-Dec-2024,2420.12,Complete
+17310,118.753,A,123.83,west depot,28-Aug-2024,511.24,Shipped
+17311,133.115,C,154.64,N/A,07-Apr-2023,"$1,270.68",Pending
+17312,87.749,C,83.75,EAST DEPOT,27-Nov-2023,78.07,Complte

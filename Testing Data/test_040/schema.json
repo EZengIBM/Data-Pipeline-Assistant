@@ -1,0 +1,97 @@
+{
+  "dataset_id": "test_040",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "vehicle_id",
+      "dtype": "int64",
+      "sample_values": [
+        104301,
+        104302,
+        104303,
+        104304
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        81.28,
+        20.419,
+        39.274,
+        49.717
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        79.52,
+        18.69,
+        41.01,
+        40.26
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "membership",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "membership",
+    "source_unit": null,
+    "target_column": "membership_is_gold",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"membership\" = 'gold', 1, 0)",
+    "statement": "create column \"membership_is_gold\" that is 1 when \"membership\" is gold, otherwise 0",
+    "mention": [
+      "gold"
+    ]
+  },
+  "theme": "encoding",
+  "split": "test",
+  "style": "naming columns loosely (lower case, without units or symbols) instead of their exact header"
+}

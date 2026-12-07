@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_130",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "patient_id",
+      "dtype": "int64",
+      "sample_values": [
+        13001,
+        13002,
+        13003,
+        13004
+      ]
+    },
+    {
+      "name": "mass kg",
+      "dtype": "float64",
+      "sample_values": [
+        22.414,
+        133.811,
+        76.292,
+        145.235
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        19.77,
+        123.14,
+        81.79,
+        158.22
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "mass kg",
+    "source_unit": "kg",
+    "target_column": "patient_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      49.414411,
+      295.002758,
+      168.195069,
+      320.188366,
+      339.359765,
+      385.024113,
+      308.570005,
+      271.012054,
+      104.457224,
+      137.910168,
+      391.743803,
+      59.447649,
+      49.414411,
+      385.024113,
+      137.910168,
+      168.195069
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"mass kg\" * 2.2046226218",
+    "statement": "derive patient_lb from mass kg (kg to lb)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

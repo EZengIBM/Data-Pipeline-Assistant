@@ -1,0 +1,13 @@
+sensor_id,celsius,Type,value_raw,location
+15701,134.394,C,153.65,  north depot
+15702,23.547,B,,SOUTH DEPOT 
+15703,121.271,,133.34,N/A
+15704,24.822,B,30.9,
+15705,120.469,A,132.1,Central Depot  
+15706,19.467,A,22.37,Central Depot  
+15707,164.892,,,N/A
+15708,45.965,B,44.78,north depot
+15709,130.864,B,145.83,west depot
+15710,63.134,B,76.06,N/A
+15711,65.74,A,,N/A
+15712,166.687,C,174.6,

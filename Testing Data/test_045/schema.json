@@ -1,0 +1,115 @@
+{
+  "dataset_id": "test_045",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Route ID",
+      "dtype": "int64",
+      "sample_values": [
+        104801,
+        104802,
+        104803,
+        104804
+      ]
+    },
+    {
+      "name": "dist_km",
+      "dtype": "float64",
+      "sample_values": [
+        156.724,
+        133.191,
+        98.72,
+        167.506
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        130.91,
+        120.3,
+        110.99,
+        177.06
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    },
+    {
+      "name": "date_raw",
+      "dtype": "str",
+      "sample_values": [
+        "26-Nov-2023",
+        "05-Jul-2023",
+        "21-Jul-2022",
+        "01-Feb-2024"
+      ]
+    },
+    {
+      "name": "Cost ($)",
+      "dtype": "str",
+      "sample_values": [
+        "$3,907.68",
+        "$40.96",
+        "3343.41",
+        "$551.10"
+      ]
+    },
+    {
+      "name": "Status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "dist_km",
+    "source_unit": "km",
+    "target_column": "route_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      97.383779,
+      82.76105,
+      61.341764,
+      104.083403,
+      103.744756,
+      83.942898,
+      39.35268,
+      110.397156,
+      62.261393,
+      47.777231,
+      109.539042,
+      39.285572
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"dist_km\" * 0.6213711922",
+    "statement": "derive route_mi from dist_km (km to mi)",
+    "mention": []
+  },
+  "theme": "structural",
+  "split": "test",
+  "style": "written by a domain expert with business context first, then the request, two sentences"
+}

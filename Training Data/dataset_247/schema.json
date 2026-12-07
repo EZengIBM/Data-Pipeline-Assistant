@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_247",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "site_id",
+      "dtype": "int64",
+      "sample_values": [
+        24701,
+        24702,
+        24703,
+        24704
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        85.137,
+        166.002,
+        143.48,
+        65.329
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        68.77,
+        198.76,
+        170.99,
+        52.45
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "ratio",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_per_temp_c",
+    "target_unit": null,
+    "oracle_values": [
+      0.8077569094518247,
+      1.1973349718678088,
+      1.191734039587399,
+      0.8028593733257819,
+      0.9066494356157744,
+      0.9740782930014169,
+      0.8509871739443724,
+      1.0559988403581713,
+      1.169331289239305,
+      1.2020525978191148,
+      1.227729232864276,
+      0.954954801586626
+    ],
+    "alt_oracles": [
+      [
+        0.8,
+        1.2,
+        1.2,
+        0.8,
+        0.9,
+        1.0,
+        0.9,
+        1.1,
+        1.2,
+        1.2,
+        1.2,
+        1.0
+      ],
+      [
+        0.81,
+        1.2,
+        1.19,
+        0.8,
+        0.91,
+        0.97,
+        0.85,
+        1.06,
+        1.17,
+        1.2,
+        1.23,
+        0.95
+      ],
+      [
+        0.808,
+        1.197,
+        1.192,
+        0.803,
+        0.907,
+        0.974,
+        0.851,
+        1.056,
+        1.169,
+        1.202,
+        1.228,
+        0.955
+      ],
+      [
+        0.8078,
+        1.1973,
+        1.1917,
+        0.8029,
+        0.9066,
+        0.9741,
+        0.851,
+        1.056,
+        1.1693,
+        1.2021,
+        1.2277,
+        0.955
+      ]
+    ],
+    "reference_expression": "\"value_raw\" / NULLIF(\"Temp (C)\", 0)",
+    "statement": "create column \"value_raw_per_temp_c\" = \"value_raw\" divided by \"Temp (C)\" (rounding is fine)",
+    "mention": [
+      "value_raw",
+      "Temp (C)"
+    ]
+  },
+  "theme": "features"
+}

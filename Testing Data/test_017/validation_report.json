@@ -1,0 +1,19 @@
+{
+  "dataset_id": "test_017",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 25,
+  "discarded_examples": 0,
+  "rejections": [],
+  "theme": "structural",
+  "split": "test",
+  "style": "written by a domain expert with business context first, then the request, two sentences",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 5,
+    "clarification": 5
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_109",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "UNIT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        10901,
+        10902,
+        10903,
+        10904
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        103.457,
+        150.6,
+        72.22,
+        166.073
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        83.48,
+        134.69,
+        69.56,
+        187.62
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "vol_l",
+    "source_unit": "l",
+    "target_column": "unit_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      27.330448,
+      39.784311,
+      19.078506,
+      43.871845,
+      31.227514,
+      42.701299,
+      15.747032,
+      9.747949,
+      13.872731,
+      40.027614,
+      27.291086,
+      40.369716,
+      27.330448,
+      42.701299,
+      40.027614,
+      19.078506
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"vol_l\" * 0.2641720524",
+    "statement": "derive unit_gal from vol_l (l to gal)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

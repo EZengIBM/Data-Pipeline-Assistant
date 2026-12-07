@@ -1,0 +1,102 @@
+{
+  "dataset_id": "test_020",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "FLEET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        102301,
+        102302,
+        102303,
+        102304
+      ]
+    },
+    {
+      "name": "distance_km",
+      "dtype": "float64",
+      "sample_values": [
+        4.639,
+        163.794,
+        77.912,
+        178.475
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "Unit Price (USD)",
+      "dtype": "float64",
+      "sample_values": [
+        4.01,
+        197.67,
+        80.62,
+        183.48
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "Unit Price (USD)",
+    "source_unit": null,
+    "target_column": "Price (CAD)",
+    "target_unit": null,
+    "oracle_values": [
+      5.4937000000000005,
+      270.8079,
+      110.44940000000001,
+      251.3676,
+      54.895900000000005,
+      27.358900000000002,
+      35.620000000000005,
+      46.7992,
+      177.7712,
+      125.4235,
+      32.23610000000001,
+      38.7984
+    ],
+    "alt_oracles": [
+      [
+        5.49,
+        270.81,
+        110.45,
+        251.37,
+        54.9,
+        27.36,
+        35.62,
+        46.8,
+        177.77,
+        125.42,
+        32.24,
+        38.8
+      ]
+    ],
+    "reference_expression": "\"Unit Price (USD)\" * 1.37",
+    "statement": "create column \"Price (CAD)\" = \"Unit Price (USD)\" converted from USD to CAD at the fixed rate 1.37 (1 USD = 1.37 CAD); rounding to 2 decimals is fine",
+    "mention": [
+      "1.37"
+    ]
+  },
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes"
+}

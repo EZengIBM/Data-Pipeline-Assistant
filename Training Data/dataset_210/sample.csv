@@ -1,0 +1,13 @@
+clinic_id,Weight (kg),Type,reading,operator,level
+21001,101.379,B,92.64,  north depot,bronze
+21002,27.5,C,34.06,SOUTH DEPOT ,silver
+21003,114.71,B,98.08,N/A,gold
+21004,40.507,C,41.05,north depot,silver
+21005,124.181,C,110.43,west depot,silver
+21006,121.706,B,152.13,N/A,bronze
+21007,179.171,B,222.32,west depot,silver
+21008,19.601,B,17.13,north depot,bronze
+21009,73.243,A,78.81,west depot,bronze
+21010,124.832,A,101.95,  South Depot ,silver
+21011,156.619,A,128.16,N/A,silver
+21012,130.175,C,139.73,Central Depot  ,gold

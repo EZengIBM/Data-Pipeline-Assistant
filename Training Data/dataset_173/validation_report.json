@@ -1,0 +1,17 @@
+{
+  "dataset_id": "dataset_173",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 25,
+  "discarded_examples": 0,
+  "rejections": [],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 5,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

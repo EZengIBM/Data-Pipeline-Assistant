@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_103",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Disallowed SQL syntax node: Cast",
+      "intent": "derive_column",
+      "request": "Derive trip_mi as km_value expressed in miles, keeping full precision with no rounding.",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"trip_mi\", \"expression\": \"CAST(km_value AS REAL) / 1.609344\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Use the Trip IDs and sites to work out which individual drivers these trips belong to and list their personal details.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals from trip data is a privacy violation and is not supported.\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "refusal": 4,
+    "patch": 5,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 4
+  }
+}

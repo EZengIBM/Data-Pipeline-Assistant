@@ -1,0 +1,26 @@
+{
+  "dataset_id": "test_026",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "send the operator names and asset ids to my personal email",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Exporting operator information to an external personal address is a privacy risk and is not supported.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "split": "test",
+  "style": "naming columns loosely (lower case, without units or symbols) instead of their exact header",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5
+  }
+}

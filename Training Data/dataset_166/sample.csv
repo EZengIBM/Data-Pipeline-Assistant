@@ -1,0 +1,13 @@
+order_id,meters,category,measurement,operator,date_raw,Unit Price,state_label
+16601,88.515,B,107.1,  north depot,15.02.2023,$470.27,Complete
+16602,80.904,C,98.31,SOUTH DEPOT ,24.08.2022,2545.70,Complte
+16603,35.154,C,40.37,N/A,23.10.2024,$372.04,Pending
+16604,47.518,B,56.16,N/A,18.01.2024,$785.16,Pendng
+16605,35.697,B,30.04,west depot,28.06.2022,2246.80,Shipped
+16606,157.605,B,184.09,-,28.10.2023,1604.74,Complte
+16607,72.748,A,73.43,N/A,05.02.2023,"$2,244.36",Pendng
+16608,134.935,C,135.11,west depot,11.05.2023,"$1,426.83",Complete
+16609,117.901,C,142.5,west depot,24.07.2023,"$1,884.08",Pending
+16610,62.797,A,69.21,  South Depot ,19.12.2022,"$1,798.91",Complte
+16611,70.655,A,76.13,N/A,01.05.2022,$641.18,Complte
+16612,26.933,B,32.62,north depot,13.05.2022,"$1,562.54",Complte

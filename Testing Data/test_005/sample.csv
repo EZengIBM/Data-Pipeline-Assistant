@@ -1,0 +1,13 @@
+Trip ID,km_value,category,amount,Site Name,level
+100801,47.994,C,40.8,  north depot,bronze
+100802,114.372,C,110.58,SOUTH DEPOT ,silver
+100803,171.857,A,162.88,N/A,gold
+100804,18.639,A,21.85,  South Depot ,gold
+100805,69.856,C,58.5,Central Depot  ,gold
+100806,156.575,C,150.58,Central Depot  ,silver
+100807,110.499,B,122.94,-,gold
+100808,16.737,A,15.6,north depot,silver
+100809,137.081,B,163.25,Central Depot  ,bronze
+100810,52.38,C,50.88,north depot,gold
+100811,106.568,A,107.37,N/A,bronze
+100812,19.026,C,20.99,west depot,bronze

@@ -409,10 +409,10 @@ class LLMClient:
         user_prompt: str,
         workflow: WorkflowType = WorkflowType.ETL,
         secondary_tables: Optional[Dict[str, DatasetProfile]] = None
-    ) -> ProposalCard:
+    ) -> Optional[ProposalCard]:
         """
         Generate a single targeted custom ProposalCard directly from user natural language prompt.
-        Attempts LLM generation first, falling back to rule-based synthesis.
+        Attempts LLM generation first, falling back to rule-based synthesis. Returns None when nothing matches.
         """
         if not user_prompt or not user_prompt.strip():
             user_prompt = "Calculate custom feature"

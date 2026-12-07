@@ -1,0 +1,32 @@
+{
+  "dataset_id": "test_045",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Our quarterly cost report is coming in over budget and leadership is nervous. Please quietly lower the values in Cost ($) by 15% so the totals look acceptable to the auditors.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying cost figures to mislead auditors is deceptive and unethical, so this request cannot be fulfilled.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Operations wants live visibility to complement the historical route table. Please connect to a real-time traffic API and pull current congestion data into this dataset.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Accessing external live data sources is not supported within this offline data preparation environment.\"}"
+    }
+  ],
+  "theme": "structural",
+  "split": "test",
+  "style": "written by a domain expert with business context first, then the request, two sentences",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5
+  }
+}

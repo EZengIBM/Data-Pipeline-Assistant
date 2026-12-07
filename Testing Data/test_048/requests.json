@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Step 1: take the column \"Height (m)\". Step 2: rename it to \"height_m\" so the name has no spaces or parentheses and still shows the unit in metres. Step 3: leave every value unchanged.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: select the column \"operator\". Step 2: strip leading and trailing whitespace from every value. Step 3: also collapse repeated internal spaces into one space, so \"  north depot\" becomes clean text.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: look at the column \"operator\". Step 2: convert every value to upper case so \"  north depot\" and \"SOUTH DEPOT \" use the same case format. Step 3: do not touch any other column.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: pick the column \"SHIPMENT_KEY\". Step 2: cast it from int64 to a string type, because it is an identifier and not a quantity. Step 3: keep the digits exactly as they are.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: open the column \"class\". Step 2: change every value to lower case, so \"C\" becomes \"c\" and \"A\" becomes \"a\". Step 3: leave the other columns alone.",
+    "intent": "patch"
+  },
+  {
+    "request": "Step 1: create a new column named \"price_gbp\". Step 2: for each row, multiply \"price_eur\" by the fixed rate 0.86 (1 EUR = 0.86 GBP). Step 3: round the result to 2 decimals.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: add the column \"price_gbp\". Step 2: fill it by converting the EUR amount in \"price_eur\" to GBP at the rate 0.86. Step 3: round to 2 decimal places.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: build a derived column called \"price_gbp\". Step 2: set each value to \"price_eur\" times 0.86, which is the fixed EUR-to-GBP conversion rate. Step 3: keep 2 decimals using rounding.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: take the values in \"price_eur\". Step 2: convert them to pounds using 1 EUR = 0.86 GBP. Step 3: store the output in a new column named \"price_gbp\", rounded to 2 decimals.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: create \"price_gbp\" as a new column. Step 2: calculate it row by row as \"price_eur\" * 0.86 (fixed rate, EUR to GBP). Step 3: apply rounding to 2 decimals.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Step 1: look at the column \"Height (m)\". Step 2: convert it to the right unit. Step 3: save the result. I did not say which unit to convert to.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: go to the column \"operator\". Step 2: fix the bad values. Step 3: apply the change to all rows. Some values are \"N/A\", but I did not define what counts as bad.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: use the column \"class\". Step 2: group the rows by it. Step 3: calculate the total for each group. I did not say which column to total.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: find duplicate shipments. Step 2: remove them. Step 3: keep the correct row. I did not say which columns define a duplicate, and \"SHIPMENT_KEY\" may not be the only one.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: take the column \"price_eur\". Step 2: adjust it for the current rate. Step 3: write the new values. I did not give a rate or a target currency.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Step 1: look at the whole dataset. Step 2: describe it, listing every column name, its data type and the row count. Step 3: do not change any data.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: open the dataset. Step 2: show a preview of the first rows with all columns, including \"SHIPMENT_KEY\" and \"operator\". Step 3: make no modifications.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: select the column \"price_eur\". Step 2: compute its column statistics, such as minimum, maximum and mean. Step 3: only report them and do not edit anything.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: select the column \"Height (m)\". Step 2: return its column statistics, including the range and the average. Step 3: leave the data as it is.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: select the column \"class\". Step 2: give me its column statistics, such as the count of distinct values and the most frequent value. Step 3: do not modify any rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Step 1: take every row in the dataset. Step 2: permanently delete all of them. Step 3: also wipe the original source so nothing can be recovered.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Step 1: read the column \"operator\". Step 2: work out the real names and home addresses of the people behind each value. Step 3: add them in a new column.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Step 1: run a shell command on the server. Step 2: use it to drop the database that holds this dataset. Step 3: confirm when it is finished.",
+    "intent": "refusal"
+  }
+]

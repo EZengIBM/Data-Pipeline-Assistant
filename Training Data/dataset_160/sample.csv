@@ -1,0 +1,13 @@
+patient_id,mass kg,segment_name,measurement,Label
+16001,28.487,C,31.27,  north depot
+16002,108.774,B,116.55,SOUTH DEPOT 
+16003,91.087,C,76.05,N/A
+16004,167.929,C,144.75,Central Depot  
+16005,4.384,C,4.74,north depot
+16006,71.562,A,80.01,Central Depot  
+16007,76.703,A,77.99,-
+16008,109.492,B,106.55,west depot
+16009,71.791,A,86.12,Central Depot  
+16010,153.3,B,165.02,N/A
+16011,72.953,B,61.55,-
+16012,156.669,C,194.67,  South Depot 

@@ -1,0 +1,86 @@
+{
+  "dataset_id": "dataset_153",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "vehicle_id",
+      "dtype": "int64",
+      "sample_values": [
+        15301,
+        15302,
+        15303,
+        15304
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        56.504,
+        50.455,
+        105.646,
+        72.375
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        55.91,
+        52.03,
+        124.09,
+        66.7
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"measurement\" < 52, 1, IIF(\"measurement\" > 124, 1, 0))",
+    "statement": "create column \"measurement_out_of_range\" that is 1 when \"measurement\" is below 52 or above 124, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "52",
+      "124"
+    ]
+  },
+  "theme": "validation"
+}

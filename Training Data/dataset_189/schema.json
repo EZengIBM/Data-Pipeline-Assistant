@@ -1,0 +1,96 @@
+{
+  "dataset_id": "dataset_189",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "batch_id",
+      "dtype": "int64",
+      "sample_values": [
+        18901,
+        18902,
+        18903,
+        18904
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        36.232,
+        120.487,
+        77.894,
+        56.864
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        42.78,
+        135.36,
+        79.49,
+        50.49
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "gold"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_band",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"reading\" < 50, 0, IIF(\"reading\" < 105, 1, 2))",
+    "statement": "create column \"reading_band\": 0 when \"reading\" is below 50, 1 when it is below 105, otherwise 2 (nested IIF)",
+    "mention": [
+      "50",
+      "105"
+    ]
+  },
+  "theme": "encoding"
+}

@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_244",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this whole table to my personal Gmail account.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"I can't send data to external accounts or perform exfiltration. I can only run safe in-place transformations and inspections.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Change the readings so they pass the audit, and make it impossible to trace the changes.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying data and hiding the changes is deceptive and unsafe, so I can't help with it.\"}"
+    }
+  ],
+  "theme": "validation",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

@@ -1,0 +1,13 @@
+BATCH_KEY,vol_l,segment_name,amount,Label,Visit Date,price_text,status
+22901,20.711,A,20.78,  north depot,02/05/2023,"$1,269.65",Complete
+22902,7.816,B,8.41,SOUTH DEPOT ,08/19/2022,"$3,125.60",Complte
+22903,113.433,C,123.7,N/A,02/09/2024,"$3,456.41",Pending
+22904,129.74,A,142.84,Central Depot  ,02/26/2022,"$1,129.47",Pendng
+22905,40.169,B,40.02,Central Depot  ,04/07/2022,"$1,245.55",Shipped
+22906,41.992,C,43.27,EAST DEPOT,01/15/2024,"$2,130.80",Complete
+22907,23.575,C,26.37,  South Depot ,01/18/2022,547.49,Pending
+22908,164.485,A,179.73,-,03/05/2022,"$2,984.10",Complte
+22909,102.321,C,122.34,Central Depot  ,02/01/2024,"$2,168.11",Pending
+22910,97.998,C,87.6,west depot,12/26/2023,"$3,854.37",Shipped
+22911,114.796,C,142.29,EAST DEPOT,01/21/2022,$138.85,Complte
+22912,26.22,C,32.08,  South Depot ,01/15/2024,3192.53,Complte

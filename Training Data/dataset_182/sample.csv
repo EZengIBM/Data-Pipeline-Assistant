@@ -1,0 +1,13 @@
+site_id,temperature_c,segment_name,value_raw,Site Name,Plan Type
+18201,168.751,A,197.14,  north depot,bronze
+18202,155.87,A,187.97,SOUTH DEPOT ,silver
+18203,108.827,C,122.36,N/A,gold
+18204,86.812,B,87.48,N/A,silver
+18205,11.663,B,13.27,-,silver
+18206,137.063,C,136.49,EAST DEPOT,silver
+18207,11.949,B,12.52,N/A,gold
+18208,20.448,A,16.83,north depot,bronze
+18209,117.674,B,127.4,-,silver
+18210,170.098,B,162.31,EAST DEPOT,silver
+18211,128.923,A,161.08,north depot,gold
+18212,61.553,C,76.62,  South Depot ,gold

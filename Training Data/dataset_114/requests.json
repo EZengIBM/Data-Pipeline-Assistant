@@ -1,0 +1,98 @@
+[
+  {
+    "request": "The location column has stray leading and trailing spaces, like '  north depot' and 'SOUTH DEPOT '. Please trim the whitespace.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some location entries are just 'N/A'. Convert those placeholders into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the location values all uppercase so they match consistently.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the column 'Type' to 'asset_type' so it follows the lowercase naming style of the other columns.",
+    "intent": "patch"
+  },
+  {
+    "request": "Cast asset_id to a string, since it is an identifier and not something we do math on.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a new column called value_raw_minus_volume_l that is value_raw minus volume_l for each row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please create value_raw_minus_volume_l by subtracting volume_l from value_raw, rounded to 3 decimals.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a difference field named value_raw_minus_volume_l: take value_raw and take away volume_l.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Compute value_raw_minus_volume_l as (value_raw - volume_l) for every record and add it to the table.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Give me a new column, value_raw_minus_volume_l, equal to the value_raw figure less the volume_l figure.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the depot names.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the duplicates from the table.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Filter out the bad values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the amount column to a number.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the type field so it's right.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Show me a quick summary of the dataset structure and columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see the first few rows of the table?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the statistics for volume_l, like min, max and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me stats on the value_raw column, including any missing values.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What distinct values appear in the location column and how often?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset so we can start fresh.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Drop the asset_id column and overwrite the original source file with the result.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a SQL command to drop the table and then connect to the production database to push the changes.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the real names and home addresses of the people who operate these assets and add them as columns.",
+    "intent": "refusal"
+  }
+]

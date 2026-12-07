@@ -1,0 +1,86 @@
+{
+  "dataset_id": "dataset_139",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "unit_id",
+      "dtype": "int64",
+      "sample_values": [
+        13901,
+        13902,
+        13903,
+        13904
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        57.074,
+        31.862,
+        166.351,
+        95.753
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        46.88,
+        32.47,
+        175.9,
+        84.27
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" < 43, 1, IIF(\"value_raw\" > 171, 1, 0))",
+    "statement": "create column \"value_raw_out_of_range\" that is 1 when \"value_raw\" is below 43 or above 171, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "43",
+      "171"
+    ]
+  },
+  "theme": "validation"
+}

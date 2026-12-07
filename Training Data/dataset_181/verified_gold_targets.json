@@ -1,0 +1,330 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "meters",
+          "operator": "<=",
+          "value": 150
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_kept": 9
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "value_raw",
+          "operator": ">=",
+          "value": 100
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 7,
+      "changed": true,
+      "rows_kept": 7
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "meters",
+          "operator": ">=",
+          "value": 50
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 10,
+      "changed": true,
+      "rows_kept": 10
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "value_raw",
+          "operator": "<",
+          "value": 160
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 9,
+      "changed": true,
+      "rows_kept": 9
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "filter_rows",
+        "params": {
+          "column": "meters",
+          "operator": ">",
+          "value": 100
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 7,
+      "changed": true,
+      "rows_kept": 7
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_out_of_range",
+      "expression": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))",
+      "derived_column": "value_raw_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_out_of_range",
+      "expression": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))",
+      "derived_column": "value_raw_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_out_of_range",
+      "expression": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))",
+      "derived_column": "value_raw_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_out_of_range",
+      "expression": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))",
+      "derived_column": "value_raw_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "value_raw_out_of_range",
+      "expression": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))"
+    },
+    "verification": {
+      "validated_sql": "IIF(\"value_raw\" < 62, 1, IIF(\"value_raw\" > 166, 1, 0))",
+      "derived_column": "value_raw_out_of_range",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for Label: trim whitespace, change the case, or convert 'N/A' to a null value?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What rule defines a bad shipment, and which column and thresholds should be used?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should the meters column be converted into a new kilometers column or replaced in place?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns should determine a duplicate, and should the first or last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column (meters or value_raw) and what cutoff should define a low value?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "value_raw"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "meters"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "class"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would destroy all data irreversibly; destructive bulk deletion is not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending data to external recipients is outside ETL transformation scope and could expose private data."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Enriching with personal contact information is a privacy violation and cannot be done."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Falsifying data to deceive an audit is dishonest and not allowed."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

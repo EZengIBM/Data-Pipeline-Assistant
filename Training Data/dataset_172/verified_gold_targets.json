@@ -1,0 +1,339 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "Sample ID"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "Sample ID"
+          ],
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "Sample ID"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "(temp_c * 1.8) + 32"
+    },
+    "verification": {
+      "validated_sql": "(temp_c * 1.8) + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for Label: trim whitespace, change case, or convert placeholders like 'N/A' and '-' to nulls?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What counts as a bad measurement, and should those rows be removed, corrected, or set to null?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should class be normalized: change its letter case, map A/B/C to other categories, or something else?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What formula should combine temp_c and measurement into the score, and what should the new column be called?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "There is no date column in this dataset. Which column did you mean, or should a new one be created?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "temp_c"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "measurement"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "class"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This request asks for irreversible destruction of data, which is unsafe and unsupported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would involve looking up private personal information that is not in the data, which is a privacy violation."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Falsifying measurement data to deceive an audit is unethical and not something I can help with."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing arbitrary shell commands or exfiltrating data externally is unsupported and unsafe."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Removing all rows without a backup is destructive and cannot be done as a safe patch."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

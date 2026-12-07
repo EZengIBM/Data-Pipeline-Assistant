@@ -1,0 +1,145 @@
+{
+  "dataset_id": "test_021",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Asset ID",
+      "dtype": "int64",
+      "sample_values": [
+        102401,
+        102402,
+        102403,
+        102404
+      ]
+    },
+    {
+      "name": "Volume (L)",
+      "dtype": "float64",
+      "sample_values": [
+        52.531,
+        139.397,
+        53.652,
+        117.364
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        60.19,
+        171.41,
+        65.69,
+        135.64
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "total",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_total",
+    "target_unit": null,
+    "oracle_values": [
+      3161.84089,
+      23894.03977,
+      3524.39988,
+      15919.25296,
+      8736.27726,
+      3975.81957,
+      31262.818099999997,
+      4255.42131,
+      3147.93481,
+      1005.2323599999999,
+      22315.1104,
+      2178.9033
+    ],
+    "alt_oracles": [
+      [
+        3161.8,
+        23894.0,
+        3524.4,
+        15919.3,
+        8736.3,
+        3975.8,
+        31262.8,
+        4255.4,
+        3147.9,
+        1005.2,
+        22315.1,
+        2178.9
+      ],
+      [
+        3161.84,
+        23894.04,
+        3524.4,
+        15919.25,
+        8736.28,
+        3975.82,
+        31262.82,
+        4255.42,
+        3147.93,
+        1005.23,
+        22315.11,
+        2178.9
+      ],
+      [
+        3161.841,
+        23894.04,
+        3524.4,
+        15919.253,
+        8736.277,
+        3975.82,
+        31262.818,
+        4255.421,
+        3147.935,
+        1005.232,
+        22315.11,
+        2178.903
+      ],
+      [
+        3161.8409,
+        23894.0398,
+        3524.3999,
+        15919.253,
+        8736.2773,
+        3975.8196,
+        31262.8181,
+        4255.4213,
+        3147.9348,
+        1005.2324,
+        22315.1104,
+        2178.9033
+      ]
+    ],
+    "reference_expression": "\"reading\" * \"Volume (L)\"",
+    "statement": "create column \"reading_total\" = \"reading\" times \"Volume (L)\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "Volume (L)"
+    ]
+  },
+  "theme": "features",
+  "split": "test",
+  "style": "from a non-native English speaker, simple grammar, slightly unusual word order"
+}

@@ -1,0 +1,13 @@
+PARCEL_KEY,Height (m),segment_name,measurement,Site Name,tier
+103601,55.427,C,45.79,  north depot,bronze
+103602,103.079,B,117.93,SOUTH DEPOT ,silver
+103603,110.622,C,117.96,N/A,gold
+103604,127.103,C,139.7,  South Depot ,silver
+103605,115.103,A,109.03,west depot,gold
+103606,45.186,B,39.15,north depot,gold
+103607,45.069,C,55.67,N/A,gold
+103608,164.429,B,167.54,-,silver
+103609,142.294,B,155.76,west depot,bronze
+103610,108.006,B,108.05,N/A,gold
+103611,116.958,A,104.6,Central Depot  ,bronze
+103612,11.628,A,14.07,west depot,silver

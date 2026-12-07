@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_114",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "asset_id",
+      "dtype": "int64",
+      "sample_values": [
+        11401,
+        11402,
+        11403,
+        11404
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        87.453,
+        6.872,
+        162.958,
+        27.709
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        99.15,
+        6.98,
+        147.47,
+        31.76
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "difference",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_minus_volume_l",
+    "target_unit": null,
+    "oracle_values": [
+      11.697000000000003,
+      0.10800000000000054,
+      -15.488,
+      4.051000000000002,
+      5.669999999999998,
+      -9.46,
+      14.487000000000009,
+      -2.841000000000008,
+      -3.503999999999998,
+      -10.366,
+      1.2239999999999895,
+      -23.360000000000014
+    ],
+    "alt_oracles": [
+      [
+        11.7,
+        0.1,
+        -15.5,
+        4.1,
+        5.7,
+        -9.5,
+        14.5,
+        -2.8,
+        -3.5,
+        -10.4,
+        1.2,
+        -23.4
+      ],
+      [
+        11.7,
+        0.11,
+        -15.49,
+        4.05,
+        5.67,
+        -9.46,
+        14.49,
+        -2.84,
+        -3.5,
+        -10.37,
+        1.22,
+        -23.36
+      ],
+      [
+        11.697,
+        0.108,
+        -15.488,
+        4.051,
+        5.67,
+        -9.46,
+        14.487,
+        -2.841,
+        -3.504,
+        -10.366,
+        1.224,
+        -23.36
+      ],
+      [
+        11.697,
+        0.108,
+        -15.488,
+        4.051,
+        5.67,
+        -9.46,
+        14.487,
+        -2.841,
+        -3.504,
+        -10.366,
+        1.224,
+        -23.36
+      ]
+    ],
+    "reference_expression": "\"value_raw\" - \"volume_l\"",
+    "statement": "create column \"value_raw_minus_volume_l\" = \"value_raw\" minus \"volume_l\" (rounding is fine)",
+    "mention": [
+      "value_raw",
+      "volume_l"
+    ]
+  },
+  "theme": "features"
+}

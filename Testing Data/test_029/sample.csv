@@ -1,0 +1,13 @@
+sample_id,celsius,class,value_raw,Label
+103201,78.925,A,73.04,  north depot
+103202,30.304,B,,SOUTH DEPOT 
+103203,81.062,,97.73,N/A
+103204,132.678,C,126.8,
+103205,85.197,A,70.31,N/A
+103206,31.032,,36.0,west depot
+103207,1.852,C,,  South Depot 
+103208,169.423,C,182.18,  South Depot 
+103209,4.088,A,4.2,
+103210,10.068,B,,Central Depot  
+103211,129.814,A,107.4,west depot
+103212,111.853,C,136.38,N/A

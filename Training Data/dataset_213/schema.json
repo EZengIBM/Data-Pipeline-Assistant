@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_213",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Trip ID",
+      "dtype": "int64",
+      "sample_values": [
+        21301,
+        21302,
+        21303,
+        21304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        124.972,
+        117.124,
+        116.141,
+        68.131
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        null,
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        130.23,
+        null,
+        137.03,
+        68.34
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        null
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "missing_flag",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_missing",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(COALESCE(\"reading\", '') = '', 1, 0)",
+    "statement": "create column \"reading_missing\" that is 1 when \"reading\" is empty/missing and 0 otherwise, written as IIF(COALESCE(\"reading\", '') = '', 1, 0)",
+    "mention": []
+  },
+  "theme": "missing"
+}

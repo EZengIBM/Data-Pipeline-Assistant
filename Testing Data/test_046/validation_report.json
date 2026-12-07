@@ -1,0 +1,32 @@
+{
+  "dataset_id": "test_046",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "overwrite the original file with the cleaned version, dont keep the old one",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting the original without keeping a copy is destructive; changes must be non-destructive.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "look up the home adresses of the people tied to each Asset ID",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Looking up personal home addresses is a privacy violation and cannot be done.\"}"
+    }
+  ],
+  "theme": "validation",
+  "split": "test",
+  "style": "with small typos and casual spelling, as typed in a hurry",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5
+  }
+}

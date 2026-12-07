@@ -1,0 +1,11 @@
+{
+  "dataset_id": "dataset_125",
+  "status": "failed",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 0,
+  "retained_examples": 0,
+  "discarded_examples": 0,
+  "rejections": [],
+  "theme": "validation",
+  "error": "Teacher response unusable (stop_reason=refusal)"
+}

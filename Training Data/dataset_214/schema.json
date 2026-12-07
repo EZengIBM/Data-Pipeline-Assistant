@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_214",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Batch ID",
+      "dtype": "int64",
+      "sample_values": [
+        21401,
+        21402,
+        21403,
+        21404
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        9.832,
+        62.994,
+        12.499,
+        59.422
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        9.68,
+        69.85,
+        10.22,
+        68.33
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "liters",
+    "source_unit": "l",
+    "target_column": "batch_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      2.59734,
+      16.641254,
+      3.301886,
+      15.697632,
+      38.574667,
+      30.883298,
+      33.616158,
+      35.062236,
+      16.77017,
+      46.902955,
+      38.040511,
+      42.352856,
+      2.59734,
+      30.883298,
+      46.902955,
+      3.301886
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"liters\" * 0.2641720524",
+    "statement": "derive batch_gal from liters (l to gal)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

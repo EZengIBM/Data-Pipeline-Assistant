@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_187",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "STATION_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        18701,
+        18702,
+        18703,
+        18704
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        103.178,
+        44.441,
+        68.522,
+        82.939
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        124.03,
+        40.7,
+        81.27,
+        75.37
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Visit Date",
+      "dtype": "str",
+      "sample_values": [
+        "2022/09/03",
+        "2023/04/18",
+        "2024/07/06",
+        "2023/09/03"
+      ]
+    },
+    {
+      "name": "price_text",
+      "dtype": "str",
+      "sample_values": [
+        "$915.72",
+        "$1,076.55",
+        "$1,810.47",
+        "$2,325.39"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "station_f",
+    "target_unit": "f",
+    "oracle_values": [
+      217.7204,
+      111.9938,
+      155.3396,
+      181.2902,
+      227.1938,
+      70.0322,
+      347.3618,
+      267.0134,
+      298.2578,
+      40.6472,
+      310.7102,
+      236.8436
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temp_c\" * 9 / 5 + 32",
+    "statement": "derive station_f from temp_c (c to f)",
+    "mention": []
+  },
+  "theme": "structural"
+}

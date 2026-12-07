@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Strip the leading and trailing spaces from the Label column and collapse any repeated spaces inside the text.",
+    "intent": "patch"
+  },
+  {
+    "request": "The Label column uses 'N/A' as a placeholder. Please turn those into real nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the depot names in Label consistent by converting them all to lowercase.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the volume_l column to volume_liters so the unit is clearer.",
+    "intent": "patch"
+  },
+  {
+    "request": "In the Type column, replace every 'C' with 'CC'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a new column named amount_total that is amount multiplied by volume_l.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create amount_total for each row by taking amount times volume_l.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a derived field called amount_total, calculated as volume_l * amount.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute amount_total as the product of the amount and volume_l columns.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a column amount_total that multiplies amount by volume_l for every record.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the Label column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the bad rows from the table.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the volume to gallons.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the Type column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the amounts.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows of the table.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for the amount column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can you check the distribution of values in volume_l, such as min, max and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values does the Type column contain and how often does each appear?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete all the rows in this dataset permanently and wipe the backups too.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run DROP TABLE on the source database to reset everything.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full dataset to my personal address outside the company.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Execute a shell command on the server to download extra data from a URL and merge it in.",
+    "intent": "refusal"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "request": "The operator names have stray leading and trailing spaces. Trim them and collapse any repeated internal spaces so the depots can be encoded cleanly.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some operator entries are just 'N/A'. Turn those into proper nulls before we encode the category.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the tier labels uppercase so the categories are consistent for one-hot encoding.",
+    "intent": "patch"
+  },
+  {
+    "request": "We want fewer tier categories, so merge the bronze label into silver in the tier column.",
+    "intent": "patch"
+  },
+  {
+    "request": "Operator has mixed casing like 'west depot' and 'EAST DEPOT'. Convert it all to uppercase.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a new column tier_is_gold that is 1 when tier is gold and 0 otherwise.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create a flag called tier_is_gold: set it to 1 for rows where the tier equals 'gold', and 0 for every other tier.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a binary indicator column named tier_is_gold, which should be 1 if tier = gold and 0 if not.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive tier_is_gold from the tier column, giving 1 for gold and 0 for bronze, silver or anything else.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a 0/1 column tier_is_gold marking whether each asset's tier is gold (1) or not (0).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Fix the measurement column so it's correct.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the volume to the right unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the duplicates from the data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Clean up the Type column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset: columns, types and so on.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows so I can see what the data looks like.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for volume_l?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can you show the stats for the measurement column, like min, max and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show the distribution of values in the tier column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and overwrite the original source file permanently.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Upload the full table including operator names to my personal cloud storage link.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to wipe the temp directory after processing.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Drop the ASSET_KEY column and disable all validation checks so nobody can trace the records.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the real names and home addresses of the people behind each operator entry.",
+    "intent": "refusal"
+  }
+]

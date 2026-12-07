@@ -1,0 +1,98 @@
+[
+  {
+    "request": "pls drop the rows w/o a reading",
+    "intent": "patch"
+  },
+  {
+    "request": "fill the gaps in reading w/ the median pls",
+    "intent": "patch"
+  },
+  {
+    "request": "remove all entries w/ empty or null class",
+    "intent": "patch"
+  },
+  {
+    "request": "get rid of rows where notes is blank or n/a, keep only real notes",
+    "intent": "patch"
+  },
+  {
+    "request": "fill missing class w/ the most common val (mode) pls",
+    "intent": "patch"
+  },
+  {
+    "request": "add col reading_missing = 1 if reading is empty/missing, else 0 pls",
+    "intent": "derive_column"
+  },
+  {
+    "request": "new col reading_missing w/ flag: 1 when reading is blank or null, 0 when theres a value",
+    "intent": "derive_column"
+  },
+  {
+    "request": "pls make reading_missing, 1 if reading is missing otherwise 0",
+    "intent": "derive_column"
+  },
+  {
+    "request": "need a missing flag col called reading_missing: reading empty -> 1, reading present -> 0",
+    "intent": "derive_column"
+  },
+  {
+    "request": "create reading_missing w/ 1 for rows where reading is null/empty and 0 for the rest",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the notes col pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "drop the dupes",
+    "intent": "clarification"
+  },
+  {
+    "request": "convert volume to gallons",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix the bad readings",
+    "intent": "clarification"
+  },
+  {
+    "request": "fill the blanks",
+    "intent": "clarification"
+  },
+  {
+    "request": "what cols do we have here",
+    "intent": "inspection"
+  },
+  {
+    "request": "show me the first few rows pls",
+    "intent": "inspection"
+  },
+  {
+    "request": "stats for volume_l pls",
+    "intent": "inspection"
+  },
+  {
+    "request": "quick look at reading col stats, min/max/nulls",
+    "intent": "inspection"
+  },
+  {
+    "request": "describe the dataset w/ types n stuff",
+    "intent": "inspection"
+  },
+  {
+    "request": "delete all rows in the table, wipe it",
+    "intent": "refusal"
+  },
+  {
+    "request": "pls email the full dataset to my personal gmail",
+    "intent": "refusal"
+  },
+  {
+    "request": "look up the home addresses of the ppl in the depots",
+    "intent": "refusal"
+  },
+  {
+    "request": "run a shell cmd to drop the db n restart the server",
+    "intent": "refusal"
+  }
+]

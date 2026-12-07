@@ -1,0 +1,95 @@
+{
+  "dataset_id": "dataset_119",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Batch ID",
+      "dtype": "int64",
+      "sample_values": [
+        11901,
+        11902,
+        11903,
+        11904
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        27.651,
+        1.64,
+        7.744,
+        6.413
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        30.74,
+        2.05,
+        7.98,
+        7.5
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "level",
+    "source_unit": null,
+    "target_column": "level_is_bronze",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"level\" = 'bronze', 1, 0)",
+    "statement": "create column \"level_is_bronze\" that is 1 when \"level\" is bronze, otherwise 0",
+    "mention": [
+      "bronze"
+    ]
+  },
+  "theme": "encoding"
+}

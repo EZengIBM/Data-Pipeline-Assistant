@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_216",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "SHIPMENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        21601,
+        21602,
+        21603,
+        21604
+      ]
+    },
+    {
+      "name": "ht_m",
+      "dtype": "float64",
+      "sample_values": [
+        42.067,
+        142.329,
+        19.954,
+        155.973
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        45.29,
+        172.94,
+        24.9,
+        182.55
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_capped",
+    "target_unit": null,
+    "oracle_values": [
+      45.29,
+      157,
+      24.9,
+      157,
+      157,
+      157,
+      39.32,
+      100.37,
+      93.04,
+      79.27,
+      106.77,
+      5.36
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"measurement\" > 157, 157, \"measurement\")",
+    "statement": "create column \"measurement_capped\" equal to \"measurement\" but never above 157 (values above 157 become 157), using IIF and a comparison",
+    "mention": [
+      "157"
+    ]
+  },
+  "theme": "validation"
+}

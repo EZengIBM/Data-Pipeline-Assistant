@@ -1,0 +1,17 @@
+member_id,Weight (kg),category,value_raw,Label
+104001,107.057,A,106.84,  north depot
+104002,101.396,B,109.77,SOUTH DEPOT 
+104003,147.054,A,150.45,N/A
+104004,100.609,C,91.86,north depot
+104005,20.251,A,19.94,-
+104006,36.232,A,38.06,Central Depot  
+104007,81.102,B,99.63,EAST DEPOT
+104008,15.933,A,19.56,-
+104009,88.725,B,90.33,  South Depot 
+104010,164.377,B,173.1,north depot
+104011,45.82,C,38.08,west depot
+104012,130.113,C,158.43,Central Depot  
+104001,107.057,A,106.84,  north depot
+104006,36.232,A,38.06,Central Depot  
+104010,164.377,B,173.1,north depot
+104003,147.054,A,151.45,N/A

@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_243",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Trip ID",
+      "dtype": "int64",
+      "sample_values": [
+        24301,
+        24302,
+        24303,
+        24304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        179.226,
+        38.118,
+        138.229,
+        158.7
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        204.12,
+        36.95,
+        171.82,
+        140.41
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Date Recorded",
+      "dtype": "str",
+      "sample_values": [
+        "12-May-2022",
+        "13-Jun-2023",
+        "13-Feb-2024",
+        "19-Feb-2023"
+      ]
+    },
+    {
+      "name": "Unit Price",
+      "dtype": "str",
+      "sample_values": [
+        "$2,564.17",
+        "$88.91",
+        "$3,924.78",
+        "$3,718.32"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "km_value",
+    "source_unit": "km",
+    "target_column": "trip_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      111.365873,
+      23.685427,
+      85.891519,
+      98.611608,
+      90.572308,
+      74.819305,
+      42.624821,
+      77.430928,
+      21.86046,
+      77.845383,
+      91.068162,
+      2.67811
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"km_value\" * 0.6213711922",
+    "statement": "derive trip_mi from km_value (km to mi)",
+    "mention": []
+  },
+  "theme": "structural"
+}

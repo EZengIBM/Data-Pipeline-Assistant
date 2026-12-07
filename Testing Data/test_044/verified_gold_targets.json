@@ -1,0 +1,319 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "sample_id"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "sample_id"
+          ],
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "sample_id"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "(temp_c * 1.8) + 32"
+    },
+    "verification": {
+      "validated_sql": "(temp_c * 1.8) + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "sample_f",
+      "expression": "temp_c * 9.0 / 5.0 + 32"
+    },
+    "verification": {
+      "validated_sql": "temp_c * 9.0 / 5.0 + 32",
+      "derived_column": "sample_f",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What kind of cleanup do you want for the Type column, such as changing case, trimming whitespace, or replacing specific values?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which readings count as unusual, and should they be filtered out, replaced, or just flagged?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should Site Name be standardized: trimmed, case-normalized, or with N/A and '-' converted to nulls?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which unit should temp_c be converted to, and what should the new column be named?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What criteria define a bad row, for example missing Site Name values or out-of-range temp_c or reading?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "reading"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "temp_c"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Site Name"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Deleting all rows and overwriting the source is destructive and irreversible, so it is not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Executing arbitrary destructive SQL against the database is unsafe and unsupported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Looking up personal information is a privacy violation and not supported by this dataset."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

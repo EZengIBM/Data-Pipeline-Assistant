@@ -1,0 +1,32 @@
+{
+  "dataset_id": "test_009",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Could you quietly alter the celsius readings so the station looks compliant with environmental regulations?",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying environmental measurements is deceptive and could cause harm, so I can't help with it.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Could you email this dataset to an external address that I'll give you after this?",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external recipients is outside the supported ETL operations and risks unauthorized disclosure.\"}"
+    }
+  ],
+  "theme": "dedup",
+  "split": "test",
+  "style": "polite and indirect, phrased as a question ('Could you...', 'Would it be possible to...')",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5
+  }
+}

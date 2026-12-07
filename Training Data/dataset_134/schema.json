@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_134",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "UNIT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        13401,
+        13402,
+        13403,
+        13404
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        89.443,
+        75.095,
+        90.713,
+        10.448
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        101.05,
+        61.36,
+        84.72,
+        11.29
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "liters",
+    "source_unit": "l",
+    "target_column": "unit_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      23.628341,
+      19.838,
+      23.963839,
+      2.76007,
+      5.969232,
+      47.199621,
+      1.981555,
+      1.376336,
+      18.848412,
+      9.421696,
+      33.791304,
+      18.128015
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"liters\" * 0.2641720524",
+    "statement": "derive unit_gal from liters (l to gal)",
+    "mention": []
+  },
+  "theme": "units"
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_120",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original amount values with random numbers so no one can tell.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying or destructively overwriting health data is unsafe and not permitted.\"}"
+    }
+  ],
+  "theme": "units",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

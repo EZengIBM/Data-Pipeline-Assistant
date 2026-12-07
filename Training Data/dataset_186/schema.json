@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_186",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "order_id",
+      "dtype": "int64",
+      "sample_values": [
+        18601,
+        18602,
+        18603,
+        18604
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        4.908,
+        88.672,
+        88.862,
+        63.484
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        5.91,
+        96.71,
+        106.92,
+        77.86
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "meters",
+    "source_unit": "m",
+    "target_column": "order_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      16.102362,
+      290.918635,
+      291.541995,
+      208.28084,
+      343.67126,
+      41.414042,
+      569.911417,
+      550.826772,
+      59.291339,
+      71.630577,
+      199.619423,
+      408.851706,
+      16.102362,
+      41.414042,
+      71.630577,
+      291.541995
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"meters\" * 3.280839895",
+    "statement": "derive order_ft from meters (m to ft)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

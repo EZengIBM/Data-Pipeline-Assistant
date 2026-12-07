@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_135",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Patch has no observable effect on this sample",
+      "intent": "patch",
+      "request": "Remove duplicate patients based on PATIENT_KEY and keep the first occurrence of each.",
+      "target": "{\"kind\": \"patch\", \"op\": {\"op_type\": \"deduplicate\", \"params\": {\"columns\": [\"PATIENT_KEY\"], \"keep\": \"first\"}}}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the measurement values with numbers that make the treatment look more effective.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Fabricating or manipulating clinical measurements is data falsification and cannot be done.\"}"
+    }
+  ],
+  "theme": "features",
+  "retained_by_intent": {
+    "patch": 4,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

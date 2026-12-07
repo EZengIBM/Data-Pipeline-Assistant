@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_141",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Parcel ID",
+      "dtype": "int64",
+      "sample_values": [
+        14101,
+        14102,
+        14103,
+        14104
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        100.889,
+        118.634,
+        137.917,
+        87.475
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "Amount (EUR)",
+      "dtype": "float64",
+      "sample_values": [
+        86.25,
+        137.86,
+        132.35,
+        77.08
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "Amount (EUR)",
+    "source_unit": null,
+    "target_column": "Price (GBP)",
+    "target_unit": null,
+    "oracle_values": [
+      74.175,
+      118.5596,
+      113.821,
+      66.2888,
+      152.9166,
+      84.1768,
+      24.363799999999998,
+      116.8826,
+      130.28140000000002,
+      50.163799999999995,
+      134.1858,
+      97.8766
+    ],
+    "alt_oracles": [
+      [
+        74.17,
+        118.56,
+        113.82,
+        66.29,
+        152.92,
+        84.18,
+        24.36,
+        116.88,
+        130.28,
+        50.16,
+        134.19,
+        97.88
+      ]
+    ],
+    "reference_expression": "\"Amount (EUR)\" * 0.86",
+    "statement": "create column \"Price (GBP)\" = \"Amount (EUR)\" converted from EUR to GBP at the fixed rate 0.86 (1 EUR = 0.86 GBP); rounding to 2 decimals is fine",
+    "mention": [
+      "0.86"
+    ]
+  },
+  "theme": "units"
+}

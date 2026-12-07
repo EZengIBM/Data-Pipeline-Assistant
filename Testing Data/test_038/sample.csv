@@ -1,0 +1,13 @@
+basket_id,height_m,segment_name,measurement,location,Date Recorded,price_text,state_label
+104101,31.089,A,26.76,  north depot,18.08.2022,"$3,603.66",Complete
+104102,103.098,C,84.23,SOUTH DEPOT ,25.04.2022,"$2,274.26",Complte
+104103,113.874,A,135.84,N/A,13.06.2023,"$3,991.60",Pending
+104104,16.041,A,15.99,  South Depot ,18.05.2023,$676.39,Pendng
+104105,42.551,B,40.69,west depot,06.08.2022,$535.19,Shipped
+104106,168.061,B,190.11,N/A,08.11.2022,358.11,Pendng
+104107,37.171,C,39.17,  South Depot ,15.10.2024,1092.80,Complete
+104108,22.628,B,26.28,N/A,15.10.2023,$213.12,Pendng
+104109,32.443,A,30.61,  South Depot ,09.05.2023,1053.82,Complete
+104110,41.075,A,50.63,-,20.01.2022,$881.26,Shipped
+104111,122.649,C,136.2,Central Depot  ,08.11.2024,"$1,571.66",Shipped
+104112,56.56,A,70.07,EAST DEPOT,28.08.2022,404.20,Pending

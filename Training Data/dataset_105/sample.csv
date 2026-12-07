@@ -1,0 +1,13 @@
+WARD_KEY,kg_value,segment_name,value_raw,operator,level
+10501,123.921,A,137.93,  north depot,bronze
+10502,100.762,B,96.02,SOUTH DEPOT ,silver
+10503,166.989,A,192.21,N/A,gold
+10504,96.229,C,107.08,  South Depot ,bronze
+10505,156.527,A,193.87,  South Depot ,gold
+10506,73.045,A,77.07,  South Depot ,gold
+10507,3.783,A,3.15,EAST DEPOT,gold
+10508,70.799,B,85.82,Central Depot  ,gold
+10509,80.204,B,91.02,north depot,silver
+10510,93.194,A,77.22,EAST DEPOT,gold
+10511,56.514,C,65.27,Central Depot  ,gold
+10512,17.448,C,17.1,Central Depot  ,bronze

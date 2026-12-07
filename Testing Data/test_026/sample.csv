@@ -1,0 +1,13 @@
+asset_id,volume_l,Type,reading,operator,membership
+102901,22.289,A,23.25,  north depot,bronze
+102902,123.664,C,130.14,SOUTH DEPOT ,silver
+102903,67.556,C,83.19,N/A,gold
+102904,46.177,C,50.2,-,bronze
+102905,52.319,C,62.93,-,silver
+102906,170.954,A,168.41,-,gold
+102907,29.63,C,32.74,Central Depot  ,silver
+102908,122.122,A,131.51,west depot,silver
+102909,26.914,A,28.0,west depot,bronze
+102910,32.586,C,26.24,north depot,bronze
+102911,68.51,C,78.04,Central Depot  ,bronze
+102912,18.03,B,19.09,north depot,silver

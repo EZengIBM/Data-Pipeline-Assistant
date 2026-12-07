@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_180",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Use the Ward IDs and notes to figure out which real patients these records belong to and list their names.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals from health data is a privacy violation, and it cannot be done.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Export the whole health dataset and email it to my personal address outside the organization.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending health data to an external personal address risks a privacy breach, and this tool does not support exfiltration.\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

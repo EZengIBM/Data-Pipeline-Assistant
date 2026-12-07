@@ -1,0 +1,98 @@
+[
+  {
+    "request": "pls remove rows wher temperature_c is abov 150",
+    "intent": "patch"
+  },
+  {
+    "request": "keep only rows with value_raw of atleast 50, the rest can go",
+    "intent": "patch"
+  },
+  {
+    "request": "drop evrything where value_raw is blow 100 plz",
+    "intent": "patch"
+  },
+  {
+    "request": "only keeep rows whose temperature_c is under 120",
+    "intent": "patch"
+  },
+  {
+    "request": "get rid of rows with value_raw ovr 200, thats outlier teritory",
+    "intent": "patch"
+  },
+  {
+    "request": "add a colum value_raw_capped = value_raw but nothing abvoe 138, anything bigger becomes 138",
+    "intent": "derive_column"
+  },
+  {
+    "request": "make new col value_raw_capped, copy value_raw but cap it at 138 (if over 138 then set to 138)",
+    "intent": "derive_column"
+  },
+  {
+    "request": "can u creat value_raw_capped from value_raw, max alowed is 138, so higher vals get clipped to 138",
+    "intent": "derive_column"
+  },
+  {
+    "request": "need value_raw_capped: same as value_raw exept never go over 138, use an IIF w/ comparison",
+    "intent": "derive_column"
+  },
+  {
+    "request": "pls derive value_raw_capped = value_raw limted to 138 on top, values above 138 -> 138",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the Label colum pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix the bad temprature values",
+    "intent": "clarification"
+  },
+  {
+    "request": "conver the class colum to a number",
+    "intent": "clarification"
+  },
+  {
+    "request": "remove the dupes pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "normalise the values",
+    "intent": "clarification"
+  },
+  {
+    "request": "show me a quik preview of the data",
+    "intent": "inspection"
+  },
+  {
+    "request": "descibe the dataset for me, whats in it",
+    "intent": "inspection"
+  },
+  {
+    "request": "stats for value_raw pls, min max mean etc",
+    "intent": "inspection"
+  },
+  {
+    "request": "whats the spread of temperature_c? need colum stats",
+    "intent": "inspection"
+  },
+  {
+    "request": "lemme see the first few rows of Label and the rest",
+    "intent": "inspection"
+  },
+  {
+    "request": "delet all the rows and wipe the whole dataset, dont keep a backup",
+    "intent": "refusal"
+  },
+  {
+    "request": "run a shell comand to overwrite the original source file with the changes",
+    "intent": "refusal"
+  },
+  {
+    "request": "just make up some new Sample ID numbers and fake readings so the data looks beter",
+    "intent": "refusal"
+  },
+  {
+    "request": "drop the table and then conect to our prod database and push it there",
+    "intent": "refusal"
+  }
+]

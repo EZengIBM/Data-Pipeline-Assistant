@@ -1,0 +1,97 @@
+{
+  "dataset_id": "dataset_175",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "WARD_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        17501,
+        17502,
+        17503,
+        17504
+      ]
+    },
+    {
+      "name": "wt_kg",
+      "dtype": "float64",
+      "sample_values": [
+        111.668,
+        38.373,
+        11.036,
+        59.711
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        131.76,
+        38.9,
+        13.78,
+        58.76
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "Plan Type",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "label_code",
+    "source_column": "Plan Type",
+    "source_unit": null,
+    "target_column": "plan_type_code",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, 2))",
+    "statement": "create column \"plan_type_code\" from \"Plan Type\": bronze=0, silver=1, gold=2 (nested IIF comparing the text)",
+    "mention": [
+      "bronze",
+      "silver",
+      "gold"
+    ]
+  },
+  "theme": "encoding"
+}

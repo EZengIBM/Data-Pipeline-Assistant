@@ -1,0 +1,97 @@
+{
+  "dataset_id": "dataset_196",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "ORDER_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        19601,
+        19602,
+        19603,
+        19604
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        74.915,
+        103.878,
+        149.812,
+        9.722
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        62.6,
+        112.67,
+        153.07,
+        12.02
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "Plan Type",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "label_code",
+    "source_column": "Plan Type",
+    "source_unit": null,
+    "target_column": "plan_type_code",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      2,
+      0,
+      2,
+      1,
+      2,
+      2
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"Plan Type\" = 'bronze', 0, IIF(\"Plan Type\" = 'silver', 1, 2))",
+    "statement": "create column \"plan_type_code\" from \"Plan Type\": bronze=0, silver=1, gold=2 (nested IIF comparing the text)",
+    "mention": [
+      "bronze",
+      "silver",
+      "gold"
+    ]
+  },
+  "theme": "encoding"
+}

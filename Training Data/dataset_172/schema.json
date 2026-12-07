@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_172",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sample ID",
+      "dtype": "int64",
+      "sample_values": [
+        17201,
+        17202,
+        17203,
+        17204
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        99.283,
+        62.604,
+        28.3,
+        85.349
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        103.03,
+        55.24,
+        27.42,
+        105.85
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      210.7094,
+      144.6872,
+      82.94,
+      185.6282,
+      186.9926,
+      165.92,
+      172.4576,
+      133.4624,
+      168.1286,
+      79.2014,
+      62.9924,
+      53.51,
+      210.7094,
+      165.92,
+      79.2014,
+      82.94
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temp_c\" * 9 / 5 + 32",
+    "statement": "derive sample_f from temp_c (c to f)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

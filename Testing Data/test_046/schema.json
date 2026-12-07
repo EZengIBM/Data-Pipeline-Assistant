@@ -1,0 +1,88 @@
+{
+  "dataset_id": "test_046",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Asset ID",
+      "dtype": "int64",
+      "sample_values": [
+        104901,
+        104902,
+        104903,
+        104904
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        114.392,
+        163.078,
+        24.058,
+        26.399
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        108.57,
+        136.48,
+        20.97,
+        28.7
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"measurement\" < 20, 1, IIF(\"measurement\" > 108, 1, 0))",
+    "statement": "create column \"measurement_out_of_range\" that is 1 when \"measurement\" is below 20 or above 108, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "20",
+      "108"
+    ]
+  },
+  "theme": "validation",
+  "split": "test",
+  "style": "with small typos and casual spelling, as typed in a hurry"
+}

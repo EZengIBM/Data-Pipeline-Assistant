@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_191",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "BASKET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        19101,
+        19102,
+        19103,
+        19104
+      ]
+    },
+    {
+      "name": "length_m",
+      "dtype": "float64",
+      "sample_values": [
+        141.606,
+        6.81,
+        67.682,
+        83.825
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        141.31,
+        5.99,
+        59.97,
+        71.68
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "ratio",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_per_length_m",
+    "target_unit": null,
+    "oracle_values": [
+      0.9979096930921006,
+      0.8795888399412629,
+      0.8860553766141662,
+      0.8551148225469729,
+      0.8201427684667908,
+      0.9735560386340497,
+      0.8965877437325906,
+      0.9311845649606559,
+      1.136845390587409,
+      1.178039269895576,
+      1.1085784480993652,
+      0.935649086424408
+    ],
+    "alt_oracles": [
+      [
+        1.0,
+        0.9,
+        0.9,
+        0.9,
+        0.8,
+        1.0,
+        0.9,
+        0.9,
+        1.1,
+        1.2,
+        1.1,
+        0.9
+      ],
+      [
+        1.0,
+        0.88,
+        0.89,
+        0.86,
+        0.82,
+        0.97,
+        0.9,
+        0.93,
+        1.14,
+        1.18,
+        1.11,
+        0.94
+      ],
+      [
+        0.998,
+        0.88,
+        0.886,
+        0.855,
+        0.82,
+        0.974,
+        0.897,
+        0.931,
+        1.137,
+        1.178,
+        1.109,
+        0.936
+      ],
+      [
+        0.9979,
+        0.8796,
+        0.8861,
+        0.8551,
+        0.8201,
+        0.9736,
+        0.8966,
+        0.9312,
+        1.1368,
+        1.178,
+        1.1086,
+        0.9356
+      ]
+    ],
+    "reference_expression": "\"amount\" / NULLIF(\"length_m\", 0)",
+    "statement": "create column \"amount_per_length_m\" = \"amount\" divided by \"length_m\" (rounding is fine)",
+    "mention": [
+      "amount",
+      "length_m"
+    ]
+  },
+  "theme": "features"
+}

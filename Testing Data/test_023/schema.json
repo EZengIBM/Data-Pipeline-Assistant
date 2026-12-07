@@ -1,0 +1,89 @@
+{
+  "dataset_id": "test_023",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "basket_id",
+      "dtype": "int64",
+      "sample_values": [
+        102601,
+        102602,
+        102603,
+        102604
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        151.215,
+        119.543,
+        48.459,
+        38.886
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        140.69,
+        128.0,
+        53.12,
+        48.04
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Height (m)",
+    "source_unit": "m",
+    "target_column": "basket_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      496.112205,
+      392.201444,
+      158.98622,
+      127.57874,
+      141.817585,
+      132.467192,
+      366.965223,
+      161.420604,
+      456.91601,
+      556.400919,
+      190.006562,
+      179.852362,
+      496.112205,
+      132.467192,
+      556.400919,
+      158.98622
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Height (m)\" * 3.280839895",
+    "statement": "derive basket_ft from Height (m) (m to ft)",
+    "mention": []
+  },
+  "theme": "dedup",
+  "split": "test",
+  "style": "polite and indirect, phrased as a question ('Could you...', 'Would it be possible to...')"
+}

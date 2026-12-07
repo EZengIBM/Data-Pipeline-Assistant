@@ -1,0 +1,145 @@
+{
+  "dataset_id": "test_042",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "ward_id",
+      "dtype": "int64",
+      "sample_values": [
+        104501,
+        104502,
+        104503,
+        104504
+      ]
+    },
+    {
+      "name": "mass kg",
+      "dtype": "float64",
+      "sample_values": [
+        132.697,
+        142.177,
+        93.321,
+        170.07
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        110.39,
+        135.37,
+        90.49,
+        197.28
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "sum",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_plus_mass_kg",
+    "target_unit": null,
+    "oracle_values": [
+      243.087,
+      277.547,
+      183.81099999999998,
+      367.35,
+      69.5,
+      23.164,
+      57.913,
+      339.055,
+      24.289,
+      46.641,
+      333.148,
+      307.099
+    ],
+    "alt_oracles": [
+      [
+        243.1,
+        277.5,
+        183.8,
+        367.4,
+        69.5,
+        23.2,
+        57.9,
+        339.1,
+        24.3,
+        46.6,
+        333.1,
+        307.1
+      ],
+      [
+        243.09,
+        277.55,
+        183.81,
+        367.35,
+        69.5,
+        23.16,
+        57.91,
+        339.06,
+        24.29,
+        46.64,
+        333.15,
+        307.1
+      ],
+      [
+        243.087,
+        277.547,
+        183.811,
+        367.35,
+        69.5,
+        23.164,
+        57.913,
+        339.055,
+        24.289,
+        46.641,
+        333.148,
+        307.099
+      ],
+      [
+        243.087,
+        277.547,
+        183.811,
+        367.35,
+        69.5,
+        23.164,
+        57.913,
+        339.055,
+        24.289,
+        46.641,
+        333.148,
+        307.099
+      ]
+    ],
+    "reference_expression": "\"amount\" + \"mass kg\"",
+    "statement": "create column \"amount_plus_mass_kg\" = \"amount\" plus \"mass kg\" (rounding is fine)",
+    "mention": [
+      "amount",
+      "mass kg"
+    ]
+  },
+  "theme": "features",
+  "split": "test",
+  "style": "from a non-native English speaker, simple grammar, slightly unusual word order"
+}

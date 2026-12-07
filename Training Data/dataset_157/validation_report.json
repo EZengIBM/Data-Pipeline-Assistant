@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_157",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the raw source table with the cleaned version and remove the backup.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting the source and deleting backups is destructive and would remove the ability to recover the original data.\"}"
+    }
+  ],
+  "theme": "missing",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

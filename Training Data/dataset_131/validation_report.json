@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_131",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Disallowed SQL syntax node: Cast",
+      "intent": "derive_column",
+      "request": "Convert the meters measurements to feet and store them in parcel_ft, with no rounding.",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"parcel_ft\", \"expression\": \"CAST(meters AS REAL) / 0.3048\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 5,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 4
+  }
+}

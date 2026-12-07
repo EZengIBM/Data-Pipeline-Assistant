@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_135",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "PATIENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        13501,
+        13502,
+        13503,
+        13504
+      ]
+    },
+    {
+      "name": "wt_kg",
+      "dtype": "float64",
+      "sample_values": [
+        115.168,
+        48.882,
+        39.801,
+        90.139
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        128.17,
+        39.8,
+        47.88,
+        77.91
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "ratio",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_per_wt_kg",
+    "target_unit": null,
+    "oracle_values": [
+      1.112895943317588,
+      0.8142056380671822,
+      1.2029848496268938,
+      0.8643317542905956,
+      1.0441044776119404,
+      0.9535835112892003,
+      1.0073203331769538,
+      1.2282114470167644,
+      1.1679666153311143,
+      1.249591932968189,
+      0.8953113955862719,
+      1.2166620587964243
+    ],
+    "alt_oracles": [
+      [
+        1.1,
+        0.8,
+        1.2,
+        0.9,
+        1.0,
+        1.0,
+        1.0,
+        1.2,
+        1.2,
+        1.2,
+        0.9,
+        1.2
+      ],
+      [
+        1.11,
+        0.81,
+        1.2,
+        0.86,
+        1.04,
+        0.95,
+        1.01,
+        1.23,
+        1.17,
+        1.25,
+        0.9,
+        1.22
+      ],
+      [
+        1.113,
+        0.814,
+        1.203,
+        0.864,
+        1.044,
+        0.954,
+        1.007,
+        1.228,
+        1.168,
+        1.25,
+        0.895,
+        1.217
+      ],
+      [
+        1.1129,
+        0.8142,
+        1.203,
+        0.8643,
+        1.0441,
+        0.9536,
+        1.0073,
+        1.2282,
+        1.168,
+        1.2496,
+        0.8953,
+        1.2167
+      ]
+    ],
+    "reference_expression": "\"measurement\" / NULLIF(\"wt_kg\", 0)",
+    "statement": "create column \"measurement_per_wt_kg\" = \"measurement\" divided by \"wt_kg\" (rounding is fine)",
+    "mention": [
+      "measurement",
+      "wt_kg"
+    ]
+  },
+  "theme": "features"
+}

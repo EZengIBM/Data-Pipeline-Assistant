@@ -1,0 +1,13 @@
+Member ID,wt,segment_name,measurement,Site Name,Date Recorded,price_text,order_status
+21501,142.056,A,124.91,  north depot,"Dec 09, 2023","$2,033.87",Complete
+21502,25.207,A,22.69,SOUTH DEPOT ,"Aug 28, 2022","$2,962.15",Complte
+21503,78.837,B,90.59,N/A,"Oct 16, 2023","$3,589.19",Pending
+21504,101.256,B,111.31,north depot,"May 04, 2022","$3,349.72",Pendng
+21505,83.259,C,103.04,west depot,"Jun 01, 2024","$3,093.68",Shipped
+21506,4.711,A,4.33,  South Depot ,"Mar 12, 2023",$173.50,Complete
+21507,138.479,C,136.8,  South Depot ,"Dec 22, 2022","$1,081.49",Pending
+21508,159.628,B,150.11,Central Depot  ,"Oct 01, 2024",$143.54,Shipped
+21509,177.275,C,194.43,Central Depot  ,"Feb 24, 2022","$1,962.73",Shipped
+21510,69.575,C,80.52,west depot,"Sep 17, 2023","$3,194.11",Complte
+21511,22.846,C,21.11,north depot,"Oct 17, 2024",3429.89,Pending
+21512,84.468,A,91.08,N/A,"May 03, 2023",$571.27,Complete

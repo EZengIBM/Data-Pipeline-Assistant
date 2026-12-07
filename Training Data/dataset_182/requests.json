@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Lowercase the segment_name column so the categories are consistent before encoding.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the 'bronze' label in Plan Type to 'basic' so the tiers are ready for encoding.",
+    "intent": "patch"
+  },
+  {
+    "request": "Strip the leading and trailing spaces from Site Name and collapse any repeated spaces inside it.",
+    "intent": "patch"
+  },
+  {
+    "request": "In Site Name, treat the placeholders 'N/A' and '-' as real nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Put the Plan Type values into title case, e.g. Bronze, Silver, Gold.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a column called plan_type_is_bronze that is 1 when Plan Type is bronze and 0 otherwise.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create a bronze flag named plan_type_is_bronze: give it 1 for rows where \"Plan Type\" equals 'bronze', and 0 for every other row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a new indicator column, plan_type_is_bronze, set to 1 if the plan is bronze and 0 if it is silver, gold or anything else.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive plan_type_is_bronze from Plan Type: the value is 1 when the tier is bronze, otherwise 0.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please make a binary column plan_type_is_bronze, where bronze rows in Plan Type get 1 and all non-bronze rows get 0.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the name column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the outliers in the temperature data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the duplicates from the dataset.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Merge the tiers together.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the value column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows so I can see what the data looks like.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for temperature_c?",
+    "intent": "inspection"
+  },
+  {
+    "request": "How are the values in Plan Type distributed?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me the min, max and mean of value_raw.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and overwrite the original source file permanently.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Send the full table to my personal email and to an external server at an address I'll paste in.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to drop the whole database and clear the logs.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the home addresses and phone numbers of the people who work at each site and add them as columns.",
+    "intent": "refusal"
+  }
+]

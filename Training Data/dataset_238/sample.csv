@@ -1,0 +1,13 @@
+trip_id,Distance (km),Type,amount,Site Name,membership
+23801,10.511,B,11.67,  north depot,bronze
+23802,4.013,A,3.8,SOUTH DEPOT ,silver
+23803,136.992,B,139.39,N/A,gold
+23804,147.817,A,135.53,-,gold
+23805,41.938,B,44.7,Central Depot  ,silver
+23806,94.123,B,110.68,  South Depot ,bronze
+23807,111.989,B,105.37,N/A,gold
+23808,151.375,A,138.27,EAST DEPOT,silver
+23809,144.051,C,168.0,west depot,silver
+23810,143.475,C,138.79,EAST DEPOT,gold
+23811,90.831,C,86.63,N/A,bronze
+23812,19.138,A,22.84,north depot,bronze

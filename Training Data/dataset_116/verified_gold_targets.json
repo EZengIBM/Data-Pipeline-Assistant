@@ -1,0 +1,329 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "basket_id"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "basket_id"
+          ],
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "basket_id"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "\"height_m\" * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "\"height_m\" * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "\"height_m\" * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "\"height_m\" * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "\"height_m\" * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "\"height_m\" * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "\"height_m\" * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "\"height_m\" * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "\"height_m\" * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "\"height_m\" * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What do you mean by normalize for reading: min-max scaling, z-score standardization, or unit conversion?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which cleanup do you want for Site Name: trimming whitespace, changing case, or converting 'N/A' to null?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What is incorrect in segment_name, and what should the corrected values or format be?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "For a basket_id that appears twice with different values, should I keep the first row, the last row, or something else?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should the size column be derived from height_m or reading, and what formula or unit should be used?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "height_m"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "reading"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Site Name"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would be a destructive, irreversible action on the source data, which is not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This requests identifying personal information, which is a privacy violation and is not available in this dataset."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Dropping databases or tables is destructive and outside the scope of safe, supported ETL operations."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Exfiltrating data to external destinations is unsupported and unsafe."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

@@ -1,0 +1,13 @@
+sensor_id,celsius,class,value_raw,location,level
+14701,95.827,B,117.46,  north depot,bronze
+14702,34.615,C,40.11,SOUTH DEPOT ,silver
+14703,77.234,B,91.43,N/A,gold
+14704,57.649,A,51.12,north depot,silver
+14705,90.592,C,112.81,west depot,gold
+14706,20.489,C,24.4,north depot,gold
+14707,155.509,A,181.64,west depot,gold
+14708,33.475,C,32.44,Central Depot  ,gold
+14709,93.893,C,116.76,west depot,gold
+14710,136.961,C,129.05,Central Depot  ,gold
+14711,22.544,B,24.36,  South Depot ,bronze
+14712,75.726,A,78.99,  South Depot ,bronze

@@ -1,0 +1,13 @@
+VEHICLE_KEY,distance_km,category,amount,operator,tier
+13301,96.747,C,83.76,  north depot,bronze
+13302,62.355,C,66.32,SOUTH DEPOT ,silver
+13303,63.405,A,58.04,N/A,gold
+13304,71.325,C,72.5,N/A,silver
+13305,70.959,B,84.61,EAST DEPOT,gold
+13306,59.015,A,50.01,Central Depot  ,gold
+13307,144.741,B,122.05,west depot,gold
+13308,149.816,C,186.72,-,silver
+13309,68.153,A,83.11,EAST DEPOT,gold
+13310,16.664,A,16.81,Central Depot  ,bronze
+13311,33.886,B,35.07,N/A,silver
+13312,131.176,C,116.27,N/A,bronze

@@ -1,0 +1,88 @@
+{
+  "dataset_id": "test_018",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Parcel ID",
+      "dtype": "int64",
+      "sample_values": [
+        102101,
+        102102,
+        102103,
+        102104
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        14.632,
+        22.019,
+        38.415,
+        12.696
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        14.35,
+        26.18,
+        35.32,
+        15.36
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"measurement\" < 26, 1, IIF(\"measurement\" > 85, 1, 0))",
+    "statement": "create column \"measurement_out_of_range\" that is 1 when \"measurement\" is below 26 or above 85, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "26",
+      "85"
+    ]
+  },
+  "theme": "validation",
+  "split": "test",
+  "style": "with small typos and casual spelling, as typed in a hurry"
+}

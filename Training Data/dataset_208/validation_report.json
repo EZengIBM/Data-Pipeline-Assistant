@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_208",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Disallowed SQL syntax node: Cast",
+      "intent": "derive_column",
+      "request": "Can you derive route_mi from the dist_km values, treating them as real numbers and converting to miles?",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"route_mi\", \"expression\": \"CAST(dist_km AS REAL) / 1.609344\"}"
+    }
+  ],
+  "theme": "structural",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 5,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 4
+  }
+}

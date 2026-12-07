@@ -1,0 +1,89 @@
+{
+  "dataset_id": "test_009",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "STATION_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        101201,
+        101202,
+        101203,
+        101204
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        114.366,
+        45.835,
+        105.232,
+        93.312
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        140.57,
+        49.08,
+        91.46,
+        96.07
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "celsius",
+    "source_unit": "c",
+    "target_column": "station_f",
+    "target_unit": "f",
+    "oracle_values": [
+      237.8588,
+      114.503,
+      221.4176,
+      199.9616,
+      122.774,
+      61.3688,
+      120.2054,
+      340.2914,
+      193.3592,
+      344.5322,
+      107.3228,
+      148.0838,
+      237.8588,
+      61.3688,
+      344.5322,
+      221.4176
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"celsius\" * 9 / 5 + 32",
+    "statement": "derive station_f from celsius (c to f)",
+    "mention": []
+  },
+  "theme": "dedup",
+  "split": "test",
+  "style": "polite and indirect, phrased as a question ('Could you...', 'Would it be possible to...')"
+}

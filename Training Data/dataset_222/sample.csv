@@ -1,0 +1,13 @@
+Sensor ID,temp_c,segment_name,value_raw,notes,Date Recorded,price_text,order_status
+22201,121.987,B,151.27,  north depot,2023/09/20,1047.56,Complete
+22202,77.528,B,66.17,SOUTH DEPOT ,2023/08/27,$413.49,Complte
+22203,32.805,A,26.9,N/A,2024/08/08,"$3,601.92",Pending
+22204,93.036,B,92.03,-,2023/12/09,"$3,201.31",Pendng
+22205,107.356,B,90.04,  South Depot ,2024/12/24,2483.75,Shipped
+22206,165.742,B,179.81,N/A,2023/01/05,"$3,755.20",Complte
+22207,71.222,C,70.05,N/A,2022/09/03,$614.02,Complete
+22208,88.49,A,97.35,west depot,2023/01/03,"$1,093.27",Pendng
+22209,28.688,B,32.33,N/A,2024/01/27,$88.92,Complte
+22210,105.782,C,106.59,west depot,2024/11/17,"$2,858.02",Complete
+22211,110.038,A,125.76,EAST DEPOT,2024/04/18,750.25,Complete
+22212,5.474,A,4.65,west depot,2022/08/23,"$3,014.16",Complete

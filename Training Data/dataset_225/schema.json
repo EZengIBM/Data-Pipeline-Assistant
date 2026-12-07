@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_225",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "CLINIC_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        22501,
+        22502,
+        22503,
+        22504
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        160.471,
+        61.876,
+        73.369,
+        71.322
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "Unit Price (USD)",
+      "dtype": "float64",
+      "sample_values": [
+        179.92,
+        66.66,
+        71.68,
+        62.38
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "currency",
+    "source_column": "Unit Price (USD)",
+    "source_unit": null,
+    "target_column": "price_jpy",
+    "target_unit": null,
+    "oracle_values": [
+      27203.903999999995,
+      10078.991999999998,
+      10838.016,
+      9431.856,
+      15375.527999999998,
+      27671.111999999997,
+      9318.456,
+      12215.448,
+      6622.5599999999995,
+      21248.136,
+      14492.519999999999,
+      18460.007999999998
+    ],
+    "alt_oracles": [
+      [
+        27203.9,
+        10078.99,
+        10838.02,
+        9431.86,
+        15375.53,
+        27671.11,
+        9318.46,
+        12215.45,
+        6622.56,
+        21248.14,
+        14492.52,
+        18460.01
+      ]
+    ],
+    "reference_expression": "\"Unit Price (USD)\" * 151.2",
+    "statement": "create column \"price_jpy\" = \"Unit Price (USD)\" converted from USD to JPY at the fixed rate 151.2 (1 USD = 151.2 JPY); rounding to 2 decimals is fine",
+    "mention": [
+      "151.2"
+    ]
+  },
+  "theme": "units"
+}

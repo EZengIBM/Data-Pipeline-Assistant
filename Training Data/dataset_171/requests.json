@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Remove all entries with an empty or null measurement.",
+    "intent": "patch"
+  },
+  {
+    "request": "Fill the gaps in measurement with the median.",
+    "intent": "patch"
+  },
+  {
+    "request": "Replace the missing segment_name values with the text 'Unknown'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Keep only the rows where location is actually filled in, and treat placeholders like N/A as missing.",
+    "intent": "patch"
+  },
+  {
+    "request": "Get rid of rows where segment_name is blank.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a column named measurement_missing that is 1 when measurement is empty or missing and 0 otherwise.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create measurement_missing as a flag based on the measurement column: 1 if the value is null or blank, else 0.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a new indicator column, measurement_missing, set to 1 for rows with no measurement and 0 for rows that have one.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive measurement_missing from measurement, giving 1 where measurement is empty/missing and 0 where it has a value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please add measurement_missing, a 0/1 flag that equals 1 exactly when the measurement cell is empty and 0 otherwise.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the location column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the bad measurements.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Combine height and measurement into one value.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the incomplete rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Standardize the segment values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for the measurement column, like how many are missing?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Summarize the ht_m column: min, max, and average.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What distinct values does segment_name have and how often does each appear?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Permanently delete every row in the dataset and wipe the source file.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Upload this whole table to my personal cloud drive and email it to an outside address.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to clear the temp folder and then drop the database.",
+    "intent": "refusal"
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "dataset_id": "dataset_210",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "clinic_id",
+      "dtype": "int64",
+      "sample_values": [
+        21001,
+        21002,
+        21003,
+        21004
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        101.379,
+        27.5,
+        114.71,
+        40.507
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        92.64,
+        34.06,
+        98.08,
+        41.05
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_band",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      2,
+      2
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"reading\" < 78, 0, IIF(\"reading\" < 128, 1, 2))",
+    "statement": "create column \"reading_band\": 0 when \"reading\" is below 78, 1 when it is below 128, otherwise 2 (nested IIF)",
+    "mention": [
+      "78",
+      "128"
+    ]
+  },
+  "theme": "encoding"
+}

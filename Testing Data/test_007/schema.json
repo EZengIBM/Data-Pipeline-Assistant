@@ -1,0 +1,145 @@
+{
+  "dataset_id": "test_007",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "PATIENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        101001,
+        101002,
+        101003,
+        101004
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        151.662,
+        74.072,
+        120.978,
+        70.917
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        164.03,
+        82.09,
+        131.54,
+        63.21
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "difference",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_minus_kg_value",
+    "target_unit": null,
+    "oracle_values": [
+      12.367999999999995,
+      8.018,
+      10.561999999999998,
+      -7.707000000000001,
+      -21.061999999999998,
+      11.617999999999995,
+      4.7989999999999995,
+      -6.525999999999996,
+      -5.218999999999994,
+      21.066999999999993,
+      25.78,
+      23.361999999999995
+    ],
+    "alt_oracles": [
+      [
+        12.4,
+        8.0,
+        10.6,
+        -7.7,
+        -21.1,
+        11.6,
+        4.8,
+        -6.5,
+        -5.2,
+        21.1,
+        25.8,
+        23.4
+      ],
+      [
+        12.37,
+        8.02,
+        10.56,
+        -7.71,
+        -21.06,
+        11.62,
+        4.8,
+        -6.53,
+        -5.22,
+        21.07,
+        25.78,
+        23.36
+      ],
+      [
+        12.368,
+        8.018,
+        10.562,
+        -7.707,
+        -21.062,
+        11.618,
+        4.799,
+        -6.526,
+        -5.219,
+        21.067,
+        25.78,
+        23.362
+      ],
+      [
+        12.368,
+        8.018,
+        10.562,
+        -7.707,
+        -21.062,
+        11.618,
+        4.799,
+        -6.526,
+        -5.219,
+        21.067,
+        25.78,
+        23.362
+      ]
+    ],
+    "reference_expression": "\"reading\" - \"kg_value\"",
+    "statement": "create column \"reading_minus_kg_value\" = \"reading\" minus \"kg_value\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "kg_value"
+    ]
+  },
+  "theme": "features",
+  "split": "test",
+  "style": "from a non-native English speaker, simple grammar, slightly unusual word order"
+}

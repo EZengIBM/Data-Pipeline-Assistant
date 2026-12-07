@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_131",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Parcel ID",
+      "dtype": "int64",
+      "sample_values": [
+        13101,
+        13102,
+        13103,
+        13104
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        121.966,
+        161.066,
+        44.209,
+        46.478
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        126.34,
+        198.36,
+        51.3,
+        49.0
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Visit Date",
+      "dtype": "str",
+      "sample_values": [
+        "27.10.2023",
+        "15.12.2024",
+        "26.08.2024",
+        "21.07.2022"
+      ]
+    },
+    {
+      "name": "total_raw",
+      "dtype": "str",
+      "sample_values": [
+        "$3,035.94",
+        "$837.56",
+        "$3,715.24",
+        "$3,066.53"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "meters",
+    "source_unit": "m",
+    "target_column": "parcel_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      400.150919,
+      528.431759,
+      145.042651,
+      152.486877,
+      206.945538,
+      262.847769,
+      277.795276,
+      378.461286,
+      212.687008,
+      576.67979,
+      520.711942,
+      61.286089
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"meters\" * 3.280839895",
+    "statement": "derive parcel_ft from meters (m to ft)",
+    "mention": []
+  },
+  "theme": "structural"
+}

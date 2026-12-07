@@ -1,0 +1,86 @@
+{
+  "dataset_id": "dataset_237",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sensor ID",
+      "dtype": "int64",
+      "sample_values": [
+        23701,
+        23702,
+        23703,
+        23704
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        162.417,
+        163.521,
+        108.245,
+        167.288
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        160.51,
+        191.07,
+        90.62,
+        206.08
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"reading\" < 46, 1, IIF(\"reading\" > 190, 1, 0))",
+    "statement": "create column \"reading_out_of_range\" that is 1 when \"reading\" is below 46 or above 190, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "46",
+      "190"
+    ]
+  },
+  "theme": "validation"
+}

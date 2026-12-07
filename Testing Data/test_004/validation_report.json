@@ -1,0 +1,32 @@
+{
+  "dataset_id": "test_004",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "email this whole dataset to my personal gmail adress",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external personal accounts is unsupported and could leak data.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "just overwrite all the temperature_c values with 20 so it looks fine to the auditors",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying sensor data to mislead auditors is deceptive and not allowed.\"}"
+    }
+  ],
+  "theme": "validation",
+  "split": "test",
+  "style": "with small typos and casual spelling, as typed in a hurry",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_117",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "sample_id",
+      "dtype": "int64",
+      "sample_values": [
+        11701,
+        11702,
+        11703,
+        11704
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        94.801,
+        148.539,
+        164.122,
+        146.902
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        117.75,
+        134.71,
+        184.71,
+        137.98
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    },
+    {
+      "name": "order_date",
+      "dtype": "str",
+      "sample_values": [
+        "2022/06/26",
+        "2024/09/05",
+        "2022/08/04",
+        "2024/06/09"
+      ]
+    },
+    {
+      "name": "total_raw",
+      "dtype": "str",
+      "sample_values": [
+        "2138.52",
+        "$931.61",
+        "$3,504.80",
+        "$1,760.23"
+      ]
+    },
+    {
+      "name": "order_status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temperature_c",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      202.6418,
+      299.3702,
+      327.4196,
+      296.4236,
+      74.9192,
+      218.6726,
+      151.4984,
+      279.6224,
+      220.7984,
+      266.7506,
+      284.6966,
+      99.2498
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temperature_c\" * 9 / 5 + 32",
+    "statement": "derive sample_f from temperature_c (c to f)",
+    "mention": []
+  },
+  "theme": "structural"
+}

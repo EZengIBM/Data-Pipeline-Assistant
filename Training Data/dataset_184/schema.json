@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_184",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Record ID",
+      "dtype": "int64",
+      "sample_values": [
+        18401,
+        18402,
+        18403,
+        18404
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        12.659,
+        12.347,
+        177.244,
+        73.809
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        14.61,
+        12.99,
+        151.31,
+        67.94
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "total",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_total",
+    "target_unit": null,
+    "oracle_values": [
+      184.94799,
+      160.38753,
+      26818.78964,
+      5014.58346,
+      3024.0091199999997,
+      17234.30813,
+      6855.09768,
+      25596.48575,
+      4406.17561,
+      27518.898990000005,
+      10360.426440000001,
+      4330.7136
+    ],
+    "alt_oracles": [
+      [
+        184.9,
+        160.4,
+        26818.8,
+        5014.6,
+        3024.0,
+        17234.3,
+        6855.1,
+        25596.5,
+        4406.2,
+        27518.9,
+        10360.4,
+        4330.7
+      ],
+      [
+        184.95,
+        160.39,
+        26818.79,
+        5014.58,
+        3024.01,
+        17234.31,
+        6855.1,
+        25596.49,
+        4406.18,
+        27518.9,
+        10360.43,
+        4330.71
+      ],
+      [
+        184.948,
+        160.388,
+        26818.79,
+        5014.583,
+        3024.009,
+        17234.308,
+        6855.098,
+        25596.486,
+        4406.176,
+        27518.899,
+        10360.426,
+        4330.714
+      ],
+      [
+        184.948,
+        160.3875,
+        26818.7896,
+        5014.5835,
+        3024.0091,
+        17234.3081,
+        6855.0977,
+        25596.4857,
+        4406.1756,
+        27518.899,
+        10360.4264,
+        4330.7136
+      ]
+    ],
+    "reference_expression": "\"amount\" * \"volume_l\"",
+    "statement": "create column \"amount_total\" = \"amount\" times \"volume_l\" (rounding is fine)",
+    "mention": [
+      "amount",
+      "volume_l"
+    ]
+  },
+  "theme": "features"
+}

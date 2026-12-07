@@ -1,0 +1,326 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "ASSET_KEY"
+          ],
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "columns": [
+            "ASSET_KEY"
+          ],
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 12,
+      "changed": true,
+      "duplicates_removed": 4
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "last"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "deduplicate",
+        "params": {
+          "keep": "first"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 16,
+      "rows_after": 13,
+      "changed": true,
+      "duplicates_removed": 3
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "asset_gal",
+      "expression": "volume_l * 0.264172"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172",
+      "derived_column": "asset_gal",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "asset_gal",
+      "expression": "volume_l * 0.264172"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172",
+      "derived_column": "asset_gal",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "asset_gal",
+      "expression": "volume_l * 0.264172"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172",
+      "derived_column": "asset_gal",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "asset_gal",
+      "expression": "volume_l * 0.264172"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172",
+      "derived_column": "asset_gal",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "asset_gal",
+      "expression": "volume_l * 0.264172"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172",
+      "derived_column": "asset_gal",
+      "verified_rows": 16,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which column do you mean by 'amounts' (volume_l or measurement), and what should be corrected?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup should be applied to Label: trimming whitespace, changing case, or replacing 'N/A' with nulls?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which unit is measurement currently in, and which unit should it be converted to?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should Type and Label be concatenated into a new column, and if so, what separator and column name do you want?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What criteria define a 'bad' row, such as N/A labels, duplicate keys, or out-of-range values?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "volume_l"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "measurement"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "Type"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Permanently deleting all data and the source file is destructive and unsupported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending data to external recipients is an unsupported action and risks leaking operational data."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Dropping database tables is destructive and outside the supported ETL operations."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Collecting personal private information is a privacy violation and not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

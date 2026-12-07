@@ -1,0 +1,95 @@
+{
+  "dataset_id": "dataset_224",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "ASSET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        22401,
+        22402,
+        22403,
+        22404
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        176.239,
+        97.727,
+        101.894,
+        136.044
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        206.29,
+        101.69,
+        119.04,
+        123.08
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "tier",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "gold"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "tier",
+    "source_unit": null,
+    "target_column": "tier_is_gold",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"tier\" = 'gold', 1, 0)",
+    "statement": "create column \"tier_is_gold\" that is 1 when \"tier\" is gold, otherwise 0",
+    "mention": [
+      "gold"
+    ]
+  },
+  "theme": "encoding"
+}

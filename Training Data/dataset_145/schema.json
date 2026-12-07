@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_145",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "clinic_id",
+      "dtype": "int64",
+      "sample_values": [
+        14501,
+        14502,
+        14503,
+        14504
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        70.69,
+        77.128,
+        159.965,
+        97.879
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        61.01,
+        90.33,
+        175.17,
+        108.95
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Visit Date",
+      "dtype": "str",
+      "sample_values": [
+        "Mar 22, 2022",
+        "Apr 21, 2023",
+        "Sep 05, 2023",
+        "May 10, 2022"
+      ]
+    },
+    {
+      "name": "Unit Price",
+      "dtype": "str",
+      "sample_values": [
+        "$798.72",
+        "34.46",
+        "$2,767.40",
+        "$2,797.93"
+      ]
+    },
+    {
+      "name": "Status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Weight (kg)",
+    "source_unit": "kg",
+    "target_column": "clinic_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      155.844773,
+      170.038134,
+      352.662458,
+      215.786258,
+      113.251464,
+      68.464556,
+      57.679542,
+      300.904532,
+      267.88149,
+      371.25404,
+      254.468566,
+      143.386451
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Weight (kg)\" * 2.2046226218",
+    "statement": "derive clinic_lb from Weight (kg) (kg to lb)",
+    "mention": []
+  },
+  "theme": "structural"
+}

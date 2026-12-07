@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_137",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "SITE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        13701,
+        13702,
+        13703,
+        13704
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        129.463,
+        114.721,
+        142.88,
+        103.369
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        108.35,
+        101.11,
+        137.17,
+        107.45
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "site_f",
+    "target_unit": "f",
+    "oracle_values": [
+      265.0334,
+      238.4978,
+      289.184,
+      218.0642,
+      340.664,
+      81.7412,
+      235.6106,
+      133.0358,
+      309.488,
+      147.9992,
+      78.5066,
+      154.2236,
+      265.0334,
+      81.7412,
+      147.9992,
+      289.184
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temp_c\" * 9 / 5 + 32",
+    "statement": "derive site_f from temp_c (c to f)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

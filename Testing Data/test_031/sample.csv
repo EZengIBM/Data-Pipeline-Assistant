@@ -1,0 +1,13 @@
+Asset ID,volume_l,segment_name,reading,Site Name,Date Recorded,total_raw,status
+103401,99.647,B,119.84,  north depot,05/16/2022,"$1,981.65",Complete
+103402,104.594,B,118.19,SOUTH DEPOT ,04/07/2023,3021.04,Complte
+103403,174.663,B,159.38,N/A,12/08/2022,"$2,821.73",Pending
+103404,60.819,A,63.23,Central Depot  ,03/01/2022,2182.10,Pendng
+103405,100.295,A,115.97,  South Depot ,05/20/2024,$525.99,Shipped
+103406,113.325,A,125.82,Central Depot  ,05/18/2024,"$3,035.68",Complete
+103407,66.172,B,72.85,  South Depot ,12/21/2023,"$3,405.41",Shipped
+103408,163.169,C,186.31,  South Depot ,12/21/2023,"$2,567.85",Complete
+103409,92.574,A,79.08,north depot,01/23/2022,"$2,966.04",Complte
+103410,149.306,C,171.92,north depot,01/12/2022,"$3,026.44",Complte
+103411,73.949,B,91.79,N/A,06/24/2023,$772.35,Shipped
+103412,60.425,C,74.77,west depot,02/03/2023,"$2,396.78",Complte

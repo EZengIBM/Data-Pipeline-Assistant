@@ -1,0 +1,17 @@
+station_id,Temp (C),segment_name,reading,location
+20701,146.885,A,121.45,  north depot
+20702,9.746,A,9.8,SOUTH DEPOT 
+20703,168.899,C,150.75,N/A
+20704,100.208,C,82.76,EAST DEPOT
+20705,62.303,B,65.18,Central Depot  
+20706,97.324,B,114.7,  South Depot 
+20707,177.119,A,152.15,EAST DEPOT
+20708,34.192,B,28.8,  South Depot 
+20709,172.414,C,208.19,west depot
+20710,127.421,A,129.44,west depot
+20711,167.993,B,190.63,Central Depot  
+20712,32.573,C,32.96,north depot
+20701,146.885,A,121.45,  north depot
+20706,97.324,B,114.7,  South Depot 
+20710,127.421,A,129.44,west depot
+20703,168.899,C,151.75,N/A

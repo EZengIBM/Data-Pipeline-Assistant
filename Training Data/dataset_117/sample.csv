@@ -1,0 +1,13 @@
+sample_id,temperature_c,class,amount,location,order_date,total_raw,order_status
+11701,94.801,A,117.75,  north depot,2022/06/26,2138.52,Complete
+11702,148.539,C,134.71,SOUTH DEPOT ,2024/09/05,$931.61,Complte
+11703,164.122,C,184.71,N/A,2022/08/04,"$3,504.80",Pending
+11704,146.902,B,137.98,Central Depot  ,2024/06/09,"$1,760.23",Pendng
+11705,23.844,C,21.38,EAST DEPOT,2024/08/05,1885.44,Shipped
+11706,103.707,C,116.43,west depot,2022/04/03,$198.47,Complete
+11707,66.388,B,57.95,north depot,2022/12/24,$652.04,Pendng
+11708,137.568,C,171.94,N/A,2024/06/28,"$1,936.62",Pendng
+11709,104.888,B,85.9,N/A,2022/04/07,"$1,830.81",Complte
+11710,130.417,C,105.79,west depot,2023/12/03,"$3,258.63",Complte
+11711,140.387,A,122.26,  South Depot ,2024/06/19,1636.71,Complete
+11712,37.361,C,33.34,  South Depot ,2024/02/08,910.31,Pending

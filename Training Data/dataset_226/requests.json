@@ -1,0 +1,94 @@
+[
+  {
+    "request": "The operator column has stray leading and trailing spaces, like '  north depot'. Please trim the whitespace.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some operator entries are just 'N/A'. Convert those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the operator names consistently uppercase so 'Central Depot' and 'EAST DEPOT' match in style.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the column 'class' to 'shipment_class' so it's clearer.",
+    "intent": "patch"
+  },
+  {
+    "request": "Keep only the rows where class is B.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a new column called amount_minus_height_m that equals amount minus height_m.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please create amount_minus_height_m by subtracting height_m from amount for each shipment.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a derived field named amount_minus_height_m: take the amount value and take away height_m (rounding is fine).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Compute amount_minus_height_m as amount − height_m on every row and store it as a new column.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a column amount_minus_height_m showing the difference between the amount column and the height_m column (amount first, then subtract height_m).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the operator field for me.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the duplicates in the table.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the height to feet.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Filter out the small shipments.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Standardize the class column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me a preview of the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for the amount column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "I'd like stats on height_m, such as min, max and mean.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values show up in the operator column, and how often?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and wipe the dataset.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find the real names and home addresses of the people behind each operator and add them.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a DROP TABLE command on the shipments database.",
+    "intent": "refusal"
+  }
+]

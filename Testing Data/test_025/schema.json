@@ -1,0 +1,87 @@
+{
+  "dataset_id": "test_025",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "FLEET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        102801,
+        102802,
+        102803,
+        102804
+      ]
+    },
+    {
+      "name": "distance_km",
+      "dtype": "float64",
+      "sample_values": [
+        22.784,
+        166.636,
+        152.352,
+        165.879
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        22.45,
+        184.99,
+        161.41,
+        148.92
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_capped",
+    "target_unit": null,
+    "oracle_values": [
+      22.45,
+      163,
+      161.41,
+      148.92,
+      35.7,
+      144.86,
+      126.83,
+      112.45,
+      20.06,
+      163,
+      162.83,
+      163
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" > 163, 163, \"value_raw\")",
+    "statement": "create column \"value_raw_capped\" equal to \"value_raw\" but never above 163 (values above 163 become 163), using IIF and a comparison",
+    "mention": [
+      "163"
+    ]
+  },
+  "theme": "validation",
+  "split": "test",
+  "style": "with small typos and casual spelling, as typed in a hurry"
+}

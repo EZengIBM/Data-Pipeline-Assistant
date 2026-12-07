@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_104",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Batch ID",
+      "dtype": "int64",
+      "sample_values": [
+        10401,
+        10402,
+        10403,
+        10404
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        116.446,
+        166.007,
+        16.467,
+        99.571
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        106.08,
+        142.45,
+        19.68,
+        88.63
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_capped",
+    "target_unit": null,
+    "oracle_values": [
+      106,
+      106,
+      19.68,
+      88.63,
+      103.07,
+      90.95,
+      5.95,
+      106,
+      66.34,
+      106,
+      6.32,
+      98.83
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"reading\" > 106, 106, \"reading\")",
+    "statement": "create column \"reading_capped\" equal to \"reading\" but never above 106 (values above 106 become 106), using IIF and a comparison",
+    "mention": [
+      "106"
+    ]
+  },
+  "theme": "validation"
+}

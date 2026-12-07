@@ -1,0 +1,89 @@
+{
+  "dataset_id": "test_016",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "ASSET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        101901,
+        101902,
+        101903,
+        101904
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        134.665,
+        53.073,
+        171.754,
+        98.956
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        142.12,
+        62.55,
+        196.5,
+        112.65
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "volume_l",
+    "source_unit": "l",
+    "target_column": "asset_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      35.574729,
+      14.020403,
+      45.372607,
+      26.14141,
+      17.208696,
+      1.76916,
+      11.91416,
+      28.842833,
+      3.988205,
+      41.213746,
+      0.96687,
+      21.398729,
+      35.574729,
+      1.76916,
+      41.213746,
+      45.372607
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"volume_l\" * 0.2641720524",
+    "statement": "derive asset_gal from volume_l (l to gal)",
+    "mention": []
+  },
+  "theme": "dedup",
+  "split": "test",
+  "style": "polite and indirect, phrased as a question ('Could you...', 'Would it be possible to...')"
+}

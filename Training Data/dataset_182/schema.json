@@ -1,0 +1,95 @@
+{
+  "dataset_id": "dataset_182",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "site_id",
+      "dtype": "int64",
+      "sample_values": [
+        18201,
+        18202,
+        18203,
+        18204
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        168.751,
+        155.87,
+        108.827,
+        86.812
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        197.14,
+        187.97,
+        122.36,
+        87.48
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "Plan Type",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "Plan Type",
+    "source_unit": null,
+    "target_column": "plan_type_is_bronze",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"Plan Type\" = 'bronze', 1, 0)",
+    "statement": "create column \"plan_type_is_bronze\" that is 1 when \"Plan Type\" is bronze, otherwise 0",
+    "mention": [
+      "bronze"
+    ]
+  },
+  "theme": "encoding"
+}

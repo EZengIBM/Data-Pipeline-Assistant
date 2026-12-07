@@ -1,0 +1,95 @@
+{
+  "dataset_id": "dataset_203",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "FLEET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        20301,
+        20302,
+        20303,
+        20304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        123.152,
+        74.337,
+        52.825,
+        131.466
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        109.2,
+        70.23,
+        45.94,
+        110.73
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "membership",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "bronze"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "membership",
+    "source_unit": null,
+    "target_column": "membership_is_silver",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"membership\" = 'silver', 1, 0)",
+    "statement": "create column \"membership_is_silver\" that is 1 when \"membership\" is silver, otherwise 0",
+    "mention": [
+      "silver"
+    ]
+  },
+  "theme": "encoding"
+}

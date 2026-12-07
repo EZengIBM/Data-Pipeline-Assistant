@@ -1,0 +1,13 @@
+WARD_KEY,wt_kg,segment_name,amount,operator,Date Recorded,Unit Price,status
+11001,146.532,A,154.96,  north depot,"Feb 22, 2023","$3,257.11",Complete
+11002,159.674,B,156.56,SOUTH DEPOT ,"Aug 08, 2022","$1,793.86",Complte
+11003,15.68,A,13.25,N/A,"Mar 20, 2023",2104.85,Pending
+11004,127.235,A,154.63,Central Depot  ,"Jun 02, 2024","$3,280.84",Pendng
+11005,130.938,C,146.0,EAST DEPOT,"Apr 10, 2022",3563.24,Shipped
+11006,60.841,B,74.91,west depot,"Aug 11, 2023","$1,669.70",Complte
+11007,169.001,B,162.68,north depot,"Aug 12, 2024","$2,938.02",Complete
+11008,15.776,B,19.07,Central Depot  ,"Oct 22, 2024",3304.07,Pendng
+11009,53.787,B,65.26,west depot,"Dec 24, 2022","$1,479.58",Shipped
+11010,32.176,B,28.95,EAST DEPOT,"Oct 01, 2022","$3,492.83",Pending
+11011,42.261,C,42.63,west depot,"Mar 12, 2022",3522.99,Pendng
+11012,118.867,A,119.11,N/A,"Mar 17, 2023","$1,498.02",Pending

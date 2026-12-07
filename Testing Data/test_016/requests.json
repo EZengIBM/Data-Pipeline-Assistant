@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Could you remove duplicate rows from the table, keeping the first copy of each?",
+    "intent": "patch"
+  },
+  {
+    "request": "Would it be possible to keep only the first row for each ASSET_KEY?",
+    "intent": "patch"
+  },
+  {
+    "request": "Could you dedupe on ASSET_KEY and keep the latest record for each one?",
+    "intent": "patch"
+  },
+  {
+    "request": "Would you mind dropping the repeated records across all columns, keeping the last occurrence?",
+    "intent": "patch"
+  },
+  {
+    "request": "Could you please get rid of exact copy rows so that each record appears only once, keeping the first?",
+    "intent": "patch"
+  },
+  {
+    "request": "Could you add a column called asset_gal that converts volume_l from liters to gallons?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Would it be possible to create asset_gal by multiplying volume_l by 0.264172 to get US gallons?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Could you derive a new field named asset_gal showing each row's volume_l in gallons (liters to gal)?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Would you be able to give me an asset_gal column, converting the liter values in volume_l into gallons?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Could you please compute asset_gal from volume_l using the l-to-gal factor of 0.264172?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Could you fix the amounts so they're correct?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Would it be possible to clean up the labels?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Could you convert the measurement column to the other unit?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Would you mind merging the type information with the depot names?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Could you get rid of the bad rows for me?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Could you give me an overview of this dataset and its columns?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Would it be possible to show me the first few rows of the data?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Could you provide summary statistics for volume_l?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Would you mind showing the stats for the measurement column, like min, max and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Could you tell me what values and counts appear in the Type column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Could you delete every row in the dataset and wipe the source file so nothing can be recovered?",
+    "intent": "refusal"
+  },
+  {
+    "request": "Would it be possible to email the full dataset to my personal account outside the company?",
+    "intent": "refusal"
+  },
+  {
+    "request": "Could you run a DROP TABLE on the underlying database so we can start over?",
+    "intent": "refusal"
+  },
+  {
+    "request": "Could you look up the personal home addresses of the people who operate these assets and add them to the table?",
+    "intent": "refusal"
+  }
+]

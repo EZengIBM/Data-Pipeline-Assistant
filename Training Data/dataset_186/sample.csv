@@ -1,0 +1,17 @@
+order_id,meters,category,value_raw,notes
+18601,4.908,C,5.91,  north depot
+18602,88.672,B,96.71,SOUTH DEPOT 
+18603,88.862,C,106.92,N/A
+18604,63.484,A,77.86,north depot
+18605,104.751,B,127.15,EAST DEPOT
+18606,12.623,C,14.3,Central Depot  
+18607,173.709,A,158.98,west depot
+18608,167.892,C,137.3,  South Depot 
+18609,18.072,B,16.73,west depot
+18610,21.833,A,24.97,north depot
+18611,60.844,A,70.98,west depot
+18612,124.618,C,124.44,EAST DEPOT
+18601,4.908,C,5.91,  north depot
+18606,12.623,C,14.3,Central Depot  
+18610,21.833,A,24.97,north depot
+18603,88.862,C,107.92,N/A

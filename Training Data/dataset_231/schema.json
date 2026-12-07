@@ -1,0 +1,96 @@
+{
+  "dataset_id": "dataset_231",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Order ID",
+      "dtype": "int64",
+      "sample_values": [
+        23101,
+        23102,
+        23103,
+        23104
+      ]
+    },
+    {
+      "name": "length_m",
+      "dtype": "float64",
+      "sample_values": [
+        159.705,
+        23.206,
+        45.652,
+        85.168
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        186.75,
+        20.98,
+        51.44,
+        91.24
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    },
+    {
+      "name": "Plan Type",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "bronze"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "band",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_band",
+    "target_unit": null,
+    "oracle_values": [
+      2,
+      0,
+      1,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1,
+      1,
+      0,
+      2
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"amount\" < 34, 0, IIF(\"amount\" < 122, 1, 2))",
+    "statement": "create column \"amount_band\": 0 when \"amount\" is below 34, 1 when it is below 122, otherwise 2 (nested IIF)",
+    "mention": [
+      "34",
+      "122"
+    ]
+  },
+  "theme": "encoding"
+}

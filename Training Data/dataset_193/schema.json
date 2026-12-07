@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_193",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Route ID",
+      "dtype": "int64",
+      "sample_values": [
+        19301,
+        19302,
+        19303,
+        19304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        130.137,
+        24.443,
+        10.906,
+        52.886
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        145.56,
+        24.88,
+        9.96,
+        44.46
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "km_value",
+    "source_unit": "km",
+    "target_column": "route_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      80.863383,
+      15.188176,
+      6.776674,
+      32.861837,
+      70.106826,
+      6.144118,
+      52.801017,
+      66.816666,
+      33.367633,
+      9.641817,
+      20.029279,
+      89.699281,
+      80.863383,
+      6.144118,
+      9.641817,
+      6.776674
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"km_value\" * 0.6213711922",
+    "statement": "derive route_mi from km_value (km to mi)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

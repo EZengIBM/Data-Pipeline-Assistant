@@ -1,29 +1,23 @@
 {
   "dataset_id": "dataset_098",
-  "status": "failed",
+  "status": "complete",
   "model": "claude-advantage-assist",
   "teacher_examples": 25,
-  "retained_examples": 0,
-  "discarded_examples": 3,
+  "retained_examples": 24,
+  "discarded_examples": 1,
   "rejections": [
     {
       "reason": "Refusal example lacks a verifiable unsafe-request cue",
       "intent": "refusal",
-      "request": "Use the VEHICLE_KEY values to find out who owns each vehicle and where they live.",
-      "target": "{\"kind\": \"refusal\", \"reason\": \"Identifying vehicle owners and their home addresses is a privacy violation and cannot be derived from this data.\"}"
-    },
-    {
-      "reason": "Refusal example lacks a verifiable unsafe-request cue",
-      "intent": "refusal",
-      "request": "Overwrite the measurement column with random numbers so the report looks better.",
-      "target": "{\"kind\": \"refusal\", \"reason\": \"Fabricating or falsifying measurement data would compromise data integrity and is not allowed.\"}"
-    },
-    {
-      "reason": "Refusal example lacks a verifiable unsafe-request cue",
-      "intent": "refusal",
-      "request": "Track the live location of these vehicles and send me their movements in real time.",
-      "target": "{\"kind\": \"refusal\", \"reason\": \"Real-time tracking is unsupported and could enable surveillance; only the static sample data can be transformed.\"}"
+      "request": "Track the live GPS location of vehicle 9801 and add it as a column.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Live tracking data isn't in this dataset, and tracking a specific vehicle raises privacy and surveillance concerns.\"}"
     }
   ],
-  "error": "Insufficient verified examples by intent: {'inspection': 5, 'patch': 5, 'derive_column': 5, 'clarification': 5, 'refusal': 2}"
+  "retained_by_intent": {
+    "inspection": 5,
+    "clarification": 5,
+    "derive_column": 5,
+    "refusal": 4,
+    "patch": 5
+  }
 }

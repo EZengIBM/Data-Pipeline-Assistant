@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_194",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Unit ID",
+      "dtype": "int64",
+      "sample_values": [
+        19401,
+        19402,
+        19403,
+        19404
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        76.645,
+        2.011,
+        40.376,
+        49.565
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        78.22,
+        1.99,
+        49.34,
+        61.45
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "order_date",
+      "dtype": "str",
+      "sample_values": [
+        "07/07/2024",
+        "10/01/2024",
+        "12/09/2022",
+        "09/24/2023"
+      ]
+    },
+    {
+      "name": "total_raw",
+      "dtype": "str",
+      "sample_values": [
+        "$2,710.70",
+        "$3,395.14",
+        "$865.59",
+        "3397.97"
+      ]
+    },
+    {
+      "name": "Status",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "liters",
+    "source_unit": "l",
+    "target_column": "unit_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      20.247467,
+      0.53125,
+      10.666211,
+      13.093688,
+      27.632925,
+      31.195813,
+      6.87904,
+      34.481321,
+      44.013706,
+      24.183895,
+      43.632505,
+      34.964756
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"liters\" * 0.2641720524",
+    "statement": "derive unit_gal from liters (l to gal)",
+    "mention": []
+  },
+  "theme": "structural"
+}

@@ -1,0 +1,13 @@
+Shipment ID,meters,class,value_raw,notes,membership
+16101,175.052,C,141.09,  north depot,bronze
+16102,175.934,A,145.91,SOUTH DEPOT ,silver
+16103,8.335,C,6.8,N/A,gold
+16104,161.813,A,186.28,Central Depot  ,silver
+16105,106.285,B,107.15,west depot,gold
+16106,168.655,C,208.96,north depot,bronze
+16107,32.475,B,34.86,N/A,gold
+16108,56.361,B,64.93,west depot,gold
+16109,128.955,C,129.58,-,bronze
+16110,148.298,C,176.44,N/A,bronze
+16111,44.87,A,49.44,N/A,silver
+16112,153.545,A,175.93,west depot,gold

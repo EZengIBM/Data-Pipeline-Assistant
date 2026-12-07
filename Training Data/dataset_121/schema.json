@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_121",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "BASKET_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        12101,
+        12102,
+        12103,
+        12104
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        86.235,
+        23.821,
+        78.604,
+        175.114
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        76.09,
+        24.46,
+        97.73,
+        173.32
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "sum",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_plus_height_m",
+    "target_unit": null,
+    "oracle_values": [
+      162.325,
+      48.281000000000006,
+      176.334,
+      348.43399999999997,
+      13.943,
+      163.974,
+      145.313,
+      14.699000000000002,
+      288.868,
+      104.40899999999999,
+      357.077,
+      76.668
+    ],
+    "alt_oracles": [
+      [
+        162.3,
+        48.3,
+        176.3,
+        348.4,
+        13.9,
+        164.0,
+        145.3,
+        14.7,
+        288.9,
+        104.4,
+        357.1,
+        76.7
+      ],
+      [
+        162.32,
+        48.28,
+        176.33,
+        348.43,
+        13.94,
+        163.97,
+        145.31,
+        14.7,
+        288.87,
+        104.41,
+        357.08,
+        76.67
+      ],
+      [
+        162.325,
+        48.281,
+        176.334,
+        348.434,
+        13.943,
+        163.974,
+        145.313,
+        14.699,
+        288.868,
+        104.409,
+        357.077,
+        76.668
+      ],
+      [
+        162.325,
+        48.281,
+        176.334,
+        348.434,
+        13.943,
+        163.974,
+        145.313,
+        14.699,
+        288.868,
+        104.409,
+        357.077,
+        76.668
+      ]
+    ],
+    "reference_expression": "\"reading\" + \"Height (m)\"",
+    "statement": "create column \"reading_plus_height_m\" = \"reading\" plus \"Height (m)\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "Height (m)"
+    ]
+  },
+  "theme": "features"
+}

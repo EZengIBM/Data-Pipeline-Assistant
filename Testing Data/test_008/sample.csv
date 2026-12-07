@@ -1,0 +1,13 @@
+shipment_id,meters,segment_name,measurement,operator
+101101,46.283,B,52.4,  north depot
+101102,22.041,C,,SOUTH DEPOT 
+101103,167.12,,196.02,N/A
+101104,165.294,C,186.27,
+101105,87.631,B,,N/A
+101106,43.843,A,53.26,  South Depot 
+101107,118.743,A,140.03,north depot
+101108,39.864,C,46.81,
+101109,149.753,B,141.81,Central Depot  
+101110,173.629,,140.84,north depot
+101111,59.681,A,,Central Depot  
+101112,123.401,C,152.42,N/A

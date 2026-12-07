@@ -1,0 +1,13 @@
+Order ID,length_m,segment_name,amount,operator,Plan Type
+23101,159.705,B,186.75,  north depot,bronze
+23102,23.206,A,20.98,SOUTH DEPOT ,silver
+23103,45.652,A,51.44,N/A,gold
+23104,85.168,C,91.24,Central Depot  ,bronze
+23105,81.374,A,74.28,Central Depot  ,silver
+23106,8.923,A,9.68,Central Depot  ,bronze
+23107,141.734,A,122.38,north depot,bronze
+23108,130.25,A,141.04,-,bronze
+23109,33.735,C,34.55,  South Depot ,gold
+23110,35.031,C,35.14,west depot,silver
+23111,20.048,A,23.81,EAST DEPOT,gold
+23112,152.303,C,126.45,west depot,gold

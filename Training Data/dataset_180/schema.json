@@ -1,0 +1,113 @@
+{
+  "dataset_id": "dataset_180",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Ward ID",
+      "dtype": "int64",
+      "sample_values": [
+        18001,
+        18002,
+        18003,
+        18004
+      ]
+    },
+    {
+      "name": "mass kg",
+      "dtype": "float64",
+      "sample_values": [
+        6.713,
+        130.642,
+        79.796,
+        27.42
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        6.93,
+        108.72,
+        68.01,
+        27.12
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "order_date",
+      "dtype": "str",
+      "sample_values": [
+        "Feb 24, 2023",
+        "Feb 25, 2023",
+        "May 11, 2024",
+        "Nov 08, 2024"
+      ]
+    },
+    {
+      "name": "total_raw",
+      "dtype": "str",
+      "sample_values": [
+        "2705.08",
+        "$722.59",
+        "$134.27",
+        "2849.84"
+      ]
+    },
+    {
+      "name": "state_label",
+      "dtype": "str",
+      "sample_values": [
+        "Complete",
+        "Complte",
+        "Pending",
+        "Pendng"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "mass kg",
+    "source_unit": "kg",
+    "target_column": "ward_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      14.799632,
+      288.016309,
+      175.920067,
+      60.450752,
+      81.394667,
+      226.165621,
+      167.599821,
+      326.436267,
+      154.008322,
+      316.07895,
+      195.721987,
+      307.046611
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"mass kg\" * 2.2046226218",
+    "statement": "derive ward_lb from mass kg (kg to lb)",
+    "mention": []
+  },
+  "theme": "structural"
+}

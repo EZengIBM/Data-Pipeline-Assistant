@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_107",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sample ID",
+      "dtype": "int64",
+      "sample_values": [
+        10701,
+        10702,
+        10703,
+        10704
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        166.048,
+        145.189,
+        33.73,
+        66.888
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        172.83,
+        144.63,
+        38.98,
+        80.6
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "ratio",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_per_temp_c",
+    "target_unit": null,
+    "oracle_values": [
+      1.0408436114858355,
+      0.9961498460627183,
+      1.1556477912837237,
+      1.2049994019854082,
+      1.1940811247873846,
+      0.8603303160235034,
+      1.0993120951045214,
+      1.009411941871847,
+      0.9920634920634921,
+      1.1884520014169324,
+      0.9219340377841819,
+      0.9949148795047535
+    ],
+    "alt_oracles": [
+      [
+        1.0,
+        1.0,
+        1.2,
+        1.2,
+        1.2,
+        0.9,
+        1.1,
+        1.0,
+        1.0,
+        1.2,
+        0.9,
+        1.0
+      ],
+      [
+        1.04,
+        1.0,
+        1.16,
+        1.2,
+        1.19,
+        0.86,
+        1.1,
+        1.01,
+        0.99,
+        1.19,
+        0.92,
+        0.99
+      ],
+      [
+        1.041,
+        0.996,
+        1.156,
+        1.205,
+        1.194,
+        0.86,
+        1.099,
+        1.009,
+        0.992,
+        1.188,
+        0.922,
+        0.995
+      ],
+      [
+        1.0408,
+        0.9961,
+        1.1556,
+        1.205,
+        1.1941,
+        0.8603,
+        1.0993,
+        1.0094,
+        0.9921,
+        1.1885,
+        0.9219,
+        0.9949
+      ]
+    ],
+    "reference_expression": "\"amount\" / NULLIF(\"Temp (C)\", 0)",
+    "statement": "create column \"amount_per_temp_c\" = \"amount\" divided by \"Temp (C)\" (rounding is fine)",
+    "mention": [
+      "amount",
+      "Temp (C)"
+    ]
+  },
+  "theme": "features"
+}

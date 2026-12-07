@@ -1,0 +1,85 @@
+{
+  "dataset_id": "test_041",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "unit_id",
+      "dtype": "int64",
+      "sample_values": [
+        104401,
+        104402,
+        104403,
+        104404
+      ]
+    },
+    {
+      "name": "Volume (L)",
+      "dtype": "float64",
+      "sample_values": [
+        28.367,
+        57.87,
+        120.753,
+        126.706
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        28.2,
+        68.33,
+        118.33,
+        141.47
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Volume (L)",
+    "source_unit": "l",
+    "target_column": "unit_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      7.493769,
+      15.287637,
+      31.899568,
+      33.472184,
+      22.268647,
+      5.440095,
+      36.505408,
+      42.942488,
+      38.201656,
+      10.014234,
+      12.339477,
+      23.512105
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Volume (L)\" * 0.2641720524",
+    "statement": "derive unit_gal from Volume (L) (l to gal)",
+    "mention": []
+  },
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes"
+}

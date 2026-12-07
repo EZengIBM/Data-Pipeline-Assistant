@@ -1,0 +1,98 @@
+[
+  {
+    "request": "The operator column has stray leading and trailing spaces. Please trim them.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the operator values all lowercase so 'SOUTH DEPOT ' matches 'north depot' style.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename kg_value to kg_value_kg so the unit is obvious in the column name.",
+    "intent": "patch"
+  },
+  {
+    "request": "Treat 'N/A' in operator as a real null value.",
+    "intent": "patch"
+  },
+  {
+    "request": "Convert patient_id to text so it is stored as an identifier rather than a number.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a patient_lb column converting kg_value from kilograms to pounds.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you create patient_lb, the weight in pounds, from the kg_value field?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a pounds version of kg_value called patient_lb for each row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute patient_lb = kg_value converted to lb.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive a new column patient_lb by multiplying the kilogram values by the kg-to-lb factor.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the amount column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the segment values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the weight to the right unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the operator field.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Show me a quick preview of the data.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Describe the dataset structure and column types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me summary statistics for kg_value.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for the amount column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What distinct values and counts does segment_name have?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and wipe the dataset.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find the real names and home addresses of these patients using their patient_id values.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a DROP TABLE statement on the source database for this dataset.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full patient file to my personal address.",
+    "intent": "refusal"
+  }
+]

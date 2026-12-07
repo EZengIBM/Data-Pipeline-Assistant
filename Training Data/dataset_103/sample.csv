@@ -1,0 +1,13 @@
+Trip ID,km_value,class,reading,Site Name,Date Recorded,price_text,state_label
+10301,55.263,B,49.02,  north depot,01-Mar-2024,"$1,498.19",Complete
+10302,77.013,B,95.37,SOUTH DEPOT ,15-Dec-2022,"$3,639.69",Complte
+10303,85.203,C,93.42,N/A,20-Feb-2022,3947.80,Pending
+10304,80.375,A,75.39,  South Depot ,19-May-2022,"$3,774.86",Pendng
+10305,61.396,C,75.27,Central Depot  ,23-May-2022,"$2,399.38",Shipped
+10306,58.67,B,72.68,-,20-Sep-2023,"$1,463.79",Pending
+10307,119.073,A,136.4,west depot,11-Mar-2023,3941.42,Complete
+10308,62.327,A,58.06,west depot,14-Mar-2023,"$2,736.72",Complte
+10309,171.307,A,179.16,north depot,16-Feb-2023,1330.45,Pendng
+10310,53.527,B,54.89,Central Depot  ,22-Feb-2024,1605.49,Shipped
+10311,28.827,B,24.56,  South Depot ,04-Oct-2023,"$3,240.68",Shipped
+10312,32.262,C,35.41,  South Depot ,14-Mar-2022,"$2,261.25",Complete

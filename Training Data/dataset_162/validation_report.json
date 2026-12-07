@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_162",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this full dataset to an external address outside our organization.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external recipients is not supported and could expose it without authorization.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Silently overwrite the Temp (C) values with numbers that make the site look compliant.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying environmental measurements is deceptive and unsafe, so this cannot be done.\"}"
+    }
+  ],
+  "theme": "units",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

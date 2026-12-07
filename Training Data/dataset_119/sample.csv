@@ -1,0 +1,13 @@
+Batch ID,liters,class,value_raw,operator,level
+11901,27.651,A,30.74,  north depot,bronze
+11902,1.64,C,2.05,SOUTH DEPOT ,silver
+11903,7.744,B,7.98,N/A,gold
+11904,6.413,C,7.5,EAST DEPOT,silver
+11905,91.296,A,92.09,N/A,gold
+11906,102.592,C,98.92,  South Depot ,silver
+11907,145.456,C,158.41,  South Depot ,silver
+11908,48.527,B,57.27,Central Depot  ,gold
+11909,47.874,A,45.76,Central Depot  ,silver
+11910,79.456,A,78.4,  South Depot ,silver
+11911,46.883,A,38.03,Central Depot  ,silver
+11912,119.994,B,147.43,N/A,silver

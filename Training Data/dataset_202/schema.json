@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_202",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "STATION_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        20201,
+        20202,
+        20203,
+        20204
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        29.106,
+        31.614,
+        63.997,
+        147.454
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        36.17,
+        37.56,
+        69.71,
+        142.54
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_capped",
+    "target_unit": null,
+    "oracle_values": [
+      36.17,
+      37.56,
+      69.71,
+      115,
+      95.99,
+      115,
+      115,
+      75.77,
+      85.34,
+      115,
+      53.61,
+      7.14
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"amount\" > 115, 115, \"amount\")",
+    "statement": "create column \"amount_capped\" equal to \"amount\" but never above 115 (values above 115 become 115), using IIF and a comparison",
+    "mention": [
+      "115"
+    ]
+  },
+  "theme": "validation"
+}

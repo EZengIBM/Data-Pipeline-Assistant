@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_144",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Asset ID",
+      "dtype": "int64",
+      "sample_values": [
+        14401,
+        14402,
+        14403,
+        14404
+      ]
+    },
+    {
+      "name": "Volume (L)",
+      "dtype": "float64",
+      "sample_values": [
+        45.539,
+        103.137,
+        139.225,
+        112.954
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        48.94,
+        117.68,
+        122.0,
+        128.97
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Volume (L)",
+    "source_unit": "l",
+    "target_column": "asset_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      12.030131,
+      27.245913,
+      36.779354,
+      29.83929,
+      7.529432,
+      26.082499,
+      2.127113,
+      44.34894,
+      9.50491,
+      15.804093,
+      6.611962,
+      18.754102,
+      12.030131,
+      26.082499,
+      15.804093,
+      36.779354
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Volume (L)\" * 0.2641720524",
+    "statement": "derive asset_gal from Volume (L) (l to gal)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

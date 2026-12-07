@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_235",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "WARD_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        23501,
+        23502,
+        23503,
+        23504
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        93.47,
+        47.215,
+        56.586,
+        79.605
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        87.13,
+        46.65,
+        65.02,
+        82.87
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Weight (kg)",
+    "source_unit": "kg",
+    "target_column": "ward_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      206.066076,
+      104.091257,
+      124.750776,
+      175.498984,
+      118.511694,
+      181.301551,
+      55.516807,
+      17.17401,
+      386.851745,
+      99.906883,
+      298.860847,
+      158.479297,
+      206.066076,
+      181.301551,
+      99.906883,
+      124.750776
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Weight (kg)\" * 2.2046226218",
+    "statement": "derive ward_lb from Weight (kg) (kg to lb)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

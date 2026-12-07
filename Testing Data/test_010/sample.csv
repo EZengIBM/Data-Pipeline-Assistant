@@ -1,0 +1,13 @@
+Route ID,Distance (km),category,value_raw,operator,Date Recorded,price_text,order_status
+101301,32.458,C,28.28,  north depot,11-Apr-2024,$185.55,Complete
+101302,45.202,A,48.47,SOUTH DEPOT ,25-Jun-2024,"$3,613.78",Complte
+101303,116.986,C,107.14,N/A,21-Nov-2022,530.97,Pending
+101304,66.495,C,73.72,west depot,17-Dec-2022,"$2,315.18",Pendng
+101305,156.475,C,178.67,-,10-Feb-2024,$12.00,Shipped
+101306,78.867,B,97.49,N/A,27-Jun-2023,"$2,764.68",Complte
+101307,41.569,B,42.74,west depot,21-Apr-2024,"$2,012.54",Complte
+101308,91.607,B,80.71,Central Depot  ,18-Aug-2024,$984.61,Shipped
+101309,14.367,B,16.41,N/A,20-Dec-2024,2502.05,Shipped
+101310,61.783,A,63.25,Central Depot  ,16-Sep-2024,$589.38,Pending
+101311,48.194,B,49.94,EAST DEPOT,13-Feb-2024,"$3,077.55",Complte
+101312,37.855,B,42.43,west depot,10-Sep-2023,$256.13,Complete

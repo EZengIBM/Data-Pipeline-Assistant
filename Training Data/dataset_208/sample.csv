@@ -1,0 +1,13 @@
+ROUTE_KEY,dist_km,category,amount,Site Name,date_raw,Unit Price,Status
+20801,31.9,A,35.18,  north depot,25-Aug-2024,922.41,Complete
+20802,160.802,A,193.98,SOUTH DEPOT ,16-Dec-2022,"$3,128.57",Complte
+20803,110.504,A,92.5,N/A,12-Apr-2023,"$3,922.17",Pending
+20804,43.081,A,39.04,Central Depot  ,15-Feb-2023,"$2,514.29",Pendng
+20805,141.437,B,139.66,N/A,09-Sep-2024,"$2,441.35",Shipped
+20806,111.446,A,95.99,EAST DEPOT,24-Feb-2023,$199.91,Pendng
+20807,9.481,B,10.16,  South Depot ,19-Nov-2023,"$3,555.73",Pending
+20808,147.459,B,129.94,  South Depot ,21-Apr-2024,"$1,492.92",Pending
+20809,45.951,A,53.68,north depot,19-Nov-2024,$390.26,Shipped
+20810,56.422,A,53.21,north depot,03-Feb-2024,$95.71,Complte
+20811,101.906,B,106.4,EAST DEPOT,26-Dec-2023,"$3,124.87",Complte
+20812,117.231,A,96.09,EAST DEPOT,17-Feb-2022,3960.90,Complete

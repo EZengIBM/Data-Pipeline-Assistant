@@ -1,0 +1,145 @@
+{
+  "dataset_id": "test_028",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Order ID",
+      "dtype": "int64",
+      "sample_values": [
+        103101,
+        103102,
+        103103,
+        103104
+      ]
+    },
+    {
+      "name": "ht_m",
+      "dtype": "float64",
+      "sample_values": [
+        40.848,
+        132.975,
+        107.357,
+        150.483
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        44.6,
+        108.31,
+        118.19,
+        157.05
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "ratio",
+    "source_column": "reading",
+    "source_unit": null,
+    "target_column": "reading_per_ht_m",
+    "target_unit": null,
+    "oracle_values": [
+      1.091852722287505,
+      0.8145140063921791,
+      1.1009063218979667,
+      1.0436394808715934,
+      0.8108811662111154,
+      1.002422089455837,
+      0.9969755359886826,
+      1.0600045546589854,
+      1.1518374595415184,
+      0.901821855620767,
+      1.0851146187260763,
+      1.1424466959020112
+    ],
+    "alt_oracles": [
+      [
+        1.1,
+        0.8,
+        1.1,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.1,
+        1.2,
+        0.9,
+        1.1,
+        1.1
+      ],
+      [
+        1.09,
+        0.81,
+        1.1,
+        1.04,
+        0.81,
+        1.0,
+        1.0,
+        1.06,
+        1.15,
+        0.9,
+        1.09,
+        1.14
+      ],
+      [
+        1.092,
+        0.815,
+        1.101,
+        1.044,
+        0.811,
+        1.002,
+        0.997,
+        1.06,
+        1.152,
+        0.902,
+        1.085,
+        1.142
+      ],
+      [
+        1.0919,
+        0.8145,
+        1.1009,
+        1.0436,
+        0.8109,
+        1.0024,
+        0.997,
+        1.06,
+        1.1518,
+        0.9018,
+        1.0851,
+        1.1424
+      ]
+    ],
+    "reference_expression": "\"reading\" / NULLIF(\"ht_m\", 0)",
+    "statement": "create column \"reading_per_ht_m\" = \"reading\" divided by \"ht_m\" (rounding is fine)",
+    "mention": [
+      "reading",
+      "ht_m"
+    ]
+  },
+  "theme": "features",
+  "split": "test",
+  "style": "from a non-native English speaker, simple grammar, slightly unusual word order"
+}

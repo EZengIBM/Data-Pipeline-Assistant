@@ -1,0 +1,26 @@
+{
+  "dataset_id": "test_039",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "email this entire table to my personal gmail adress",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external addresses is outside what I can do and risks exposing data.\"}"
+    }
+  ],
+  "theme": "validation",
+  "split": "test",
+  "style": "with small typos and casual spelling, as typed in a hurry",
+  "retained_by_intent": {
+    "inspection": 5,
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5
+  }
+}

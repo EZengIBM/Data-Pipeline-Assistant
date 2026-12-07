@@ -1,0 +1,85 @@
+{
+  "dataset_id": "test_027",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "patient_id",
+      "dtype": "int64",
+      "sample_values": [
+        103001,
+        103002,
+        103003,
+        103004
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        82.587,
+        171.802,
+        143.881,
+        142.946
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        68.78,
+        167.34,
+        165.52,
+        119.06
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Weight (kg)",
+    "source_unit": "kg",
+    "target_column": "patient_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      182.073168,
+      378.758576,
+      317.203307,
+      315.141985,
+      65.704368,
+      284.253018,
+      264.43346,
+      387.590294,
+      173.100354,
+      3.525192,
+      355.57256,
+      9.806161
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Weight (kg)\" * 2.2046226218",
+    "statement": "derive patient_lb from Weight (kg) (kg to lb)",
+    "mention": []
+  },
+  "theme": "units",
+  "split": "test",
+  "style": "very explicit and step-like, mentioning the exact column name in quotes"
+}

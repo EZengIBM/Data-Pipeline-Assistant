@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_118",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Route ID",
+      "dtype": "int64",
+      "sample_values": [
+        11801,
+        11802,
+        11803,
+        11804
+      ]
+    },
+    {
+      "name": "dist_km",
+      "dtype": "float64",
+      "sample_values": [
+        121.966,
+        47.465,
+        51.198,
+        120.979
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        127.42,
+        50.39,
+        57.67,
+        143.97
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_capped",
+    "target_unit": null,
+    "oracle_values": [
+      127,
+      50.39,
+      57.67,
+      127,
+      107.44,
+      4.48,
+      89.69,
+      76.21,
+      99.08,
+      127,
+      68.71,
+      127
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"value_raw\" > 127, 127, \"value_raw\")",
+    "statement": "create column \"value_raw_capped\" equal to \"value_raw\" but never above 127 (values above 127 become 127), using IIF and a comparison",
+    "mention": [
+      "127"
+    ]
+  },
+  "theme": "validation"
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_133",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original source file with the transformed data and disable any backups.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Irreversibly overwriting source data and disabling backups is unsafe and non-destructive handling is required.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

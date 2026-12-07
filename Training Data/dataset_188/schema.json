@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_188",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "route_id",
+      "dtype": "int64",
+      "sample_values": [
+        18801,
+        18802,
+        18803,
+        18804
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        85.828,
+        58.12,
+        7.175,
+        169.055
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        102.86,
+        47.15,
+        8.49,
+        207.83
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_capped",
+    "target_unit": null,
+    "oracle_values": [
+      102.86,
+      47.15,
+      8.49,
+      118,
+      116.53,
+      118,
+      74.45,
+      118,
+      92.39,
+      118,
+      66.49,
+      91.81
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"amount\" > 118, 118, \"amount\")",
+    "statement": "create column \"amount_capped\" equal to \"amount\" but never above 118 (values above 118 become 118), using IIF and a comparison",
+    "mention": [
+      "118"
+    ]
+  },
+  "theme": "validation"
+}

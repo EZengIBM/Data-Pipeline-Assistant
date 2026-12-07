@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_232",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "SAMPLE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        23201,
+        23202,
+        23203,
+        23204
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        18.781,
+        54.227,
+        6.013,
+        41.003
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        18.75,
+        61.86,
+        6.67,
+        45.91
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Temp (C)",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      65.8058,
+      129.6086,
+      42.8234,
+      105.8054,
+      130.7966,
+      353.903,
+      220.9352,
+      70.286,
+      287.5784,
+      156.8102,
+      40.7516,
+      39.5222
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Temp (C)\" * 9 / 5 + 32",
+    "statement": "derive sample_f from Temp (C) (c to f)",
+    "mention": []
+  },
+  "theme": "units"
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_112",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the measurement values with numbers that make the readings look compliant so the audit passes.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Fabricating or falsifying environmental measurements is deceptive and unsafe, so this cannot be done.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

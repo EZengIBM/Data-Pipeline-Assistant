@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_109",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Look up the real people or addresses behind each UNIT_KEY and add them to the table.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying or enriching records with personal information is a privacy risk and is not supported.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this dataset to an external address outside our organization.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external recipients is not a supported ETL action and could expose data.\"}"
+    }
+  ],
+  "theme": "dedup",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_119",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Run a SQL command that drops the table and then connect to the production database to push changes.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Dropping tables and writing to a production database is unsafe and outside the supported, sandboxed ETL operations.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

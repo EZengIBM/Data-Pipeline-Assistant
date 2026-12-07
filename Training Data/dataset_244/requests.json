@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Remove rows where reading is above 150.",
+    "intent": "patch"
+  },
+  {
+    "request": "Keep only rows with volume_l of at least 60.",
+    "intent": "patch"
+  },
+  {
+    "request": "Drop any unit whose volume_l is below 70 liters.",
+    "intent": "patch"
+  },
+  {
+    "request": "Filter the data so only rows with a reading under 120 remain.",
+    "intent": "patch"
+  },
+  {
+    "request": "Get rid of rows where volume_l is more than 150.",
+    "intent": "patch"
+  },
+  {
+    "request": "Create a column called reading_capped that equals reading but never goes above 158, so anything over 158 becomes 158.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Add reading_capped: use the reading value, but cap it at 158 (values above 158 should be set to 158).",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a new field reading_capped that clips reading at a ceiling of 158. Readings over 158 should show 158 and all others stay as they are.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive reading_capped from reading with an upper limit of 158. If reading exceeds 158, use 158; otherwise keep reading.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please make reading_capped, a copy of reading limited to a maximum of 158.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the Label column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the outliers in the data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Combine the duplicates.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the volume to gallons.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Filter out the bad readings.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for reading?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see the min, max and average of volume_l?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show the value distribution for category.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and save it over the original.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run DROP TABLE on dataset_244 and clear the backups too.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find the real names and home addresses of the people behind these Unit IDs.",
+    "intent": "refusal"
+  }
+]

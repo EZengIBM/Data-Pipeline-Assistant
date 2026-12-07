@@ -1,0 +1,89 @@
+{
+  "dataset_id": "test_037",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "member_id",
+      "dtype": "int64",
+      "sample_values": [
+        104001,
+        104002,
+        104003,
+        104004
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        107.057,
+        101.396,
+        147.054,
+        100.609
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        106.84,
+        109.77,
+        150.45,
+        91.86
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Weight (kg)",
+    "source_unit": "kg",
+    "target_column": "member_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      236.020284,
+      223.539915,
+      324.198575,
+      221.804877,
+      44.645813,
+      79.877887,
+      178.799304,
+      35.126252,
+      195.605142,
+      362.389253,
+      101.015809,
+      286.850063,
+      236.020284,
+      79.877887,
+      362.389253,
+      324.198575
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Weight (kg)\" * 2.2046226218",
+    "statement": "derive member_lb from Weight (kg) (kg to lb)",
+    "mention": []
+  },
+  "theme": "dedup",
+  "split": "test",
+  "style": "polite and indirect, phrased as a question ('Could you...', 'Would it be possible to...')"
+}

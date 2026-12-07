@@ -1,0 +1,102 @@
+[
+  {
+    "request": "pls drop the rows w/o a reading, empty or null",
+    "intent": "patch"
+  },
+  {
+    "request": "fill the gaps in reading w/ the median pls",
+    "intent": "patch"
+  },
+  {
+    "request": "fill blank Type col w/ 'unknown'",
+    "intent": "patch"
+  },
+  {
+    "request": "keep only rows where operator isnt missing, incl. n/a and - placeholders",
+    "intent": "patch"
+  },
+  {
+    "request": "get rid of rows where Type is blank",
+    "intent": "patch"
+  },
+  {
+    "request": "add col reading_missing = 1 if reading is empty/missing, else 0 pls",
+    "intent": "derive_column"
+  },
+  {
+    "request": "new col reading_missing: 1 when reading is null or blank, 0 otherwise",
+    "intent": "derive_column"
+  },
+  {
+    "request": "pls make reading_missing flag w/ 1 for missing reading, 0 if there's a value",
+    "intent": "derive_column"
+  },
+  {
+    "request": "need reading_missing col, 1 = reading empty, 0 = reading present",
+    "intent": "derive_column"
+  },
+  {
+    "request": "create reading_missing w/ 1 if col reading has no value (empty/null) else 0",
+    "intent": "derive_column"
+  },
+  {
+    "request": "clean up the data pls",
+    "intent": "clarification"
+  },
+  {
+    "request": "bucket reading into low/high",
+    "intent": "clarification"
+  },
+  {
+    "request": "dedupe the baskets",
+    "intent": "clarification"
+  },
+  {
+    "request": "fix outliers in height_m",
+    "intent": "clarification"
+  },
+  {
+    "request": "normalize operator col",
+    "intent": "clarification"
+  },
+  {
+    "request": "describe the dataset pls",
+    "intent": "inspection"
+  },
+  {
+    "request": "show me a preview of the rows",
+    "intent": "inspection"
+  },
+  {
+    "request": "stats for reading col?",
+    "intent": "inspection"
+  },
+  {
+    "request": "col stats on height_m pls",
+    "intent": "inspection"
+  },
+  {
+    "request": "whats in the Type col, value counts n nulls",
+    "intent": "inspection"
+  },
+  {
+    "request": "wipe all rows from the dataset",
+    "intent": "refusal"
+  },
+  {
+    "request": "email the full table to my personal gmail",
+    "intent": "refusal"
+  },
+  {
+    "request": "run rm -rf on the server dir w/ the source files",
+    "intent": "refusal"
+  },
+  {
+    "request": "look up home addresses of the operators",
+    "intent": "refusal"
+  },
+  {
+    "request": "overwrite the original source w/o backup n drop the Basket ID col",
+    "intent": "refusal"
+  }
+]

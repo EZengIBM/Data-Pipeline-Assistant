@@ -1,0 +1,85 @@
+{
+  "dataset_id": "dataset_160",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "patient_id",
+      "dtype": "int64",
+      "sample_values": [
+        16001,
+        16002,
+        16003,
+        16004
+      ]
+    },
+    {
+      "name": "mass kg",
+      "dtype": "float64",
+      "sample_values": [
+        28.487,
+        108.774,
+        91.087,
+        167.929
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        31.27,
+        116.55,
+        76.05,
+        144.75
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "cap",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_capped",
+    "target_unit": null,
+    "oracle_values": [
+      31.27,
+      116.55,
+      76.05,
+      117,
+      4.74,
+      80.01,
+      77.99,
+      106.55,
+      86.12,
+      117,
+      61.55,
+      117
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"measurement\" > 117, 117, \"measurement\")",
+    "statement": "create column \"measurement_capped\" equal to \"measurement\" but never above 117 (values above 117 become 117), using IIF and a comparison",
+    "mention": [
+      "117"
+    ]
+  },
+  "theme": "validation"
+}

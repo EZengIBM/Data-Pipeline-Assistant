@@ -1,0 +1,13 @@
+station_id,temperature_c,category,measurement,Label
+14201,113.545,C,119.32,  north depot
+14202,7.495,A,6.52,SOUTH DEPOT 
+14203,118.944,B,114.09,N/A
+14204,39.84,A,40.56,EAST DEPOT
+14205,10.217,C,12.76,north depot
+14206,44.696,C,55.1,EAST DEPOT
+14207,105.474,B,109.65,  South Depot 
+14208,50.807,B,42.48,  South Depot 
+14209,56.355,B,64.41,-
+14210,166.878,A,194.78,N/A
+14211,28.623,C,30.7,  South Depot 
+14212,62.971,B,74.98,  South Depot 

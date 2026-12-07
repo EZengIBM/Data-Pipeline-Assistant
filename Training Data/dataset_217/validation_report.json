@@ -1,0 +1,30 @@
+{
+  "dataset_id": "dataset_217",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original source file with the modified data without keeping a backup.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Overwriting the source without a backup is destructive and risks irreversible data loss.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Look up the real identities of the people behind these station keys and add them to the table.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals is a privacy violation and cannot be supported.\"}"
+    }
+  ],
+  "theme": "encoding",
+  "retained_by_intent": {
+    "patch": 5,
+    "refusal": 3,
+    "clarification": 5,
+    "inspection": 5,
+    "derive_column": 5
+  }
+}

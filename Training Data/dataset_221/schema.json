@@ -1,0 +1,87 @@
+{
+  "dataset_id": "dataset_221",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Parcel ID",
+      "dtype": "int64",
+      "sample_values": [
+        22101,
+        22102,
+        22103,
+        22104
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        72.863,
+        26.326,
+        143.379,
+        2.365
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        77.67,
+        26.02,
+        161.24,
+        2.9
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 16,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Height (m)",
+    "source_unit": "m",
+    "target_column": "parcel_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      239.051837,
+      86.371391,
+      470.403543,
+      7.759186,
+      549.632546,
+      235.961286,
+      312.224409,
+      589.737533,
+      489.527559,
+      65.101706,
+      458.277559,
+      278.32021,
+      239.051837,
+      235.961286,
+      65.101706,
+      470.403543
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Height (m)\" * 3.280839895",
+    "statement": "derive parcel_ft from Height (m) (m to ft)",
+    "mention": []
+  },
+  "theme": "dedup"
+}

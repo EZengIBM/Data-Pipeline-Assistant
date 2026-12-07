@@ -1,0 +1,95 @@
+{
+  "dataset_id": "dataset_161",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Shipment ID",
+      "dtype": "int64",
+      "sample_values": [
+        16101,
+        16102,
+        16103,
+        16104
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        175.052,
+        175.934,
+        8.335,
+        161.813
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        141.09,
+        145.91,
+        6.8,
+        186.28
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    },
+    {
+      "name": "membership",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "membership",
+    "source_unit": null,
+    "target_column": "membership_is_gold",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"membership\" = 'gold', 1, 0)",
+    "statement": "create column \"membership_is_gold\" that is 1 when \"membership\" is gold, otherwise 0",
+    "mention": [
+      "gold"
+    ]
+  },
+  "theme": "encoding"
+}

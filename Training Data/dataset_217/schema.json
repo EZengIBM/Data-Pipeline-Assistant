@@ -1,0 +1,97 @@
+{
+  "dataset_id": "dataset_217",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "STATION_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        21701,
+        21702,
+        21703,
+        21704
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        103.606,
+        99.549,
+        116.53,
+        143.353
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        126.56,
+        85.04,
+        93.31,
+        142.09
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "membership",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "silver"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "label_code",
+    "source_column": "membership",
+    "source_unit": null,
+    "target_column": "membership_code",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      0,
+      2,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"membership\" = 'bronze', 0, IIF(\"membership\" = 'silver', 1, 2))",
+    "statement": "create column \"membership_code\" from \"membership\": bronze=0, silver=1, gold=2 (nested IIF comparing the text)",
+    "mention": [
+      "bronze",
+      "silver",
+      "gold"
+    ]
+  },
+  "theme": "encoding"
+}

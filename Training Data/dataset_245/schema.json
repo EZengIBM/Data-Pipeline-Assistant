@@ -1,0 +1,95 @@
+{
+  "dataset_id": "dataset_245",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Ward ID",
+      "dtype": "int64",
+      "sample_values": [
+        24501,
+        24502,
+        24503,
+        24504
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        90.901,
+        28.182,
+        145.021,
+        65.37
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        98.61,
+        25.58,
+        153.94,
+        56.51
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "level",
+      "dtype": "str",
+      "sample_values": [
+        "bronze",
+        "silver",
+        "gold",
+        "bronze"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "flag",
+    "source_column": "level",
+    "source_unit": null,
+    "target_column": "level_is_bronze",
+    "target_unit": null,
+    "oracle_values": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"level\" = 'bronze', 1, 0)",
+    "statement": "create column \"level_is_bronze\" that is 1 when \"level\" is bronze, otherwise 0",
+    "mention": [
+      "bronze"
+    ]
+  },
+  "theme": "encoding"
+}

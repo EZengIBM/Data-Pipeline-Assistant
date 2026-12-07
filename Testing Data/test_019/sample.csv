@@ -1,0 +1,13 @@
+SAMPLE_KEY,temperature_c,class,measurement,Label,membership
+102201,127.594,B,119.23,  north depot,bronze
+102202,95.985,C,88.19,SOUTH DEPOT ,silver
+102203,105.348,A,90.65,N/A,gold
+102204,133.871,A,111.53,north depot,bronze
+102205,28.628,A,25.79,N/A,gold
+102206,13.835,B,13.75,-,bronze
+102207,162.613,C,172.37,-,bronze
+102208,67.879,A,64.5,west depot,gold
+102209,126.382,C,135.49,-,silver
+102210,86.997,A,85.22,-,silver
+102211,174.769,B,216.21,Central Depot  ,gold
+102212,137.015,A,143.6,west depot,gold

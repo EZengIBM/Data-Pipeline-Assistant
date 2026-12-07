@@ -1,0 +1,83 @@
+{
+  "dataset_id": "dataset_120",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "patient_id",
+      "dtype": "int64",
+      "sample_values": [
+        12001,
+        12002,
+        12003,
+        12004
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        100.957,
+        20.634,
+        141.077,
+        14.03
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        91.33,
+        23.49,
+        140.11,
+        13.68
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "kg_value",
+    "source_unit": "kg",
+    "target_column": "patient_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      222.572086,
+      45.490183,
+      311.021546,
+      30.930855,
+      40.558442,
+      368.132295,
+      152.467291,
+      306.299244,
+      102.157803,
+      238.205065,
+      125.520189,
+      148.216779
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"kg_value\" * 2.2046226218",
+    "statement": "derive patient_lb from kg_value (kg to lb)",
+    "mention": []
+  },
+  "theme": "units"
+}

@@ -1,0 +1,13 @@
+Route ID,dist_km,category,amount,location,date_raw,Cost ($),Status
+104801,156.724,A,130.91,  north depot,26-Nov-2023,"$3,907.68",Complete
+104802,133.191,B,120.3,SOUTH DEPOT ,05-Jul-2023,$40.96,Complte
+104803,98.72,C,110.99,N/A,21-Jul-2022,3343.41,Pending
+104804,167.506,B,177.06,west depot,01-Feb-2024,$551.10,Pendng
+104805,166.961,B,157.98,  South Depot ,20-Oct-2023,$241.99,Shipped
+104806,135.093,B,125.25,-,11-Dec-2022,"$2,651.34",Complete
+104807,63.332,A,70.81,EAST DEPOT,10-Mar-2024,1578.40,Complte
+104808,177.667,B,186.42,N/A,23-Mar-2024,"$2,228.13",Pendng
+104809,100.2,C,121.35,  South Depot ,10-Jul-2023,"$2,021.60",Shipped
+104810,76.89,A,83.5,-,11-May-2024,$240.07,Pendng
+104811,176.286,C,171.41,north depot,10-Nov-2022,"$1,734.90",Pending
+104812,63.224,C,79.01,north depot,08-May-2024,2330.40,Pending

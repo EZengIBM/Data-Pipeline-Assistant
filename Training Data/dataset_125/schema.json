@@ -1,0 +1,86 @@
+{
+  "dataset_id": "dataset_125",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "patient_id",
+      "dtype": "int64",
+      "sample_values": [
+        12501,
+        12502,
+        12503,
+        12504
+      ]
+    },
+    {
+      "name": "kg_value",
+      "dtype": "float64",
+      "sample_values": [
+        28.462,
+        10.851,
+        64.882,
+        31.156
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        28.1,
+        12.71,
+        54.69,
+        33.37
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "range_flag",
+    "source_column": "measurement",
+    "source_unit": null,
+    "target_column": "measurement_out_of_range",
+    "target_unit": null,
+    "oracle_values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "alt_oracles": [],
+    "reference_expression": "IIF(\"measurement\" < 28, 1, IIF(\"measurement\" > 101, 1, 0))",
+    "statement": "create column \"measurement_out_of_range\" that is 1 when \"measurement\" is below 28 or above 101, otherwise 0 (nested IIF; AND and OR are not allowed)",
+    "mention": [
+      "28",
+      "101"
+    ]
+  },
+  "theme": "validation"
+}

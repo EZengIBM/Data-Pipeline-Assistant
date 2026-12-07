@@ -1,0 +1,30 @@
+{
+  "requested_datasets": 50,
+  "attempted_datasets": 50,
+  "completed_datasets": 45,
+  "retained_examples": 1068,
+  "discarded_examples": 57,
+  "failed_datasets": [
+    {
+      "dataset_id": "test_007",
+      "error": "Insufficient verified examples by intent: {'inspection': 5, 'derive_column': 5, 'patch': 5, 'refusal': 2, 'clarification': 5}"
+    },
+    {
+      "dataset_id": "test_011",
+      "error": "Insufficient verified examples by intent: {'inspection': 5, 'derive_column': 5, 'patch': 5, 'refusal': 2, 'clarification': 5}"
+    },
+    {
+      "dataset_id": "test_012",
+      "error": "Insufficient verified examples by intent: {'inspection': 5, 'derive_column': 5, 'patch': 5, 'refusal': 1, 'clarification': 5}"
+    },
+    {
+      "dataset_id": "test_014",
+      "error": "Insufficient verified examples by intent: {'inspection': 5, 'derive_column': 5, 'patch': 5, 'refusal': 2, 'clarification': 5}"
+    },
+    {
+      "dataset_id": "test_037",
+      "error": "Insufficient verified examples by intent: {'inspection': 5, 'derive_column': 5, 'patch': 5, 'refusal': 2, 'clarification': 5}"
+    }
+  ],
+  "model": "claude-advantage-assist"
+}

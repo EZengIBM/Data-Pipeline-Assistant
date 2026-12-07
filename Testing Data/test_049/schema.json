@@ -1,0 +1,145 @@
+{
+  "dataset_id": "test_049",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Site ID",
+      "dtype": "int64",
+      "sample_values": [
+        105201,
+        105202,
+        105203,
+        105204
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        135.19,
+        150.064,
+        17.733,
+        166.393
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        134.75,
+        154.88,
+        14.62,
+        136.31
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "total",
+    "source_column": "amount",
+    "source_unit": null,
+    "target_column": "amount_total",
+    "target_unit": null,
+    "oracle_values": [
+      18216.8525,
+      23241.91232,
+      259.25646,
+      22681.02983,
+      29544.066560000003,
+      28202.140799999997,
+      23913.941310000002,
+      4798.18013,
+      15916.91472,
+      3433.2540199999994,
+      18789.23776,
+      1409.2500799999998
+    ],
+    "alt_oracles": [
+      [
+        18216.9,
+        23241.9,
+        259.3,
+        22681.0,
+        29544.1,
+        28202.1,
+        23913.9,
+        4798.2,
+        15916.9,
+        3433.3,
+        18789.2,
+        1409.3
+      ],
+      [
+        18216.85,
+        23241.91,
+        259.26,
+        22681.03,
+        29544.07,
+        28202.14,
+        23913.94,
+        4798.18,
+        15916.91,
+        3433.25,
+        18789.24,
+        1409.25
+      ],
+      [
+        18216.853,
+        23241.912,
+        259.256,
+        22681.03,
+        29544.067,
+        28202.141,
+        23913.941,
+        4798.18,
+        15916.915,
+        3433.254,
+        18789.238,
+        1409.25
+      ],
+      [
+        18216.8525,
+        23241.9123,
+        259.2565,
+        22681.0298,
+        29544.0666,
+        28202.1408,
+        23913.9413,
+        4798.1801,
+        15916.9147,
+        3433.254,
+        18789.2378,
+        1409.2501
+      ]
+    ],
+    "reference_expression": "\"amount\" * \"celsius\"",
+    "statement": "create column \"amount_total\" = \"amount\" times \"celsius\" (rounding is fine)",
+    "mention": [
+      "amount",
+      "celsius"
+    ]
+  },
+  "theme": "features",
+  "split": "test",
+  "style": "from a non-native English speaker, simple grammar, slightly unusual word order"
+}

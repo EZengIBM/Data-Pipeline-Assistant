@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_212",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "SAMPLE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        21201,
+        21202,
+        21203,
+        21204
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        141.266,
+        71.432,
+        47.993,
+        167.639
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        164.5,
+        71.74,
+        46.26,
+        149.82
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "total",
+    "source_column": "value_raw",
+    "source_unit": null,
+    "target_column": "value_raw_total",
+    "target_unit": null,
+    "oracle_values": [
+      23238.256999999998,
+      5124.53168,
+      2220.15618,
+      25115.67498,
+      29317.80645,
+      4630.360720000001,
+      9575.86941,
+      6382.583099999999,
+      1892.7893399999998,
+      1291.6008,
+      2743.39065,
+      15133.433179999998
+    ],
+    "alt_oracles": [
+      [
+        23238.3,
+        5124.5,
+        2220.2,
+        25115.7,
+        29317.8,
+        4630.4,
+        9575.9,
+        6382.6,
+        1892.8,
+        1291.6,
+        2743.4,
+        15133.4
+      ],
+      [
+        23238.26,
+        5124.53,
+        2220.16,
+        25115.67,
+        29317.81,
+        4630.36,
+        9575.87,
+        6382.58,
+        1892.79,
+        1291.6,
+        2743.39,
+        15133.43
+      ],
+      [
+        23238.257,
+        5124.532,
+        2220.156,
+        25115.675,
+        29317.806,
+        4630.361,
+        9575.869,
+        6382.583,
+        1892.789,
+        1291.601,
+        2743.391,
+        15133.433
+      ],
+      [
+        23238.257,
+        5124.5317,
+        2220.1562,
+        25115.675,
+        29317.8065,
+        4630.3607,
+        9575.8694,
+        6382.5831,
+        1892.7893,
+        1291.6008,
+        2743.3906,
+        15133.4332
+      ]
+    ],
+    "reference_expression": "\"value_raw\" * \"temp_c\"",
+    "statement": "create column \"value_raw_total\" = \"value_raw\" times \"temp_c\" (rounding is fine)",
+    "mention": [
+      "value_raw",
+      "temp_c"
+    ]
+  },
+  "theme": "features"
+}
