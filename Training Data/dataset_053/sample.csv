@@ -1,0 +1,13 @@
+ROUTE_KEY,Distance (km),category,amount,notes
+5301,61.088,B,61.27,  north depot
+5302,152.168,C,158.93,SOUTH DEPOT 
+5303,153.185,A,132.17,N/A
+5304,109.991,B,99.61,  South Depot 
+5305,49.652,A,43.27,  South Depot 
+5306,99.086,C,106.69,  South Depot 
+5307,13.396,A,11.44,west depot
+5308,174.21,A,162.49,west depot
+5309,126.745,B,108.53,N/A
+5310,16.887,A,17.23,-
+5311,57.772,B,67.01,N/A
+5312,35.061,C,41.2,-

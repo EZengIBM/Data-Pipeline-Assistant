@@ -1,0 +1,13 @@
+PATIENT_KEY,weight_kg,class,amount,Site Name
+1501,169.705,B,211.75,  north depot
+1502,25.002,C,23.49,SOUTH DEPOT 
+1503,11.211,C,12.59,N/A
+1504,36.231,A,30.14,  South Depot 
+1505,116.339,C,104.68,Central Depot  
+1506,91.347,C,106.02,-
+1507,138.884,A,160.98,north depot
+1508,111.427,C,120.74,  South Depot 
+1509,28.113,C,30.07,west depot
+1510,92.724,A,107.83,  South Depot 
+1511,4.838,A,4.52,Central Depot  
+1512,113.178,C,95.77,N/A

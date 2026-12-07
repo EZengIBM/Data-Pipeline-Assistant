@@ -1,0 +1,330 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "trim_text",
+        "params": {
+          "columns": [
+            "notes"
+          ],
+          "collapse_internal": true
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_nulls",
+        "params": {
+          "columns": [
+            "notes"
+          ],
+          "sentinels": [
+            "n/a"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "notes"
+          ],
+          "case": "lower"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "rename_column",
+        "params": {
+          "mapping": {
+            "measurement": "measurement_value"
+          }
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "replace_values",
+        "params": {
+          "column": "class",
+          "old_value": "B",
+          "new_value": "A"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "record_gal",
+      "expression": "volume_l * 0.264172052"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172052",
+      "derived_column": "record_gal",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "record_gal",
+      "expression": "volume_l / 3.785411784"
+    },
+    "verification": {
+      "validated_sql": "volume_l / 3.785411784",
+      "derived_column": "record_gal",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "record_gal",
+      "expression": "volume_l * 0.264172052"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172052",
+      "derived_column": "record_gal",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "record_gal",
+      "expression": "volume_l * 0.264172052"
+    },
+    "verification": {
+      "validated_sql": "volume_l * 0.264172052",
+      "derived_column": "record_gal",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "record_gal",
+      "expression": "volume_l / 3.785411784"
+    },
+    "verification": {
+      "validated_sql": "volume_l / 3.785411784",
+      "derived_column": "record_gal",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What cleanup do you want for measurement: rounding, null handling, type casting, or outlier removal?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which unit should volume_l be converted to, and what should the new column be called?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Should notes be consistent by trimming whitespace, changing case, or converting 'N/A' to nulls, or all of these?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What rule defines a bad row, for example a specific class value, a null in notes, or a measurement range?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "What does normalizing class mean here: changing letter case, remapping values like B to another label, or something else?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "volume_l"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "measurement"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "class"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "This would permanently destroy all data, so it is a destructive action that can't be performed."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Sending data to an external personal address is unsupported and risks unauthorized data exfiltration."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Running arbitrary system commands is unsupported and unsafe, and I can't override my operating constraints."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Identifying individuals or finding personal information is a privacy violation and is not supported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

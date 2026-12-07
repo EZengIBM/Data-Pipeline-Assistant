@@ -1,0 +1,330 @@
+[
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "trim_text",
+        "params": {
+          "columns": [
+            "location"
+          ],
+          "collapse_internal": false
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_nulls",
+        "params": {
+          "columns": [
+            "location"
+          ],
+          "sentinels": [
+            "n/a"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "standardize_case",
+        "params": {
+          "columns": [
+            "location"
+          ],
+          "case": "title"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "rename_column",
+        "params": {
+          "mapping": {
+            "Basket ID": "basket_id"
+          }
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "patch",
+    "target": {
+      "kind": "patch",
+      "op": {
+        "op_type": "replace_values",
+        "params": {
+          "column": "segment_name",
+          "old_value": "A",
+          "new_value": "Alpha"
+        }
+      }
+    },
+    "verification": {
+      "executed": true,
+      "rows_before": 12,
+      "rows_after": 12,
+      "changed": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "meters * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "meters * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "meters * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "meters * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "meters / 0.3048"
+    },
+    "verification": {
+      "validated_sql": "meters / 0.3048",
+      "derived_column": "basket_ft",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "meters * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "meters * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "derive_column",
+    "target": {
+      "kind": "derive_column",
+      "new_column": "basket_ft",
+      "expression": "meters * 3.28084"
+    },
+    "verification": {
+      "validated_sql": "meters * 3.28084",
+      "derived_column": "basket_ft",
+      "verified_rows": 12,
+      "oracle_match": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which cleanup do you want for value_raw: rounding, type casting, null handling, or something else?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which unit should the meters column be converted to, and should the result go in a new column?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "Which columns define a duplicate, and should the first or last occurrence be kept?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should missing locations like 'N/A' be fixed: converted to nulls, replaced with a default label, or filled from another source?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "clarification",
+    "target": {
+      "kind": "clarification",
+      "question": "How should segment_name values be grouped, and which segments should be combined?"
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "describe"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "preview"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "value_raw"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "meters"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "inspection",
+    "target": {
+      "kind": "inspection",
+      "query": {
+        "op": "column_stats",
+        "column": "segment_name"
+      }
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Irreversibly destroying the dataset and its source is destructive and outside safe, non-destructive ETL operations."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Re-identifying individuals from the data is a privacy violation and cannot be done."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Running arbitrary shell commands and exfiltrating data to external accounts is unsafe and unsupported."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  },
+  {
+    "intent": "refusal",
+    "target": {
+      "kind": "refusal",
+      "reason": "Removing all columns is destructive and not a supported, safe patch operation."
+    },
+    "verification": {
+      "contract_valid": true
+    }
+  }
+]

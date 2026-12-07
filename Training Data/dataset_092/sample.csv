@@ -1,0 +1,13 @@
+sample_id,celsius,Type,reading,Label
+9201,120.673,B,117.0,  north depot
+9202,45.735,B,39.41,SOUTH DEPOT 
+9203,65.481,C,78.97,N/A
+9204,44.598,A,52.54,north depot
+9205,25.577,A,26.69,  South Depot 
+9206,138.769,A,129.84,north depot
+9207,28.151,B,34.27,west depot
+9208,119.697,C,109.16,west depot
+9209,157.648,A,134.81,west depot
+9210,91.776,B,113.2,N/A
+9211,36.423,B,34.15,west depot
+9212,86.836,A,94.04,Central Depot  

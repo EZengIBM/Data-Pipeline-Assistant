@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_099",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "record_id",
+      "dtype": "int64",
+      "sample_values": [
+        9901,
+        9902,
+        9903,
+        9904
+      ]
+    },
+    {
+      "name": "liters",
+      "dtype": "float64",
+      "sample_values": [
+        7.382,
+        102.152,
+        29.664,
+        175.931
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        9.0,
+        97.82,
+        36.43,
+        179.09
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "liters",
+    "source_unit": "l",
+    "target_column": "record_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      1.950118,
+      26.985703,
+      7.8364,
+      46.476053,
+      10.523558,
+      38.556439,
+      19.529183,
+      12.061303,
+      27.14315,
+      8.828894,
+      11.663989,
+      0.468377
+    ]
+  }
+}

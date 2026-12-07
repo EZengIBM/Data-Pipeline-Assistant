@@ -1,0 +1,13 @@
+clinic_id,mass kg,segment_name,value_raw,location
+7001,115.185,B,123.46,  north depot
+7002,103.499,C,85.11,SOUTH DEPOT 
+7003,177.795,A,217.97,N/A
+7004,58.427,A,57.38,N/A
+7005,3.399,B,3.57,north depot
+7006,53.775,C,45.26,north depot
+7007,24.159,A,28.65,N/A
+7008,145.324,C,170.2,N/A
+7009,76.907,C,66.73,Central Depot  
+7010,55.988,A,48.78,  South Depot 
+7011,114.303,B,95.27,north depot
+7012,54.298,A,49.76,Central Depot  

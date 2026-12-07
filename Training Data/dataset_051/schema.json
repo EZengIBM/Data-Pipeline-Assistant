@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_051",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "ORDER_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        5101,
+        5102,
+        5103,
+        5104
+      ]
+    },
+    {
+      "name": "ht_m",
+      "dtype": "float64",
+      "sample_values": [
+        75.366,
+        46.671,
+        170.532,
+        49.568
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        68.52,
+        50.61,
+        140.12,
+        51.04
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "ht_m",
+    "source_unit": "m",
+    "target_column": "order_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      247.26378,
+      153.120079,
+      559.488189,
+      162.624672,
+      347.316273,
+      204.212598,
+      179.635827,
+      532.139108,
+      155.731627,
+      57.624672,
+      422.69685,
+      186.13189
+    ]
+  }
+}

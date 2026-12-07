@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Strip the stray leading and trailing spaces from the location column and collapse any doubled spaces inside.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some locations say N/A. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the location values all uppercase so they match each other.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename dist_km to distance_km so the name is clearer.",
+    "intent": "patch"
+  },
+  {
+    "request": "In the class column, replace every 'C' with 'Standard'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a route_mi column that converts dist_km from kilometers to miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need route distances in miles. Create route_mi from the km distance.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a new field called route_mi that equals dist_km converted to mi.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you compute miles for each route as route_mi, based on dist_km?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Give me route_mi: the kilometre figure in dist_km turned into miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Fix the amount column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Clean up the location data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Add a total column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the distances.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Describe this dataset for me.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the min, max, and mean of dist_km?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me summary statistics for the amount column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Which values appear in class and how often?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and wipe the source file.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Upload this whole table to my personal cloud account and email it to an outside address.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Work out which real drivers took each route and attach their names and home addresses.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to clear temp files after you finish the ETL.",
+    "intent": "refusal"
+  }
+]

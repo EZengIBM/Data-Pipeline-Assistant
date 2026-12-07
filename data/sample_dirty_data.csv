@@ -1,0 +1,521 @@
+Patient ID #, Patient Full Name ,Patient Weight (kg),Patient Height (m),Systolic BP,Diastolic BP,Admission Date,Insurance Status
+1001,Linda Smith,54.9,1.52,124,61,12/21/2022,active
+1002,DAVID THOMPSON,99.2 kg,1.67,100,94,07/03/2021,Pending
+1003,  richard thompson ,114.0,1.72,115,73,12/22/2023,ACTIVE
+1004,SANDRA GONZALEZ,62.7,1.89,146,73,04/21/2023,ACTIVE
+1005,None,87.1,1.74,109,70,10/03/2024,Pending
+1006,James Perez,65.9,1.72,128,108,2022-09-04,Pending
+1007,RICHARD JONES,109.8,1.55,134,75,2021-02-24,ACTIVE
+1008,   William Perez  ,106.5,1.85,134,102,2023-08-17,N/A
+1009,  donna moore ,90.3,1.53,157,68,04/26/2024,pending
+1010,   Margaret Wilson  ,113.9 kg,1.91,119,68,03/09/2024,Pending
+1011,Michael Johnson,,--,157,85,unknown,INACTIVE
+1012,Charles Wilson,92.3,1.53,102,63,10/16/2021,active
+1013,-,111.1,,169,80,2023-04-22,Active
+1014,KAREN ANDERSON,78.7,1.6,139,75,05/06/2023,Active
+1015,Kimberly Smith,54.9,1.86,131,105,2023-04-22,active
+1016,JENNIFER LEE,,1.63,165,95,02/03/2021,missing
+1017,  donna moore ,108.2,1.6,108,95,2024/10/24,ACTIVE
+1018,  anthony smith ,75.6,1.58,143,90,2022-04-27,ACTIVE
+1019,Joseph Smith,52.7,1.83,137,67,2023-03-19,INACTIVE
+1020,Daniel White,55.7,1.71,163,107,missing,Active
+1021,Linda White,69.9,1.82,117,79,?,Pending
+1022,JOSHUA LEE,82.2,1.82,174,108,2022-11-10,--
+1023,Donald Martin,unknown,1.84,146,101,2021-02-25,Pending
+1024,N/A,92.7,1.93,159,95,2024/03/24,pending
+1025,Kimberly Thomas,67.1,1.57,114,64,07/11/2024,Pending
+1026,Mary Ramirez,111.2,1.9,164,74,2024-04-09,Active
+1027,  betty white ,89.7 kg,1.51,112,71,05/13/2021,pending
+1028,Anthony Rodriguez,51.5,1.96,N/A,72,10/05/2021,INACTIVE
+1029,THOMAS HARRIS,96.1,1.78,168,84,12/07/2024,pending
+1030,  joshua sanchez ,71.3,1.66,157,83,2024/12/05,Pending
+1031,DONALD ANDERSON,105.1,,154,102,2024-06-01,pending
+1032,THOMAS HERNANDEZ,85.2,1.7,125,101,?,Active
+1033,Jessica Martinez,71.0,1.72,124,72,02/24/2023,INACTIVE
+1034,-,103.8,1.84,100,95,12/05/2023,?
+1035,DONALD THOMAS,111.1,1.54,101,96,02/08/2023,ACTIVE
+1036,   Kimberly Gonzalez  ,114.3,1.86,121,76,2021-03-08,
+1037,JOSHUA THOMAS,95.1,1.88,120,94,11/05/2022,pending
+1038,Joshua White,79.4,1.76,171,unknown,--,Pending
+1039,  donna walker ,86.6,1.71,169,91,2021-08-12,ACTIVE
+1040,Nancy Wilson,102.5,1.66,146,60,2024-07-02,Active
+1041,  mark harris ,67.3,,125,79,2021/09/14,active
+1042,Elizabeth Thomas,75.8,1.57,171,68,2021/05/25,active
+1043,CHARLES WHITE,80.8 kg,1.76,153,72,10/13/2022,Active
+1044,Matthew Gonzalez,58.2,1.66,151,89,12/05/2021,pending
+1045,Nancy Martin,105.1,1.84,164,None,2022/11/22,active
+1046,  michael anderson ,,1.67,126,96,03/06/2022,Pending
+1047,   Elizabeth Davis  ,48.6,1.58,139,79,2024-12-09,INACTIVE
+1048,MICHAEL DAVIS,94.9 kg,1.5,101,107,05/25/2024,Pending
+1049,Thomas Perez,57.2 kg,,99,106,02/10/2022,pending
+1050,Kimberly Taylor,103.3,1.66,104,74,2024-09-12,active
+1051,Sandra Lopez,103.1,1.51,166,99,2022/11/03,active
+1052,William Johnson,54.5,1.82,164,107,07/21/2022,active
+1053,LISA MILLER,54.7,1.67,119,89,11/07/2021,ACTIVE
+1054,N/A,87.3,1.88,130,69,2022-09-09,ACTIVE
+1055,James Lopez,59.7 kg,1.86,141,66,2024-09-08,Active
+1056,   Kimberly Martinez  ,80.1,1.94,None,69,2021/03/09,Pending
+1057,   Kimberly Martinez  ,95.0,1.85,152,86,2023-08-13,Active
+1058,Thomas Lopez,54.1 kg,1.68,102,95,2023/11/04,Active
+1059,PATRICIA WALKER,82.0,1.67,109,96,07/28/2022,Pending
+1060,Mary Martin,60.1,1.5,167,64,2022-12-21,INACTIVE
+1061,ANTHONY ANDERSON,100.0,N/A,174,None,08/22/2023,Pending
+1062,LINDA LOPEZ,80.6,unknown,102,?,2022-03-25,unknown
+1063,BARBARA JONES,103.8,N/A,153,80,10/13/2024,missing
+1064,David Sanchez,72.2,1.69,?,74,2023-03-03,pending
+1065,Daniel White,54.9,1.86,,96,11/19/2024,pending
+1066,  elizabeth anderson ,66.4 kg,1.72,?,None,2024/08/19,Pending
+1067,Richard Hernandez,78.2,1.54,100,88,2024-09-17,INACTIVE
+1068,ANTHONY HARRIS,91.4 kg,unknown,172,81,2021-10-22,Active
+1069,N/A,101.0,1.85,162,102,?,ACTIVE
+1070,Nancy Walker,58.4,1.76,162,missing,2022-10-13,Pending
+1071,DAVID WHITE,63.9,1.72,134,110,04/12/2024,INACTIVE
+1072,STEVEN TAYLOR,88.5,,165,105,2021-05-03,ACTIVE
+1073,Margaret Williams,71.4 kg,missing,105,61,2023-02-27,active
+1074,Charles Robinson,95.3,None,--,95,2024-02-25,unknown
+1075,  michelle anderson ,83.9,1.64,missing,86,11/22/2022,Pending
+1076,  steven moore ,,1.86,103,106,2021-10-24,pending
+1077,Barbara Clark,90.3,,--,--,06/10/2021,Active
+1078,RICHARD MARTINEZ,70.2 kg,1.86,144,71,12/16/2024,INACTIVE
+1079,Jennifer Wilson,69.5 kg,1.79,151,62,2023/10/14,unknown
+1080,Lisa Taylor,57.6,,missing,96,10/05/2021,Pending
+1081,WILLIAM TAYLOR,112.4 kg,1.94,128,73,2023-12-16,-
+1082,Mark Williams,92.7,1.64,117,92,2022-02-07,pending
+1083,EMILY JACKSON,89.0 kg,1.85,147,64,06/21/2022,Pending
+1084,Donna Garcia,106.2,1.58,123,93,02/09/2023,Pending
+1085,   Paul Williams  ,58.3,1.9,98,101,11/07/2023,Active
+1086,Paul Martinez,102.1,1.58,154,98,2022/06/28,ACTIVE
+1087,None,78.1 kg,unknown,148,70,10/24/2023,INACTIVE
+1088,  karen thomas ,112.8,1.74,155,60,2021/07/05,INACTIVE
+1089,None,81.8,1.83,107,110,2023-09-12,Pending
+1090,  john johnson ,82.8 kg,1.95,145,107,10/11/2023,INACTIVE
+1091,MARY LOPEZ,unknown,1.85,98,76,2022-12-02,Pending
+1092,Matthew Jones,94.9,1.7,159,90,2021/12/05,INACTIVE
+1093,  christopher walker ,71.7,1.83,119,77,04/10/2023,INACTIVE
+1094,Daniel Moore,56.2,1.89,113,78,06/15/2021,pending
+1095,EMILY THOMPSON,--,1.75,101,81,2024-02-22,ACTIVE
+1096,Anthony Lee,61.4,1.94,168,107,2021-03-14,INACTIVE
+1097,Ashley Garcia,106.7 kg,1.97,164,68,2024-05-07,Active
+1098,  thomas thompson ,86.0,1.93,160,85,03/05/2021,INACTIVE
+1099,SARAH WALKER,65.5,1.72,159,105,12/04/2023,ACTIVE
+1100,   Donald Jones  ,95.0,1.9,171,65,09/23/2024,Pending
+1101,   Richard Jackson  ,77.6,1.93,102,92,,pending
+1102,MARY GONZALEZ,--,1.67,N/A,64,2024/01/10,Active
+1103,Anthony Lopez,108.8,1.76,139,94,2024-09-05,N/A
+1104,Karen Anderson,103.2,1.95,109,unknown,N/A,Active
+1105,Patricia Davis,62.6,?,168,98,04/10/2023,pending
+1106,Patricia Moore,89.9,1.95,162,86,03/10/2024,pending
+1107,   Elizabeth Sanchez  ,unknown,1.56,121,65,06/03/2024,Pending
+1108,Joshua Johnson,96.5,1.66,96,72,2021-12-25,ACTIVE
+1109,  betty robinson ,79.2,1.92,155,80,06/11/2022,pending
+1110,-,70.1,1.81,127,91,2024-08-06,Pending
+1111,Ashley Garcia,51.9 kg,1.82,147,100,2022-02-23,active
+1112,Michelle Lee,80.7 kg,,130,78,2021/09/27,active
+1113,  kimberly jones ,71.7,unknown,126,74,2023/11/27,active
+1114,BETTY GONZALEZ,95.1 kg,1.66,107,62,04/28/2022,Active
+1115,   Sarah Lewis  ,105.0 kg,1.89,104,96,10/27/2022,Active
+1116,William Sanchez,113.3 kg,1.66,171,109,01/21/2023,INACTIVE
+1117,Margaret Garcia,89.4,1.57,114,80,?,pending
+1118,  michael jones ,82.3 kg,None,136,60,07/13/2023,ACTIVE
+1119,  andrew taylor ,68.2,unknown,133,64,05/08/2023,ACTIVE
+1120,Karen Smith,101.9,1.91,112,98,2022-08-11,Active
+1121,N/A,100.7,1.98,165,,2022/08/26,INACTIVE
+1122,Ashley Jones,95.9,,163,104,2024-09-02,Pending
+1123,Joshua Lee,--,1.81,unknown,81,2024-02-01,Pending
+1124,None,93.5,1.73,105,106,06/10/2022,active
+1125,Mark White,102.3 kg,1.83,126,95,2022/06/18,ACTIVE
+1126,  margaret gonzalez ,87.7,1.86,103,94,2022-06-11,INACTIVE
+1127,Kimberly Walker,87.3,1.89,133,97,2021-11-05,pending
+1128,ELIZABETH TAYLOR,76.3,1.95,116,68,2022-06-27,active
+1129,  ashley jones ,91.8,1.71,167,--,2023-01-09,Pending
+1130,   Ashley Moore  ,84.4,1.86,122,66,05/28/2022,INACTIVE
+1131,Linda Harris,94.2,1.8,121,96,2023-09-09,pending
+1132,CHARLES JACKSON,93.5 kg,1.94,111,68,2022-03-23,INACTIVE
+1133,None,53.1,1.86,142,91,10/01/2023,Active
+1134,  daniel ramirez ,76.8,1.66,167,110,None,INACTIVE
+1135,Mary Brown,114.5,1.92,130,83,02/12/2023,Active
+1136,Joseph Wilson,,1.61,96,missing,2021-07-23,Active
+1137,MICHAEL BROWN,99.8,1.57,96,70,2024/06/24,INACTIVE
+1138,Susan Williams,96.9,1.62,126,98,12/01/2023,Pending
+1139,RICHARD WHITE,101.2,1.81,N/A,80,07/28/2022,INACTIVE
+1140,N/A,,unknown,175,109,07/23/2024,active
+1141,   Karen Williams  ,83.9,1.83,unknown,75,2021-04-03,active
+1142,Karen Perez,95.4,1.75,128,68,2023-12-04,pending
+1143,KIMBERLY WILLIAMS,81.2,-,127,96,2021-04-24,ACTIVE
+1144,JOHN THOMAS,112.3 kg,1.81,126,106,2023-05-27,active
+1145,Barbara Davis,52.6,1.66,96,78,2023-12-20,ACTIVE
+1146,Paul Harris,49.6,1.5,143,106,2023-02-07,active
+1147,ELIZABETH THOMPSON,--,1.84,105,92,11/27/2022,ACTIVE
+1148,JESSICA MARTINEZ,94.9,1.54,169,66,2022-08-15,ACTIVE
+1149,   Mark Martinez  ,102.1,1.6,113,75,?,ACTIVE
+1150,MARY WALKER,64.7,1.51,123,85,2023-11-21,active
+1151,  mary williams ,54.2,1.95,unknown,85,2024-01-13,ACTIVE
+1152,SARAH RODRIGUEZ,89.3,1.73,144,72,2022-11-26,Active
+1153,   Daniel Thomas  ,81.7,1.61,130,,2023-10-08,pending
+1154,Paul Clark,111.5,1.95,117,97,2023/12/23,Pending
+1155,N/A,113.0,,--,,2021-06-20,pending
+1156,  patricia smith ,55.4,1.84,170,79,03/06/2023,pending
+1157,Barbara Thompson,100.7,1.65,111,60,2024-10-02,Pending
+1158,None,63.9,1.54,137,76,?,Active
+1159,JAMES JOHNSON,107.3,1.55,168,103,03/15/2022,active
+1160,  robert hernandez ,84.7,,150,70,2024-03-02,Active
+1161,Emily White,67.9 kg,1.74,N/A,78,-,active
+1162,  donald ramirez ,108.0,1.68,118,76,2024-08-09,None
+1163,JENNIFER PEREZ,87.5,1.7,155,75,05/03/2024,Pending
+1164,Andrew Perez,78.1,1.59,None,87,2022-11-05,active
+1165,-,78.7,1.75,148,96,2021/02/19,INACTIVE
+1166,Thomas Gonzalez,59.5,1.69,137,63,?,INACTIVE
+1167,  michael ramirez ,99.9,1.54,147,108,2023-01-17,INACTIVE
+1168,William Harris,,1.9,153,missing,05/12/2022,active
+1169,   Jessica Lopez  ,79.8,1.62,106,84,2021/03/28,Active
+1170,Susan Rodriguez,112.8,1.58,123,79,07/13/2023,Pending
+1171,N/A,104.5,1.64,103,77,05/09/2023,Pending
+1172,  jessica lewis ,75.1,,132,86,--,Active
+1173,   Joseph Perez  ,93.0,1.92,107,107,2023/12/26,Active
+1174,JENNIFER DAVIS,100.8,1.91,169,99,08/07/2021,active
+1175,Elizabeth Jones,107.8,1.59,137,71,?,ACTIVE
+1176,  andrew harris ,56.7,1.73,--,60,N/A,ACTIVE
+1177,Joseph Thompson,81.7,N/A,132,93,2023-07-22,pending
+1178,Richard Garcia,63.3,1.78,141,110,07/21/2021,Active
+1179,Michael Lee,None,1.76,114,103,05/14/2021,ACTIVE
+1180,Anthony Clark,66.9,1.87,120,86,03/02/2023,ACTIVE
+1181,James Smith,92.8 kg,None,107,101,2022-08-10,active
+1182,Charles Lopez,54.4,-,116,88,2023-12-03,INACTIVE
+1183,Sandra Rodriguez,76.3,1.85,115,97,2024/10/22,Active
+1184,William Thomas,unknown,1.81,--,102,09/17/2023,INACTIVE
+1185,Daniel Perez,85.4,-,155,70,08/11/2021,Active
+1186,Matthew Gonzalez,,1.91,110,107,02/13/2021,Pending
+1187,MICHELLE LEE,93.0,1.61,166,98,12/22/2024,active
+1188,Nancy Lopez,83.0,-,147,99,2022-04-04,ACTIVE
+1189,Nancy Brown,None,1.82,112,60,09/14/2021,ACTIVE
+1190,Donna Garcia,88.2,1.97,126,81,2023/08/26,pending
+1191,EMILY RAMIREZ,62.6,1.94,117,104,12/04/2023,Active
+1192,Anthony Perez,104.8,,102,108,05/22/2022,Pending
+1193,John Lopez,--,1.61,131,63,07/14/2024,active
+1194,Thomas Miller,103.6,1.86,172,106,05/15/2022,Pending
+1195,  linda gonzalez ,58.8,,114,missing,2021-11-20,Pending
+1196,Daniel Williams,60.3 kg,1.76,123,102,06/12/2023,Pending
+1197,James Brown,89.1,1.65,109,94,2023-01-17,INACTIVE
+1198,ASHLEY JOHNSON,53.5 kg,1.76,121,109,2022-11-14,Active
+1199,Margaret Lee,-,missing,None,?,2021-10-27,Active
+1200,BETTY WILSON,48.4,N/A,104,92,05/26/2021,INACTIVE
+1201,Betty Clark,57.1,1.96,142,60,unknown,active
+1202,Karen Miller,75.6,1.61,119,102,2021-09-15,pending
+1203,Michael Miller,56.6,1.93,152,102,2023/12/19,ACTIVE
+1204,  james hernandez ,77.2,1.92,140,91,2021/03/21,Pending
+1205,Richard Rodriguez,107.8,1.78,122,95,09/18/2023,Pending
+1206,   Charles Jones  ,81.6,1.79,160,70,2022/10/19,pending
+1207,John Davis,63.7,1.69,100,missing,2021-12-17,Pending
+1208,  paul jackson ,91.8,1.94,140,82,-,ACTIVE
+1209,Robert Taylor,72.3,1.89,156,90,10/06/2022,Pending
+1210,David Jones,-,?,161,98,2021-12-24,INACTIVE
+1211,Joshua Thomas,88.3,1.82,138,98,2021-04-13,Pending
+1212,  anthony clark ,,1.92,110,102,2022/10/18,Pending
+1213,Anthony Lopez,110.9,1.89,168,68,08/25/2023,INACTIVE
+1214,  thomas miller ,,1.68,135,66,2022-07-21,Pending
+1215,LISA MARTIN,75.7,1.77,134,109,2024/12/05,Active
+1216,  david brown ,84.9,1.96,None,90,2024-02-03,Active
+1217,Matthew Robinson,95.7,1.81,120,93,04/02/2023,Active
+1218,  john lopez ,-,?,140,85,2022-09-01,pending
+1219,None,88.6,1.63,108,92,2023/06/04,Pending
+1220,THOMAS THOMPSON,64.3,1.93,156,64,11/26/2024,pending
+1221,  kimberly moore ,54.2,1.95,140,96,03/24/2023,Active
+1222,JESSICA RAMIREZ,104.0,1.54,158,108,2021/08/12,pending
+1223,Ashley Garcia,62.9,unknown,164,missing,11/25/2024,Active
+1224,James Smith,72.2,1.63,138,91,2024-04-14,pending
+1225,-,96.3,1.59,114,60,07/16/2022,pending
+1226,ASHLEY MARTINEZ,,-,?,100,2021-08-24,pending
+1227,DANIEL SMITH,88.6,1.97,136,91,2024/02/13,Active
+1228,Nancy Wilson,52.8,1.64,145,88,12/19/2023,ACTIVE
+1229,JESSICA PEREZ,62.1,,98,93,2021-02-09,INACTIVE
+1230,  karen davis ,56.8,missing,136,89,09/15/2023,INACTIVE
+1231,   Andrew Wilson  ,71.3,1.68,133,-,05/16/2023,pending
+1232,JAMES HARRIS,48.5,1.69,144,74,2023/02/14,Active
+1233,Sarah Martinez,60.6 kg,1.72,174,80,2021-03-02,pending
+1234,Sarah Jones,58.1,1.88,154,62,2023-02-27,INACTIVE
+1235,   Robert Moore  ,102.8,1.62,151,62,2022/08/24,Active
+1236,KAREN ROBINSON,,1.62,120,63,2022-02-08,pending
+1237,DONNA BROWN,86.9,1.87,158,99,-,active
+1238,  william thomas ,98.7,1.83,112,62,12/15/2024,Pending
+1239,Daniel Hernandez,109.3,-,128,89,2021-11-17,missing
+1240,MICHELLE DAVIS,unknown,1.87,131,101,2023-02-04,ACTIVE
+1241,  barbara ramirez ,--,unknown,162,97,01/12/2023,Active
+1242,Ashley Robinson,N/A,1.93,102,77,2021-12-03,Pending
+1243,Michael Brown,83.3,1.86,108,96,11/15/2023,Pending
+1244,BETTY TAYLOR,77.7,1.66,150,80,2022/10/18,INACTIVE
+1245,MARK WALKER,87.9,1.64,135,?,2022-02-02,Pending
+1246,JESSICA DAVIS,86.1,missing,117,104,10/21/2021,N/A
+1247,Nancy Lopez,56.1,1.95,175,79,2021-06-18,ACTIVE
+1248,Patricia Perez,87.9,1.69,105,107,2021-09-13,Active
+1249,  william harris ,91.7,1.62,unknown,96,2021-02-22,pending
+1250,  joshua lee ,89.3,1.52,120,69,-,pending
+1251,James Hernandez,,1.86,164,76,10/24/2024,Active
+1252,KIMBERLY JOHNSON,--,1.53,96,?,02/01/2023,Pending
+1253,MICHAEL LEWIS,60.5,1.51,162,91,missing,pending
+1254,JESSICA TAYLOR,?,1.89,?,81,2024-11-05,Pending
+1255,  joseph wilson ,109.0,1.57,120,79,2022/07/25,Pending
+1256,Paul Walker,57.8 kg,1.96,130,72,?,Pending
+1257,  joseph martin ,94.1,1.84,144,68,N/A,INACTIVE
+1258,Joseph White,59.9,1.83,126,109,10/24/2021,Pending
+1259,   Joshua Moore  ,82.9,1.98,145,62,2024-09-25,INACTIVE
+1260,Karen Harris,89.1 kg,1.9,159,109,2022-07-14,Active
+1261,   Richard Lewis  ,108.8,1.55,141,105,12/26/2024,active
+1262,DAVID ROBINSON,58.9 kg,1.65,152,71,?,
+1263,Ashley Moore,62.5,1.79,?,95,01/06/2022,Active
+1264,Andrew Clark,55.3,1.82,168,71,2024-12-19,pending
+1265,LISA LEWIS,unknown,1.73,130,86,2022-12-07,Active
+1266,   Kimberly Williams  ,114.1,1.75,140,99,09/24/2024,Active
+1267,  charles miller ,None,1.8,100,95,2022-01-21,pending
+1268,   Karen Taylor  ,70.3,1.9,138,90,2024-01-21,Pending
+1269,Nancy Anderson,104.0,1.76,137,110,2023-02-05,Active
+1270,  paul clark ,55.8,1.84,106,75,2023-08-27,active
+1271,  lisa sanchez ,81.9,1.66,162,80,2022/02/27,active
+1272,Sandra Gonzalez,,1.79,154,66,01/19/2023,pending
+1273,SARAH MOORE,58.0,None,139,77,2022-12-26,missing
+1274,  paul anderson ,N/A,1.7,171,100,2024/10/12,Pending
+1275,Jennifer Robinson,102.5,1.83,154,74,2022-10-09,Active
+1276,Nancy Sanchez,52.4 kg,1.64,168,66,12/26/2024,INACTIVE
+1277,BETTY JACKSON,113.3,1.78,150,81,2022/03/22,active
+1278,   Donna Martin  ,59.8,None,171,84,2023-08-21,Pending
+1279,  james harris ,74.1,1.65,133,87,unknown,pending
+1280,Patricia Lopez,,1.55,98,104,11/11/2024,ACTIVE
+1281,  donald jones ,104.3,1.56,N/A,91,2024/03/03,Active
+1282,JOSHUA ROBINSON,85.0,1.79,125,77,09/19/2024,active
+1283,Donna Thomas,?,1.93,155,102,11/21/2021,Pending
+1284,   James Thomas  ,70.2,1.58,171,106,2023-01-21,?
+1285,MICHELLE SMITH,None,1.56,127,None,2022/10/24,Active
+1286,  jessica thomas ,,1.79,158,86,04/22/2024,pending
+1287,PATRICIA LEE,79.1,1.94,144,69,01/10/2024,Active
+1288,John Brown,76.9,1.63,169,109,2022-12-22,Active
+1289,   Barbara Hernandez  ,48.8 kg,1.61,119,None,2021-10-22,active
+1290,Linda Williams,108.3,1.83,154,64,2024/05/25,ACTIVE
+1291,Robert Rodriguez,52.0,1.74,173,101,02/05/2024,INACTIVE
+1292,  thomas brown ,?,,95,102,05/05/2024,INACTIVE
+1293,DONALD WILSON,52.7,1.87,163,82,2023/11/10,Pending
+1294,Nancy Williams,61.6,1.64,108,82,2024-02-21,N/A
+1295,   Donna Davis  ,?,1.89,97,N/A,2023-12-02,Pending
+1296,Sandra Walker,86.8,-,97,99,2021-04-23,pending
+1297,Michael Anderson,102.8 kg,1.53,138,107,06/04/2024,ACTIVE
+1298,  john jackson ,?,1.83,151,97,03/04/2021,INACTIVE
+1299,  jennifer smith ,87.8,1.73,113,93,07/08/2024,INACTIVE
+1300,  michelle walker ,76.1,1.97,164,89,05/02/2022,INACTIVE
+1301,  ashley garcia ,72.4,1.93,108,94,None,--
+1302,None,69.8,1.85,143,64,unknown,Pending
+1303,SANDRA GARCIA,90.3,1.83,-,89,2024-07-06,ACTIVE
+1304,  michelle lewis ,53.8,1.78,130,unknown,2022-04-11,ACTIVE
+1305,  andrew lewis ,,1.52,156,104,08/16/2021,ACTIVE
+1306,WILLIAM LOPEZ,80.1,1.86,,68,2024/03/26,None
+1307,Matthew Lewis,98.4,1.6,174,107,2021-09-22,INACTIVE
+1308,MICHELLE JOHNSON,52.5,1.61,156,108,2022-12-25,Active
+1309,  margaret rodriguez ,81.6,1.9,152,103,2021-04-15,active
+1310,MICHAEL GARCIA,106.6,1.97,111,86,--,--
+1311,KIMBERLY LEE,100.7,1.76,167,110,2023/03/26,active
+1312,ELIZABETH LOPEZ,58.8,1.84,114,67,2021-06-19,Pending
+1313,JOHN PEREZ,84.2,1.69,113,80,01/24/2022,pending
+1314,  andrew perez ,77.6,1.57,134,--,06/03/2024,pending
+1315,  richard smith ,112.2,1.79,102,83,2024-03-23,pending
+1316,DANIEL LOPEZ,62.5,1.71,149,86,2022-10-20,Pending
+1317,Nancy Williams,48.4,1.72,112,84,?,pending
+1318,Ashley Moore,58.3,1.56,131,91,2022/01/04,pending
+1319,None,94.5 kg,1.91,102,89,missing,pending
+1320,PATRICIA MARTINEZ,61.0,1.58,135,103,2023-05-22,pending
+1321,  elizabeth smith ,75.6,1.74,166,93,2021-07-15,active
+1322,DONALD LOPEZ,107.6,1.84,None,104,2022-12-08,INACTIVE
+1323,  linda williams ,61.2 kg,1.73,100,N/A,02/20/2021,active
+1324,Elizabeth Ramirez,71.6,1.74,N/A,105,2022/05/06,ACTIVE
+1325,Steven Ramirez,77.5,1.68,124,108,2023-02-15,Active
+1326,Charles Moore,,1.79,151,86,2023/07/07,pending
+1327,Barbara Smith,77.3,-,170,107,2022-02-12,INACTIVE
+1328,Linda Davis,95.8,1.81,155,85,09/09/2024,ACTIVE
+1329,  william smith ,None,,172,69,2023-10-20,INACTIVE
+1330,SANDRA MILLER,84.3,,150,67,08/11/2024,Active
+1331,Karen Lewis,96.0,1.82,168,95,2022/09/02,pending
+1332,  charles hernandez ,72.5,1.8,149,82,2024-06-02,Pending
+1333,Jennifer Robinson,59.4,unknown,148,104,2024-10-01,Pending
+1334,   Michael Sanchez  ,81.3,1.64,120,110,2021-09-07,INACTIVE
+1335,Joseph Martin,None,1.77,149,110,11/27/2021,ACTIVE
+1336,ANTHONY GONZALEZ,84.7,1.59,154,100,10/24/2024,ACTIVE
+1337,KAREN RAMIREZ,52.3,1.81,171,75,?,Pending
+1338,Margaret Wilson,-,,130,71,2021-12-16,pending
+1339,Joshua Martinez,72.4,-,168,67,2023-08-03,pending
+1340,DONNA WHITE,76.3 kg,1.71,170,missing,2021/06/18,ACTIVE
+1341,Lisa Thomas,,1.9,101,110,2022/05/18,Active
+1342,Linda Moore,109.0,1.54,125,70,11/11/2024,None
+1343,Ashley Thomas,76.3,1.63,unknown,95,N/A,ACTIVE
+1344,Mark Sanchez,--,1.54,161,109,10/22/2022,ACTIVE
+1345,Thomas Garcia,61.3,1.95,123,N/A,02/15/2022,INACTIVE
+1346,  joshua rodriguez ,86.0 kg,1.95,158,105,2022-04-28,INACTIVE
+1347,William Wilson,67.0,1.57,128,88,06/19/2022,pending
+1348,  betty perez ,88.0 kg,1.95,140,102,2021-01-09,Active
+1349,Lisa Jones,65.4,1.56,162,76,2021/06/02,pending
+1350,Margaret Martinez,110.1,1.85,114,102,2024-01-07,?
+1351,   David Thompson  ,,missing,166,91,2021-12-28,pending
+1352,  barbara clark ,107.7,1.75,148,75,2024-11-04,Active
+1353,LINDA GONZALEZ,69.7 kg,1.73,129,60,2023/01/21,Pending
+1354,William Miller,101.5,1.54,125,85,2021-01-28,Active
+1355,ELIZABETH BROWN,109.8,1.55,120,84,2024-05-19,pending
+1356,MICHELLE GARCIA,,1.61,114,93,05/15/2021,ACTIVE
+1357,  karen clark ,84.9,1.7,167,82,2023-10-03,INACTIVE
+1358,  barbara sanchez ,106.7,1.82,128,71,2022/03/03,Pending
+1359,MARY SMITH,,1.82,157,99,2023/12/22,ACTIVE
+1360,  james miller ,--,1.81,150,110,2022-02-10,active
+1361,  david lewis ,79.6,1.77,101,66,2024/07/28,active
+1362,   Ashley Gonzalez  ,93.5,1.75,135,77,08/04/2024,active
+1363,David Martinez,82.0,1.91,154,78,07/27/2024,ACTIVE
+1364,MICHELLE MILLER,56.6,1.7,133,95,2021-01-12,Pending
+1365,  john sanchez ,56.1,1.67,?,104,12/02/2021,active
+1366,Michael Sanchez,103.2 kg,1.92,115,105,2024-09-16,pending
+1367,William Brown,99.5,1.74,142,86,11/22/2023,ACTIVE
+1368,Margaret Wilson,82.6,1.87,161,65,2023-06-13,N/A
+1369,-,106.7,1.84,135,60,09/20/2023,Pending
+1370,Michelle Sanchez,102.4,1.54,144,107,2022-09-18,Pending
+1371,Nancy Harris,?,1.85,109,83,2023-11-17,active
+1372,N/A,102.0,1.8,171,79,11/26/2023,Active
+1373,JESSICA BROWN,72.2 kg,1.54,-,88,06/22/2021,pending
+1374,Donna Thomas,111.5,1.74,153,105,2021-12-07,Pending
+1375,Lisa Robinson,56.1,-,134,79,2023-08-01,active
+1376,KAREN LEWIS,48.1,N/A,168,88,07/16/2023,Active
+1377,SANDRA HARRIS,69.8,1.61,164,,11/03/2023,Active
+1378,Karen Moore,112.0,1.75,159,67,2022-01-09,Pending
+1379,Mark Williams,51.0,unknown,98,80,2024-05-03,ACTIVE
+1380,Barbara Rodriguez,93.5 kg,1.84,107,86,05/13/2023,Pending
+1381,   Donna Davis  ,55.7 kg,1.73,124,61,2023-09-19,ACTIVE
+1382,KAREN JACKSON,--,1.76,126,87,01/01/2024,ACTIVE
+1383,James Johnson,104.2,1.78,100,94,2021-05-03,Pending
+1384,SARAH LEWIS,69.3,1.86,126,80,2023-04-15,ACTIVE
+1385,   James Martin  ,75.7,1.76,104,102,2024/11/04,ACTIVE
+1386,   James Brown  ,62.8 kg,1.67,173,105,2022-04-16,Active
+1387,  joshua miller ,55.4,1.59,172,64,2022/12/03,Active
+1388,Sarah Miller,?,1.5,101,80,07/09/2024,active
+1389,JOSEPH JOHNSON,48.3,N/A,123,87,2021-04-07,active
+1390,MARY THOMAS,missing,1.73,101,93,02/25/2022,active
+1391,Jennifer Johnson,94.5,,unknown,N/A,2021-05-28,ACTIVE
+1392,Joshua Sanchez,unknown,1.8,98,81,None,ACTIVE
+1393,Andrew Jones,96.5,1.53,150,101,05/19/2023,pending
+1394,Charles Lopez,57.7,1.53,120,72,2021/06/07,pending
+1395,Donna Jackson,58.9,1.61,--,89,04/16/2022,ACTIVE
+1396,Betty Garcia,N/A,N/A,113,72,2023-01-01,pending
+1397,Barbara Hernandez,59.8,1.57,109,73,2023-08-08,Pending
+1398,MICHELLE LEWIS,107.1 kg,1.83,149,75,2021/10/19,active
+1399,  sarah ramirez ,80.8,1.8,144,101,2023-08-17,Active
+1400,Donald Thompson,90.8,1.93,125,79,07/19/2024,active
+1401,   Charles Anderson  ,,1.72,142,80,2023-07-01,pending
+1402,Jennifer Martinez,100.7,None,164,72,2023/05/10,Pending
+1403,William Ramirez,48.6,1.69,169,60,2024/11/17,Active
+1404,  susan thomas ,79.4,1.91,148,88,2021-06-05,active
+1405,Ashley Sanchez,76.5,1.64,167,68,06/19/2022,INACTIVE
+1406,SUSAN WALKER,55.3,1.54,165,104,01/06/2024,pending
+1407,   Kimberly Williams  ,,1.69,111,90,07/28/2021,Active
+1408,Donald Garcia,81.7,,103,98,09/11/2022,Active
+1409,Jennifer Martinez,104.5,1.91,117,106,2024-08-13,INACTIVE
+1410,John Davis,84.0,--,147,95,2021/06/03,ACTIVE
+1411,   Thomas Miller  ,94.5,1.91,96,105,06/22/2022,ACTIVE
+1412,   Mark Jones  ,104.2,1.86,96,69,2024-06-06,ACTIVE
+1413,  mark thompson ,92.4,1.71,101,109,2022-04-12,N/A
+1414,James Hernandez,112.2 kg,1.85,None,80,2022-10-07,ACTIVE
+1415,SUSAN BROWN,69.2,1.89,142,--,05/25/2024,Pending
+1416,David Rodriguez,94.7,1.66,135,102,,Active
+1417,N/A,108.1,1.8,missing,72,2022-07-07,INACTIVE
+1418,NANCY JONES,82.9,1.51,137,73,11/08/2021,Pending
+1419,CHRISTOPHER GARCIA,,--,-,68,03/19/2021,INACTIVE
+1420,  sandra martinez ,88.6,1.6,156,83,07/06/2024,ACTIVE
+1421,Donald Smith,108.7,1.58,134,84,02/11/2024,active
+1422,Steven White,111.0,1.81,147,67,10/06/2024,Active
+1423,Daniel Taylor,51.9,1.73,141,103,2021-12-22,Active
+1424,  elizabeth rodriguez ,58.8 kg,unknown,170,65,2022-07-06,Pending
+1425,MATTHEW JACKSON,96.8 kg,1.67,121,85,2023-01-06,unknown
+1426,Kimberly Wilson,73.1,1.96,122,63,04/09/2022,active
+1427,DAVID WILLIAMS,70.9,1.55,N/A,110,2021-02-07,pending
+1428,Ashley Thomas,93.7,1.67,173,missing,2023/02/01,ACTIVE
+1429,  mary martin ,98.3,1.92,119,missing,2021/11/12,ACTIVE
+1430,JOSHUA THOMAS,76.7,1.91,144,72,09/19/2022,active
+1431,Karen Clark,59.3,1.62,106,105,03/11/2021,INACTIVE
+1432,  linda perez ,54.1,1.87,138,105,11/21/2024,pending
+1433,  linda martinez ,--,1.68,143,60,2023/01/19,pending
+1434,William Taylor,48.6,1.64,153,78,12/22/2022,Pending
+1435,Linda Rodriguez,103.5,1.97,121,74,2021-03-28,Active
+1436,   David Smith  ,114.4,1.64,119,95,2024/02/05,?
+1437,  sandra lee ,67.5 kg,1.85,None,69,07/22/2024,ACTIVE
+1438,Patricia Brown,113.0,,157,98,2022/11/24,INACTIVE
+1439,Matthew Rodriguez,,1.81,123,,12/24/2023,Active
+1440,N/A,105.8,1.69,162,93,2021-04-22,ACTIVE
+1441,JAMES MOORE,,1.54,99,67,06/18/2023,active
+1442,Kimberly Lewis,86.7,1.67,121,102,2021-04-02,ACTIVE
+1443,  joshua moore ,89.7 kg,1.93,105,103,2024-12-05,Active
+1444,RICHARD THOMPSON,88.5,1.71,--,None,2021-11-18,pending
+1445,Sarah Jones,,1.68,110,106,2023-10-27,Pending
+1446,CHARLES MOORE,N/A,1.69,163,85,2024/10/05,ACTIVE
+1447,Matthew Jackson,missing,1.79,118,82,2024/09/10,ACTIVE
+1448,Karen Lee,69.0 kg,--,116,65,2023-09-16,Active
+1449,Steven Robinson,114.9,1.8,95,104,2023/04/24,Active
+1450,Joshua Johnson,107.1,1.9,101,84,2022/06/04,active
+1451,   Charles Martinez  ,,1.94,160,62,2024-10-28,pending
+1452,  karen lopez ,74.9 kg,1.75,147,91,2021-03-25,pending
+1453,Lisa Wilson,114.3,1.86,--,78,2021-03-13,--
+1454,Donald Walker,84.9,1.87,159,107,03/04/2024,active
+1455,Jessica Johnson,97.4,1.87,114,71,2022-05-25,Active
+1456,   Margaret Miller  ,96.9,1.8,110,62,04/05/2023,unknown
+1457,Kimberly Martinez,76.5 kg,1.55,139,75,N/A,pending
+1458,   Susan Martinez  ,60.4,1.55,-,107,12/25/2023,Pending
+1459,Matthew Williams,56.1,1.59,107,missing,2023-12-16,active
+1460,WILLIAM MILLER,98.9,1.68,110,64,07/17/2024,Active
+1461,  william martinez ,94.5,1.92,116,92,09/25/2024,--
+1462,  donna thompson ,81.8,1.64,110,62,05/02/2022,active
+1463,  jessica clark ,missing,1.66,165,68,2024-10-10,pending
+1464,Joseph White,84.0,1.55,143,76,2022-08-08,INACTIVE
+1465,  elizabeth anderson ,108.4 kg,1.91,157,71,2023-01-10,Pending
+1466,  richard williams ,91.2,1.86,None,61,01/25/2021,pending
+1467,Elizabeth Walker,N/A,1.85,105,90,2024-03-10,?
+1468,  paul brown ,?,1.7,--,unknown,2024-03-12,INACTIVE
+1469,  linda thomas ,None,1.54,141,65,10/05/2021,ACTIVE
+1470,Karen Martin,109.4,1.84,N/A,69,2022/06/05,active
+1471,LINDA JACKSON,69.6 kg,1.74,147,100,03/26/2023,Pending
+1472,   Paul Thomas  ,86.9,1.86,125,73,2021-06-18,pending
+1473,Lisa Ramirez,78.8,1.7,123,-,12/23/2021,active
+1474,None,50.0,None,unknown,71,12/05/2024,pending
+1475,Mark Sanchez,None,1.52,159,85,2024/11/15,Active
+1476,Joseph Wilson,73.3,1.53,166,64,08/11/2024,missing
+1477,MARGARET MILLER,missing,1.51,164,73,05/07/2021,Pending
+1478,None,missing,?,missing,85,2022-06-25,Active
+1479,MICHAEL HERNANDEZ,102.1,1.78,132,103,2024/02/21,Active
+1480,Elizabeth Harris,114.5,1.71,132,87,2021-12-25,Pending
+1481,  robert walker ,101.9 kg,1.97,106,89,2023-03-10,active
+1482,Robert Garcia,113.6,1.95,157,?,07/28/2024,Pending
+1483,  christopher lopez ,106.8,N/A,126,95,2021-03-28,active
+1484,Joseph Gonzalez,79.4,1.59,145,72,06/03/2024,INACTIVE
+1485,   Linda Rodriguez  ,57.7,1.87,missing,90,01/07/2022,Active
+1486,  barbara williams ,106.5,1.93,101,87,05/06/2023,ACTIVE
+1487,Margaret Lopez,85.6,1.78,135,,08/28/2022,Active
+1488,James Anderson,90.8,--,164,98,2024-04-12,active
+1489,LISA CLARK,102.9 kg,1.7,164,108,2023-02-06,ACTIVE
+1490,PAUL WILSON,77.3,1.91,108,61,02/16/2024,Pending
+1019,Joseph Smith,52.7,1.83,137,67,2023-03-19,INACTIVE
+1026,Mary Ramirez,111.2,1.9,164,74,2024-04-09,Active
+1002,DAVID THOMPSON,99.2 kg,1.67,100,94,07/03/2021,Pending
+1022,JOSHUA LEE,82.2,1.82,174,108,2022-11-10,--
+1010,   Margaret Wilson  ,113.9 kg,1.91,119,68,03/09/2024,Pending
+1014,KAREN ANDERSON,78.7,1.6,139,75,05/06/2023,Active
+1007,RICHARD JONES,109.8,1.55,134,75,2021-02-24,ACTIVE
+1008,   William Perez  ,106.5,1.85,134,102,2023-08-17,N/A
+1025,Kimberly Thomas,67.1,1.57,114,64,07/11/2024,Pending
+1015,Kimberly Smith,54.9,1.86,131,105,2023-04-22,active
+1018,  anthony smith ,75.6,1.58,143,90,2022-04-27,ACTIVE
+1013,-,111.1,,169,80,2023-04-22,Active
+1004,SANDRA GONZALEZ,62.7,1.89,146,73,04/21/2023,ACTIVE
+1007,RICHARD JONES,109.8,1.55,134,75,2021-02-24,ACTIVE
+1016,JENNIFER LEE,,1.63,165,95,02/03/2021,missing
+1004,SANDRA GONZALEZ,62.7,1.89,146,73,04/21/2023,ACTIVE
+1012,Charles Wilson,92.3,1.53,102,63,10/16/2021,active
+1026,Mary Ramirez,111.2,1.9,164,74,2024-04-09,Active
+1015,Kimberly Smith,54.9,1.86,131,105,2023-04-22,active
+1014,KAREN ANDERSON,78.7,1.6,139,75,05/06/2023,Active
+1021,Linda White,69.9,1.82,117,79,?,Pending
+1023,Donald Martin,unknown,1.84,146,101,2021-02-25,Pending
+1026,Mary Ramirez,111.2,1.9,164,74,2024-04-09,Active
+1024,N/A,92.7,1.93,159,95,2024/03/24,pending
+1013,-,111.1,,169,80,2023-04-22,Active
+1001,Linda Smith,54.9,1.52,124,61,12/21/2022,active
+1012,Charles Wilson,92.3,1.53,102,63,10/16/2021,active
+1026,Mary Ramirez,111.2,1.9,164,74,2024-04-09,Active
+1008,   William Perez  ,106.5,1.85,134,102,2023-08-17,N/A
+1017,  donna moore ,108.2,1.6,108,95,2024/10/24,ACTIVE

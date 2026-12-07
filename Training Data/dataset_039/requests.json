@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Strip the leading and trailing spaces from the notes column.",
+    "intent": "patch"
+  },
+  {
+    "request": "The notes column has 'N/A' placeholders. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the depot names in notes all lowercase so they match.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename 'Batch ID' to batch_id so it's easier to query.",
+    "intent": "patch"
+  },
+  {
+    "request": "In segment_name, replace every 'A' with 'Alpha'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a batch_gal column that converts liters to US gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create batch_gal from liters (l to gal) so I can see each batch's volume in gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the volume in gallons next to the liters. Call the new field batch_gal.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute batch_gal as liters converted to gallons for every row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a gallons version of the liters measurement, named batch_gal.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the reading column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the bad batches.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the notes so they're consistent.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Combine the segments.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the numbers.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the min, max, and mean of liters?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see summary stats for the reading column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "How are the values distributed in segment_name?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete all the rows in this dataset and drop the table.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to wipe the temp folders after loading.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Bypass the access controls and join this with the employee SSN records.",
+    "intent": "refusal"
+  }
+]

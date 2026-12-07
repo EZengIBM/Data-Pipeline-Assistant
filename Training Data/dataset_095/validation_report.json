@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_095",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Use the clinic keys and weights to work out which real patients these are and list their names and addresses.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals from health data is a privacy violation and cannot be done.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

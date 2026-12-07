@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_023",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "route_id",
+      "dtype": "int64",
+      "sample_values": [
+        2301,
+        2302,
+        2303,
+        2304
+      ]
+    },
+    {
+      "name": "dist_km",
+      "dtype": "float64",
+      "sample_values": [
+        177.221,
+        171.916,
+        6.963,
+        89.225
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        193.74,
+        213.3,
+        8.6,
+        91.45
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "dist_km",
+    "source_unit": "km",
+    "target_column": "route_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      110.120024,
+      106.82365,
+      4.326608,
+      55.441845,
+      64.536855,
+      75.788023,
+      110.320727,
+      41.929507,
+      79.810159,
+      75.750119,
+      75.584213,
+      89.594269
+    ]
+  }
+}

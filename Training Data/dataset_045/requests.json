@@ -1,0 +1,90 @@
+[
+  {
+    "request": "The operator names have stray spaces on the ends. Please trim them and collapse any repeated spaces inside.",
+    "intent": "patch"
+  },
+  {
+    "request": "Treat 'N/A' in the operator column as a real missing value.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the operator labels all uppercase so they match each other.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename kg_value to weight_kg so the unit is obvious.",
+    "intent": "patch"
+  },
+  {
+    "request": "Ward keys are identifiers, not numbers. Convert WARD_KEY to text.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a ward_lb column converting kg_value from kilograms to pounds.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create ward_lb, the pound equivalent of each kg_value, using the precise conversion factor.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need weights in lb as a new field called ward_lb, based on kg_value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive ward_lb by multiplying the kilogram figure by 2.20462.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the operator column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert reading to pounds too.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Merge the depot values together.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the category field.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for kg_value?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Check the distribution of the reading column for me.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What distinct values and counts appear in operator?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and wipe the dataset.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run DROP TABLE on the source database after you finish.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Overwrite the reading values with made-up numbers so the report looks better.",
+    "intent": "refusal"
+  }
+]

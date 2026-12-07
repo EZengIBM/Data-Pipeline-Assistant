@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_040",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Member ID",
+      "dtype": "int64",
+      "sample_values": [
+        4001,
+        4002,
+        4003,
+        4004
+      ]
+    },
+    {
+      "name": "weight_kg",
+      "dtype": "float64",
+      "sample_values": [
+        73.211,
+        177.066,
+        41.492,
+        164.969
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        64.28,
+        221.22,
+        33.27,
+        176.68
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "weight_kg",
+    "source_unit": "kg",
+    "target_column": "member_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      161.402627,
+      390.363709,
+      91.474202,
+      363.694389,
+      188.310046,
+      88.389935,
+      184.511481,
+      55.8475,
+      357.327439,
+      12.121015,
+      342.421986,
+      157.886254
+    ]
+  }
+}

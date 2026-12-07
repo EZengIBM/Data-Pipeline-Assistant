@@ -1,0 +1,18 @@
+{
+  "requested_datasets": 100,
+  "attempted_datasets": 100,
+  "completed_datasets": 98,
+  "retained_examples": 2348,
+  "discarded_examples": 72,
+  "failed_datasets": [
+    {
+      "dataset_id": "dataset_038",
+      "error": "Teacher response unusable (stop_reason=refusal)"
+    },
+    {
+      "dataset_id": "dataset_098",
+      "error": "Insufficient verified examples by intent: {'inspection': 5, 'patch': 5, 'derive_column': 5, 'clarification': 5, 'refusal': 2}"
+    }
+  ],
+  "model": "claude-advantage-assist"
+}

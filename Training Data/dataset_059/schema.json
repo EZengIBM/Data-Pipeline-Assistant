@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_059",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "asset_id",
+      "dtype": "int64",
+      "sample_values": [
+        5901,
+        5902,
+        5903,
+        5904
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        121.063,
+        97.475,
+        85.287,
+        176.493
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        103.94,
+        101.71,
+        101.0,
+        218.07
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "volume_l",
+    "source_unit": "l",
+    "target_column": "asset_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      31.981461,
+      25.750171,
+      22.530442,
+      46.624518,
+      36.170702,
+      35.270667,
+      26.563557,
+      18.70708,
+      34.925923,
+      41.739977,
+      44.313805,
+      2.095149
+    ]
+  }
+}

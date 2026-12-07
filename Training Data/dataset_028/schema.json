@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_028",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "trip_id",
+      "dtype": "int64",
+      "sample_values": [
+        2801,
+        2802,
+        2803,
+        2804
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        113.25,
+        73.377,
+        61.525,
+        109.031
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        135.7,
+        82.33,
+        55.04,
+        117.42
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "km_value",
+    "source_unit": "km",
+    "target_column": "trip_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      70.370288,
+      45.594354,
+      38.229863,
+      67.748722,
+      29.722048,
+      40.817874,
+      17.274741,
+      24.913257,
+      57.284832,
+      58.003137,
+      9.545504,
+      82.385121
+    ]
+  }
+}

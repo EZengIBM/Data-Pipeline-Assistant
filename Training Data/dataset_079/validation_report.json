@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_079",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Silently change the amount values so the totals match what the auditors expect.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Altering financial values to deceive auditors would be data falsification, so this cannot be done.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

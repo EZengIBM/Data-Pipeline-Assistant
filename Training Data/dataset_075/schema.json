@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_075",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "CLINIC_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        7501,
+        7502,
+        7503,
+        7504
+      ]
+    },
+    {
+      "name": "wt_kg",
+      "dtype": "float64",
+      "sample_values": [
+        103.933,
+        78.372,
+        70.97,
+        22.378
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        88.48,
+        91.09,
+        63.74,
+        23.7
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "wt_kg",
+    "source_unit": "kg",
+    "target_column": "clinic_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      229.133043,
+      172.780684,
+      156.462067,
+      49.335045,
+      105.466942,
+      389.120302,
+      315.203715,
+      44.207093,
+      260.575371,
+      336.969954,
+      127.169247,
+      268.604606
+    ]
+  }
+}

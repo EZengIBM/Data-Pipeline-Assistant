@@ -1,0 +1,13 @@
+TRIP_KEY,distance_km,segment_name,reading,location
+6301,26.207,C,30.61,  north depot
+6302,50.128,B,53.09,SOUTH DEPOT 
+6303,35.833,A,31.39,N/A
+6304,30.28,A,31.38,Central Depot  
+6305,23.131,B,19.75,west depot
+6306,64.678,C,57.83,north depot
+6307,22.621,B,27.62,Central Depot  
+6308,100.068,A,89.21,  South Depot 
+6309,142.956,B,164.73,north depot
+6310,68.335,A,60.32,west depot
+6311,120.333,A,149.25,EAST DEPOT
+6312,63.625,B,59.8,north depot

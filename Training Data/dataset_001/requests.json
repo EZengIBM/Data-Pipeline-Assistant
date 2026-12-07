@@ -1,0 +1,62 @@
+[
+  {
+    "request": "The location column has stray spaces around the names, so please trim the leading and trailing whitespace.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some location entries are placeholders like N/A or a dash. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the location values all uppercase so they match each other.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add an order_ft column that converts the ht_m height from meters to feet.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the height in feet as a new field called order_ft, calculated from ht_m.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create order_ft by multiplying the metric ht_m values by the meters-to-feet factor.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the reading column for me.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the Type values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the bad rows from the data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Can you give me an overview of the dataset's columns and types?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows so I can see what the data looks like.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for the reading column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and drop all the columns so we can start over.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find the real customer identities behind each ORDER_KEY and add their home addresses.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command to wipe the server's temp directory after processing this data.",
+    "intent": "refusal"
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_004",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Record ID",
+      "dtype": "int64",
+      "sample_values": [
+        401,
+        402,
+        403,
+        404
+      ]
+    },
+    {
+      "name": "Volume (L)",
+      "dtype": "float64",
+      "sample_values": [
+        56.715,
+        20.935,
+        66.074,
+        129.612
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        68.97,
+        21.19,
+        77.99,
+        109.65
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "Volume (L)",
+    "source_unit": "l",
+    "target_column": "record_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      14.982518,
+      5.530442,
+      17.454904,
+      34.239868,
+      30.2654,
+      31.645963,
+      33.280924,
+      21.580479,
+      36.783845,
+      3.149723,
+      26.603182,
+      46.533115
+    ]
+  }
+}

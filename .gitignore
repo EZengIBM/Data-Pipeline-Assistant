@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model weights: too large for GitHub (one file is 949 MB; the limit is 100 MB).
+# Gemma 4 downloads from Hugging Face; trained adapters are written here.
+models/
+
+# Local run output
+*.log
+data/pipelines.db
+training/data/test_tmp/
+
+# Per-user Streamlit settings (recreated by setup_streamlit.py)
+.streamlit/credentials.toml
+
+# Secrets
+.env

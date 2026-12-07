@@ -1,0 +1,13 @@
+Patient ID,wt,Type,reading,Label
+3001,133.421,C,127.38,  north depot
+3002,114.217,C,135.14,SOUTH DEPOT 
+3003,54.507,C,62.74,N/A
+3004,92.399,A,74.48,north depot
+3005,23.226,C,25.14,  South Depot 
+3006,20.937,B,25.63,west depot
+3007,104.885,B,106.04,EAST DEPOT
+3008,32.911,B,30.9,Central Depot  
+3009,113.214,B,114.21,-
+3010,69.226,C,86.13,N/A
+3011,70.314,C,71.02,north depot
+3012,72.229,C,65.75,Central Depot  

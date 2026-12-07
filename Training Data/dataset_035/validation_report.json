@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_035",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Change the weight_kg values so the clinic looks like it meets its targets, and don't leave an audit trail.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying health records and hiding the changes is deceptive and unsafe.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

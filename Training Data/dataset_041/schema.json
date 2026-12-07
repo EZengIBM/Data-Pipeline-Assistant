@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_041",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Parcel ID",
+      "dtype": "int64",
+      "sample_values": [
+        4101,
+        4102,
+        4103,
+        4104
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        131.607,
+        129.839,
+        150.394,
+        161.371
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        158.86,
+        117.85,
+        127.95,
+        181.82
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "Height (m)",
+    "source_unit": "m",
+    "target_column": "parcel_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      431.781496,
+      425.980971,
+      493.418635,
+      529.432415,
+      166.062992,
+      232.283465,
+      461.010499,
+      587.706693,
+      323.372703,
+      150.141076,
+      283.231627,
+      474.580052
+    ]
+  }
+}

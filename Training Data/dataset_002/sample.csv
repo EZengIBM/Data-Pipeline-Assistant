@@ -1,0 +1,13 @@
+STATION_KEY,temperature_c,segment_name,value_raw,notes
+201,111.642,C,130.86,  north depot
+202,43.257,C,36.28,SOUTH DEPOT 
+203,93.986,C,82.41,N/A
+204,108.509,A,106.89,Central Depot  
+205,116.573,A,106.19,EAST DEPOT
+206,112.116,A,137.2,north depot
+207,103.363,A,112.92,-
+208,79.609,A,96.74,Central Depot  
+209,107.459,B,101.81,north depot
+210,114.306,A,141.39,west depot
+211,67.511,C,58.42,-
+212,11.757,A,10.88,EAST DEPOT

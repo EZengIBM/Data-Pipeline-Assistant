@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_038",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Vehicle ID",
+      "dtype": "int64",
+      "sample_values": [
+        3801,
+        3802,
+        3803,
+        3804
+      ]
+    },
+    {
+      "name": "Distance (km)",
+      "dtype": "float64",
+      "sample_values": [
+        92.468,
+        81.377,
+        41.129,
+        46.171
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        74.77,
+        88.76,
+        48.41,
+        43.59
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "Distance (km)",
+    "source_unit": "km",
+    "target_column": "vehicle_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      57.456951,
+      50.565324,
+      25.556376,
+      28.689329,
+      100.826175,
+      35.239203,
+      39.653424,
+      69.413376,
+      63.440756,
+      50.266444,
+      82.160185,
+      29.751874
+    ]
+  }
+}

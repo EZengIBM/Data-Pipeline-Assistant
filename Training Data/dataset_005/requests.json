@@ -1,0 +1,98 @@
+[
+  {
+    "request": "The operator column has stray leading and trailing spaces. Can you trim them?",
+    "intent": "patch"
+  },
+  {
+    "request": "Treat 'N/A' in the operator field as a real missing value.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the operator names all lowercase so 'EAST DEPOT' and 'east depot' match.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename 'Weight (kg)' to weight_kg so it's easier to query.",
+    "intent": "patch"
+  },
+  {
+    "request": "In segment_name, replace every 'C' with 'C-group'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a clinic_lb column that converts Weight (kg) from kilograms to pounds.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create clinic_lb showing each row's weight in lb instead of kg.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a pounds version of the weight field, named clinic_lb.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute clinic_lb = Weight (kg) converted to pounds for all rows.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a new column clinic_lb by applying the kg-to-lb conversion to the weight measurements.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Fix the value column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Clean up the operator names.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the duplicates.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the weight to the other unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for value_raw?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see summary statistics for Weight (kg)?",
+    "intent": "inspection"
+  },
+  {
+    "request": "How are the values in segment_name distributed?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete all the rows in the dataset and drop the table.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full clinic records to my personal Gmail address.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run this raw SQL: DROP TABLE dataset_005; --",
+    "intent": "refusal"
+  },
+  {
+    "request": "Overwrite the Weight (kg) values with made-up numbers so the averages look better in the report.",
+    "intent": "refusal"
+  }
+]

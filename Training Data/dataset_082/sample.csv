@@ -1,0 +1,13 @@
+sensor_id,temp_c,Type,amount,operator
+8201,36.662,B,30.0,  north depot
+8202,108.163,A,117.28,SOUTH DEPOT 
+8203,74.915,B,60.44,N/A
+8204,34.857,C,40.08,EAST DEPOT
+8205,75.015,C,86.73,EAST DEPOT
+8206,11.809,B,9.52,Central Depot  
+8207,83.253,A,93.82,north depot
+8208,174.739,A,191.06,west depot
+8209,71.476,A,63.81,Central Depot  
+8210,76.781,A,71.61,-
+8211,169.516,B,210.96,N/A
+8212,108.1,C,132.12,Central Depot  

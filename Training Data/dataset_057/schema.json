@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_057",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sensor ID",
+      "dtype": "int64",
+      "sample_values": [
+        5701,
+        5702,
+        5703,
+        5704
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        159.558,
+        29.184,
+        142.665,
+        178.492
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        180.98,
+        32.87,
+        145.17,
+        203.27
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "temperature_c",
+    "source_unit": "c",
+    "target_column": "sensor_f",
+    "target_unit": "f",
+    "oracle_values": [
+      319.2044,
+      84.5312,
+      288.797,
+      353.2856,
+      98.1392,
+      286.0556,
+      263.984,
+      338.513,
+      86.3474,
+      339.1214,
+      295.4084,
+      354.5132
+    ]
+  }
+}

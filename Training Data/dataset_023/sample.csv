@@ -1,0 +1,13 @@
+route_id,dist_km,class,reading,Label
+2301,177.221,A,193.74,  north depot
+2302,171.916,C,213.3,SOUTH DEPOT 
+2303,6.963,B,8.6,N/A
+2304,89.225,A,91.45,north depot
+2305,103.862,A,120.56,Central Depot  
+2306,121.969,C,134.13,north depot
+2307,177.544,C,186.11,EAST DEPOT
+2308,67.479,C,72.05,N/A
+2309,128.442,B,153.56,west depot
+2310,121.908,A,118.14,west depot
+2311,121.641,C,109.16,N/A
+2312,144.188,C,165.5,west depot

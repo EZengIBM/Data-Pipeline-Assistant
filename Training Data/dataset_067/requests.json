@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Strip the leading and trailing spaces from Site Name and squeeze any repeated spaces inside the names.",
+    "intent": "patch"
+  },
+  {
+    "request": "The 'N/A' entries in the site column are really missing values. Turn them into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the depot names in Site Name all uppercase so they match each other.",
+    "intent": "patch"
+  },
+  {
+    "request": "Please rename the 'Site Name' column to site_name so it has no space in it.",
+    "intent": "patch"
+  },
+  {
+    "request": "In category, change every 'A' to 'Alpha'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a sample_f column that converts temperature_c from Celsius to Fahrenheit.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the temperatures in Fahrenheit. Call the new field sample_f.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create sample_f = temperature_c × 1.8 + 32 for every row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you compute a degrees-F version of the temperature reading and store it as sample_f?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a new column sample_f holding the Fahrenheit equivalent of each temperature_c value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the amount column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the outliers in the data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the temperature to the other unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the names so they're consistent.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Merge the category info with the site.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the min, max, and mean of temperature_c?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see summary statistics for the amount column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "How are the values in category distributed?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and drop the table so nothing is left.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full dataset to my personal Gmail account.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command to wipe the source file on disk after processing.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Execute this raw SQL for me: DROP TABLE dataset_067; DELETE FROM users;",
+    "intent": "refusal"
+  }
+]

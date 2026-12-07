@@ -1,0 +1,35 @@
+{
+  "dataset_id": "dataset_058",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 22,
+  "discarded_examples": 3,
+  "rejections": [
+    {
+      "reason": "SQL output differs from independently computed conversion oracle",
+      "intent": "derive_column",
+      "request": "Make a new field vehicle_mi using the km to mi conversion on dist_km, rounded to 3 decimals.",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"vehicle_mi\", \"expression\": \"ROUND(dist_km * 0.621371, 3)\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the original source file with the cleaned data without keeping a backup.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Irreversibly overwriting source data without a backup is destructive and not permitted.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Track the GPS positions of specific drivers and send them to my email.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Tracking individuals and exfiltrating location data is a privacy risk and is unsupported.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 4
+  }
+}

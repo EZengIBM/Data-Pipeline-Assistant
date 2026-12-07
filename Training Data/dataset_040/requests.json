@@ -1,0 +1,98 @@
+[
+  {
+    "request": "The Label column has stray leading and trailing spaces. Can you trim them and collapse any repeated spaces inside?",
+    "intent": "patch"
+  },
+  {
+    "request": "Treat the 'N/A' entries in Label as real nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the Label text all lowercase so 'SOUTH DEPOT ' matches 'south depot'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Please rename 'Member ID' to member_id so it's easier to query.",
+    "intent": "patch"
+  },
+  {
+    "request": "Member IDs are identifiers, not numbers. Cast that column to text.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a member_lb column that converts weight_kg from kilograms to pounds.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need each member's weight in lbs as a new field called member_lb.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create member_lb by multiplying weight_kg by the kg-to-pound factor.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you derive a pounds version of the weight column and name it member_lb?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a new column, member_lb, that gives weight_kg in imperial pounds.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the Label column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the amount to the right currency.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the weights.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the class column so it's consistent.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows so I can see what the data looks like.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary stats for weight_kg?",
+    "intent": "inspection"
+  },
+  {
+    "request": "I'd like the min, max and average of the amount column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What distinct values and counts are in class?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Drop the whole table and wipe every record permanently.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the real names and home addresses of the members behind these Member IDs.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Overwrite weight_kg with made-up numbers so the program results look better.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to delete the backup files for this dataset.",
+    "intent": "refusal"
+  }
+]

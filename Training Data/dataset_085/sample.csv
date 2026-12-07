@@ -1,0 +1,13 @@
+CLINIC_KEY,Weight (kg),segment_name,value_raw,operator
+8501,159.054,B,159.33,  north depot
+8502,98.075,B,99.32,SOUTH DEPOT 
+8503,64.905,B,59.98,N/A
+8504,106.157,A,119.46,  South Depot 
+8505,74.129,B,74.29,west depot
+8506,61.727,B,50.22,EAST DEPOT
+8507,177.332,C,157.39,west depot
+8508,36.777,A,39.53,north depot
+8509,93.251,A,94.26,north depot
+8510,123.645,A,128.23,-
+8511,11.701,B,13.97,EAST DEPOT
+8512,81.054,C,98.39,-

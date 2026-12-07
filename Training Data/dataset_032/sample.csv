@@ -1,0 +1,13 @@
+Sample ID,Temp (C),segment_name,value_raw,notes
+3201,145.135,C,174.45,  north depot
+3202,158.702,B,130.54,SOUTH DEPOT 
+3203,130.971,C,144.07,N/A
+3204,33.868,B,34.09,north depot
+3205,116.349,C,123.33,N/A
+3206,131.124,A,111.32,west depot
+3207,179.052,B,150.07,Central Depot  
+3208,10.884,C,9.57,-
+3209,95.573,C,111.26,-
+3210,113.523,C,95.4,EAST DEPOT
+3211,107.586,B,129.55,  South Depot 
+3212,111.462,B,112.53,west depot

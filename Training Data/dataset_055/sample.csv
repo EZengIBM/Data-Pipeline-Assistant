@@ -1,0 +1,13 @@
+CLINIC_KEY,weight_kg,class,amount,operator
+5501,57.63,A,69.89,  north depot
+5502,67.645,B,55.36,SOUTH DEPOT 
+5503,30.222,B,28.42,N/A
+5504,39.132,C,38.99,Central Depot  
+5505,16.762,A,14.09,  South Depot 
+5506,48.863,A,43.15,north depot
+5507,154.215,B,180.59,Central Depot  
+5508,137.432,C,141.41,N/A
+5509,1.897,C,1.64,N/A
+5510,28.077,A,24.76,west depot
+5511,72.139,C,70.4,Central Depot  
+5512,73.857,B,90.73,west depot

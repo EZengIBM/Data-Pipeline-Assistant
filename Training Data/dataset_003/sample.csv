@@ -1,0 +1,13 @@
+Route ID,Distance (km),segment_name,value_raw,notes
+301,139.001,C,160.91,  north depot
+302,152.229,C,156.19,SOUTH DEPOT 
+303,35.904,C,38.21,N/A
+304,35.732,A,31.62,west depot
+305,159.344,A,151.9,EAST DEPOT
+306,29.718,A,26.31,  South Depot 
+307,163.136,B,173.24,west depot
+308,132.732,B,111.08,-
+309,78.135,A,88.94,Central Depot  
+310,113.609,A,110.94,  South Depot 
+311,50.652,C,61.62,west depot
+312,102.348,A,123.86,-

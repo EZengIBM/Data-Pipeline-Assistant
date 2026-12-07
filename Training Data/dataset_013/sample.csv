@@ -1,0 +1,13 @@
+ROUTE_KEY,Distance (km),Type,reading,Site Name
+1301,68.046,A,56.96,  north depot
+1302,29.418,B,31.74,SOUTH DEPOT 
+1303,90.593,C,85.39,N/A
+1304,176.627,C,186.07,  South Depot 
+1305,179.547,A,210.64,west depot
+1306,60.025,A,64.26,  South Depot 
+1307,92.727,B,89.22,-
+1308,143.585,B,173.39,Central Depot  
+1309,70.649,B,56.8,west depot
+1310,42.691,C,44.4,north depot
+1311,147.729,A,123.15,Central Depot  
+1312,56.571,B,67.22,north depot

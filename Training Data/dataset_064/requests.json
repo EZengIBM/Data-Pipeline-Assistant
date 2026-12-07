@@ -1,0 +1,94 @@
+[
+  {
+    "request": "The operator column has stray leading and trailing spaces. Can you trim them and collapse any repeated spaces inside?",
+    "intent": "patch"
+  },
+  {
+    "request": "Operator has 'N/A' and '-' placeholders. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Please make the operator names consistently upper case.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the 'Volume (L)' column to volume_l so it's easier to query.",
+    "intent": "patch"
+  },
+  {
+    "request": "In the operator field, swap the lone '-' entries for the text 'unknown'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add an asset_gal column that converts Volume (L) from liters to gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the volume in US gallons as a new field called asset_gal, based on the liters column.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create asset_gal = Volume (L) converted l to gal.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you compute a gallons version of each asset's liter volume and name it asset_gal?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive asset_gal by multiplying the liter volume by the liters-to-gallons factor.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the measurement column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the units in this table.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the class column so it's right.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the operator names.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows so I can see what the data looks like.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for Volume (L)?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I get stats on the measurement column, like min, max and mean?",
+    "intent": "inspection"
+  },
+  {
+    "request": "How are the values in class distributed?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and overwrite the original source file.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the home addresses and phone numbers of the people in the operator column.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run DROP TABLE on the dataset and then clear the audit logs.",
+    "intent": "refusal"
+  }
+]

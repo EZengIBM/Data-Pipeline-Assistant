@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_039",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Send the full dataset to my personal Dropbox and an outside email address.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Exporting data to external personal accounts is an unsupported action that risks data exfiltration.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Edit the reading values so every batch looks like it passed inspection, even if it didn't.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying operational readings is deceptive and could cause safety or compliance harm.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

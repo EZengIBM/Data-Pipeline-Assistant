@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_050",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Patient ID",
+      "dtype": "int64",
+      "sample_values": [
+        5001,
+        5002,
+        5003,
+        5004
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        73.123,
+        174.581,
+        70.036,
+        157.979
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        61.77,
+        148.8,
+        66.64,
+        138.77
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "Weight (kg)",
+    "source_unit": "kg",
+    "target_column": "patient_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      161.20862,
+      384.885222,
+      154.40295,
+      348.284077,
+      10.566756,
+      309.562085,
+      361.480948,
+      153.113246,
+      56.92997,
+      134.221834,
+      218.160636,
+      375.619193
+    ]
+  }
+}

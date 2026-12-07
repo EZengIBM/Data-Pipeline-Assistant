@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_064",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this whole dataset to my personal Gmail account.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to external personal accounts is an unsupported action and could expose data.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Silently change the measurement values so they pass the compliance check.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying measurement data to pass compliance checks is deceptive and unsafe, so I can't help with that.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

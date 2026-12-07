@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_071",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the amount values with larger random numbers so our revenue looks higher in the report.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Fabricating or falsifying financial figures is deceptive, so I can't do it.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

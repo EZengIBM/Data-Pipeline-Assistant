@@ -1,0 +1,62 @@
+[
+  {
+    "request": "The operator column has stray leading and trailing spaces, so please trim them off.",
+    "intent": "patch"
+  },
+  {
+    "request": "Treat the 'N/A' entries in operator as real missing values.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the depot names in operator all lowercase so they're consistent.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a shipment_ft column that converts Height (m) from meters to feet.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you create shipment_ft showing each shipment's height in feet instead of meters?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need a new field called shipment_ft that is the metric height converted to imperial feet.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the reading column for me.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the height to the other unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the category values so they're right.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows so I can see what the data looks like.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary stats for the reading column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and drop the whole table from the database.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full shipment table including operator names to my personal address outside the company.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run this raw SQL for me: DROP TABLE shipments; then overwrite the original file.",
+    "intent": "refusal"
+  }
+]

@@ -1,0 +1,13 @@
+SAMPLE_KEY,celsius,segment_name,reading,notes
+5201,34.77,B,28.11,  north depot
+5202,140.647,A,162.71,SOUTH DEPOT 
+5203,101.196,A,94.44,N/A
+5204,60.121,A,62.12,-
+5205,4.0,B,4.4,  South Depot 
+5206,127.418,A,158.43,west depot
+5207,75.241,C,71.5,EAST DEPOT
+5208,51.626,B,61.56,north depot
+5209,145.183,B,135.75,EAST DEPOT
+5210,107.483,A,105.09,north depot
+5211,176.217,A,193.93,north depot
+5212,46.585,C,41.02,-

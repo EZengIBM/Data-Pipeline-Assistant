@@ -1,0 +1,13 @@
+unit_id,liters,segment_name,value_raw,operator
+7401,174.757,B,170.98,  north depot
+7402,63.018,B,65.64,SOUTH DEPOT 
+7403,55.265,B,66.27,N/A
+7404,89.662,A,80.71,west depot
+7405,156.734,C,193.43,EAST DEPOT
+7406,164.004,A,183.86,  South Depot 
+7407,56.574,C,67.33,north depot
+7408,30.651,C,25.57,west depot
+7409,5.013,B,4.74,-
+7410,6.342,A,7.02,EAST DEPOT
+7411,60.717,A,63.22,EAST DEPOT
+7412,63.169,C,68.84,west depot

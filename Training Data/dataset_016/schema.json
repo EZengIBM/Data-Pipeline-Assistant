@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_016",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "parcel_id",
+      "dtype": "int64",
+      "sample_values": [
+        1601,
+        1602,
+        1603,
+        1604
+      ]
+    },
+    {
+      "name": "length_m",
+      "dtype": "float64",
+      "sample_values": [
+        98.88,
+        116.258,
+        18.555,
+        119.787
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        122.38,
+        98.74,
+        15.84,
+        100.17
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "length_m",
+    "source_unit": "m",
+    "target_column": "parcel_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      324.409449,
+      381.423885,
+      60.875984,
+      393.001969,
+      204.176509,
+      584.799869,
+      457.933071,
+      390.35105,
+      140.144357,
+      59.566929,
+      31.614173,
+      474.711286
+    ]
+  }
+}

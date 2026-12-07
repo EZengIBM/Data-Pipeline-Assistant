@@ -1,0 +1,13 @@
+Sample ID,temp_c,segment_name,measurement,Label
+9701,13.031,A,13.96,  north depot
+9702,96.865,B,95.24,SOUTH DEPOT 
+9703,76.235,C,93.18,N/A
+9704,150.876,A,152.12,EAST DEPOT
+9705,169.379,C,196.06,-
+9706,89.295,A,99.04,west depot
+9707,111.172,B,115.06,Central Depot  
+9708,126.887,A,115.51,west depot
+9709,56.807,A,46.76,N/A
+9710,70.854,A,73.35,north depot
+9711,148.492,A,126.07,north depot
+9712,76.74,B,79.55,west depot

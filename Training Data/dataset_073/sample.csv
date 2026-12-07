@@ -1,0 +1,13 @@
+VEHICLE_KEY,distance_km,category,measurement,notes
+7301,162.678,C,139.28,  north depot
+7302,137.053,B,111.35,SOUTH DEPOT 
+7303,157.425,C,134.52,N/A
+7304,47.752,B,42.58,west depot
+7305,70.642,C,63.04,EAST DEPOT
+7306,177.198,B,152.18,N/A
+7307,23.462,B,18.96,  South Depot 
+7308,99.093,A,117.47,north depot
+7309,136.017,B,123.72,Central Depot  
+7310,16.027,C,19.79,N/A
+7311,90.259,A,84.64,  South Depot 
+7312,63.885,A,62.86,N/A

@@ -1,0 +1,13 @@
+STATION_KEY,Temp (C),Type,reading,operator
+4201,105.008,A,124.8,  north depot
+4202,17.015,A,14.1,SOUTH DEPOT 
+4203,155.738,C,130.46,N/A
+4204,33.03,C,32.54,  South Depot 
+4205,83.005,C,90.58,-
+4206,141.083,C,163.21,north depot
+4207,95.471,C,85.11,Central Depot  
+4208,153.612,C,131.3,north depot
+4209,164.376,A,166.9,Central Depot  
+4210,92.383,A,90.08,Central Depot  
+4211,27.828,B,29.84,EAST DEPOT
+4212,108.519,C,113.09,N/A

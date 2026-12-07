@@ -1,0 +1,13 @@
+fleet_id,Distance (km),Type,measurement,operator
+9301,22.483,A,25.52,  north depot
+9302,130.18,B,127.33,SOUTH DEPOT 
+9303,165.203,C,158.26,N/A
+9304,83.521,B,71.95,EAST DEPOT
+9305,133.234,B,135.04,-
+9306,131.649,B,120.9,north depot
+9307,39.054,B,32.47,N/A
+9308,70.847,A,72.69,Central Depot  
+9309,3.351,B,3.59,west depot
+9310,106.533,C,85.35,west depot
+9311,33.397,B,41.1,EAST DEPOT
+9312,17.735,B,18.2,Central Depot  

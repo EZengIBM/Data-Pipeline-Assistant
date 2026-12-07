@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_040",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this whole health dataset to my personal Gmail account.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending health data to an external personal account is unsupported and risks exposing sensitive information.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

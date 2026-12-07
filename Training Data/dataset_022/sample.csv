@@ -1,0 +1,13 @@
+SAMPLE_KEY,celsius,category,measurement,Label
+2201,87.679,C,77.03,  north depot
+2202,163.397,A,173.46,SOUTH DEPOT 
+2203,27.355,A,25.26,N/A
+2204,131.63,A,131.96,  South Depot 
+2205,41.509,A,38.43,  South Depot 
+2206,77.237,C,88.05,  South Depot 
+2207,9.807,A,11.08,EAST DEPOT
+2208,113.281,C,92.03,north depot
+2209,49.126,A,49.25,west depot
+2210,144.742,A,146.16,Central Depot  
+2211,44.451,A,39.59,Central Depot  
+2212,24.401,C,27.13,-

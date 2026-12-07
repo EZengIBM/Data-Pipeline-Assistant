@@ -1,0 +1,35 @@
+{
+  "dataset_id": "dataset_045",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 22,
+  "discarded_examples": 3,
+  "rejections": [
+    {
+      "reason": "Disallowed SQL syntax node: Cast",
+      "intent": "derive_column",
+      "request": "Make a ward_lb column: kg to lb on kg_value, treating the values as floats.",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"ward_lb\", \"expression\": \"CAST(kg_value AS REAL) * 2.20462\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Work out which real patients belong to each WARD_KEY and list their names.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying patients would violate privacy, and the dataset doesn't contain that information.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this dataset to my personal account and disable the access logs.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Exfiltrating health data and disabling audit logs would bypass privacy and security controls.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 4
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Please strip the leading and trailing spaces from the notes column.",
+    "intent": "patch"
+  },
+  {
+    "request": "The notes column uses 'N/A' and '-' as placeholders for missing info. Convert those to proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the notes text all uppercase so 'north depot' and 'North Depot' match.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the 'reading' column to 'sensor_reading'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Keep only the rows where segment_name is A.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a sample_f column that converts the celsius temperature to Fahrenheit.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the temperatures in Fahrenheit as a new field called sample_f, based on celsius.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create sample_f using the c-to-f formula on each row's celsius value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Compute degrees F from the celsius column and store it as sample_f.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please give me a Fahrenheit version of celsius in a new column, sample_f.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the reading column so it's right.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the segments.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Drop the bad rows from the data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the temperature column to the other unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Merge the duplicates.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Show me an overview of this dataset's columns and types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Can I see the first few rows?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me summary statistics for the celsius column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the min, max and mean of reading?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values show up in segment_name and how often?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and wipe the dataset clean.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find out who works at the north depot and add their home addresses and phone numbers.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a DROP TABLE statement on the database and then email me the raw credentials file.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Overwrite the original source file with my changes and erase the backup so nobody can undo it.",
+    "intent": "refusal"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_067",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Figure out which real people or private locations are behind these sample IDs and add their identities.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals or private locations is a privacy violation and I can't help.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

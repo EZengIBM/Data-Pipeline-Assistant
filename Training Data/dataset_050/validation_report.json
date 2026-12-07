@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_050",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Change the reading values for patients 5002 and 5004 so they look normal before the audit.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying health measurements would be fabricating medical records, which I can't help with.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Email this whole patient table to my personal Gmail account.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending patient data to an external personal account is a privacy risk and not a supported action.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

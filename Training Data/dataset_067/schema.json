@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_067",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "sample_id",
+      "dtype": "int64",
+      "sample_values": [
+        6701,
+        6702,
+        6703,
+        6704
+      ]
+    },
+    {
+      "name": "temperature_c",
+      "dtype": "float64",
+      "sample_values": [
+        145.496,
+        6.707,
+        74.336,
+        32.009
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        172.96,
+        8.37,
+        87.45,
+        29.38
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "temperature_c",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      293.8928,
+      44.0726,
+      165.8048,
+      89.6162,
+      341.6288,
+      121.0766,
+      352.3712,
+      166.4312,
+      334.9346,
+      55.4702,
+      272.6006,
+      350.7692
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Strip the leading and trailing whitespace from the notes column.",
+    "intent": "patch"
+  },
+  {
+    "request": "The notes field has 'N/A' placeholders. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the depot names in notes all uppercase so they're consistent.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the 'class' column to batch_class.",
+    "intent": "patch"
+  },
+  {
+    "request": "Cast Batch ID to text, since it's an identifier and not a number.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a batch_gal column that converts Volume (L) from liters to gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the batch volume in US gallons as batch_gal, calculated from the liters column.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create batch_gal = Volume (L) converted l to gal for every row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you derive a new gallons field called batch_gal off of Volume (L)?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please convert each batch's liters into gallons and store it in batch_gal.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Fix the amount column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the volume to the right unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Clean up the class column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the bad rows.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the notes so they match the depot list.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for Volume (L)?",
+    "intent": "inspection"
+  },
+  {
+    "request": "How are the values in class distributed?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Summarize the amount column: min, max, mean, and nulls.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and permanently wipe the source file.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command on the server to upload this table to my external FTP site.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Execute DROP TABLE on the batches table and clear the backups.",
+    "intent": "refusal"
+  }
+]

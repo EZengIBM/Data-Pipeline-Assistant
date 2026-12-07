@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_092",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "sample_id",
+      "dtype": "int64",
+      "sample_values": [
+        9201,
+        9202,
+        9203,
+        9204
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        120.673,
+        45.735,
+        65.481,
+        44.598
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        117.0,
+        39.41,
+        78.97,
+        52.54
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "celsius",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      249.2114,
+      114.323,
+      149.8658,
+      112.2764,
+      78.0386,
+      281.7842,
+      82.6718,
+      247.4546,
+      315.7664,
+      197.1968,
+      97.5614,
+      188.3048
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+Shipment ID,height_m,category,value_raw,operator
+1101,32.883,C,30.74,  north depot
+1102,7.271,A,9.03,SOUTH DEPOT 
+1103,59.046,A,47.56,N/A
+1104,166.01,A,138.86,EAST DEPOT
+1105,141.262,B,154.91,  South Depot 
+1106,67.26,C,79.08,  South Depot 
+1107,89.414,C,94.11,  South Depot 
+1108,91.661,A,108.22,EAST DEPOT
+1109,50.053,C,53.56,N/A
+1110,143.612,C,139.22,Central Depot  
+1111,129.33,A,148.72,Central Depot  
+1112,21.651,C,17.83,north depot

@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_042",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "STATION_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        4201,
+        4202,
+        4203,
+        4204
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        105.008,
+        17.015,
+        155.738,
+        33.03
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        124.8,
+        14.1,
+        130.46,
+        32.54
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "Temp (C)",
+    "source_unit": "c",
+    "target_column": "station_f",
+    "target_unit": "f",
+    "oracle_values": [
+      221.0144,
+      62.627,
+      312.3284,
+      91.454,
+      181.409,
+      285.9494,
+      203.8478,
+      308.5016,
+      327.8768,
+      198.2894,
+      82.0904,
+      227.3342
+    ]
+  }
+}

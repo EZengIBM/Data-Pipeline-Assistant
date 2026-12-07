@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_054",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Batch ID",
+      "dtype": "int64",
+      "sample_values": [
+        5401,
+        5402,
+        5403,
+        5404
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        27.901,
+        3.994,
+        6.701,
+        163.792
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        26.84,
+        4.24,
+        6.51,
+        166.34
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "vol_l",
+    "source_unit": "l",
+    "target_column": "batch_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      7.370664,
+      1.055103,
+      1.770217,
+      43.269269,
+      38.519191,
+      44.323844,
+      42.617292,
+      12.878916,
+      10.569524,
+      8.680429,
+      13.591124,
+      7.732844
+    ]
+  }
+}

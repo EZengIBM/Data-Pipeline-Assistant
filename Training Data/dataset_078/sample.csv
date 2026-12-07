@@ -1,0 +1,13 @@
+trip_id,Distance (km),class,amount,Site Name
+7801,110.554,A,88.85,  north depot
+7802,124.697,B,136.33,SOUTH DEPOT 
+7803,115.75,A,97.03,N/A
+7804,138.848,C,157.32,north depot
+7805,120.026,A,134.43,-
+7806,14.889,C,13.03,N/A
+7807,169.32,B,176.78,Central Depot  
+7808,7.415,B,6.74,EAST DEPOT
+7809,92.185,C,95.6,Central Depot  
+7810,137.67,A,136.77,EAST DEPOT
+7811,13.141,C,15.53,Central Depot  
+7812,36.358,B,37.19,-

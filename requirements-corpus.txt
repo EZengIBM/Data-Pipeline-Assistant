@@ -1,0 +1,7 @@
+# Dependencies for Claude-assisted synthetic corpus generation; install in a project venv.
+anthropic>=0.40.0
+pandas>=2.2.0
+numpy>=1.26.0
+pydantic>=2.0.0
+sqlglot>=25.0.0
+# SQLite is provided by Python stdlib and used as an isolated in-memory execution engine.

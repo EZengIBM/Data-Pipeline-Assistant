@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_063",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite all the reading values with random numbers so the report looks better.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Fabricating or overwriting measurements would falsify data and is not an appropriate transformation.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Export the full dataset to my personal external email account without any approval.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Sending data to an external account without authorization is an unsafe data exfiltration request and is unsupported.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

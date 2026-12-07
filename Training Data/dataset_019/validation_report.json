@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_019",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Disallowed SQL syntax node: Cast",
+      "intent": "derive_column",
+      "request": "Create asset_gal by turning each liters reading into gallons (l to gal).",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"asset_gal\", \"expression\": \"CAST(liters AS REAL) / 3.785411784\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 5,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 4
+  }
+}

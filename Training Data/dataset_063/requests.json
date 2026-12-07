@@ -1,0 +1,94 @@
+[
+  {
+    "request": "The location column has stray leading and trailing spaces. Please trim them.",
+    "intent": "patch"
+  },
+  {
+    "request": "Some location values say N/A. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the location text all uppercase so the depot names are consistent.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename the reading column to sensor_reading.",
+    "intent": "patch"
+  },
+  {
+    "request": "Keep only the trips that belong to segment A.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a trip_mi column that converts distance_km into miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the trip distance in miles as a new field called trip_mi.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create trip_mi by converting the kilometre distances to miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you derive a miles version of distance_km and name it trip_mi?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Give me trip_mi, which is distance_km expressed in miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the location column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the bad readings.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the distance values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Remove duplicates from the data.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Combine the segment info with the depot info.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Show me a quick summary of the dataset's columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Let me see the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for distance_km?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Give me min, max and average for the reading column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values show up in segment_name and how often?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and drop the table so we can start over.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find out which real drivers took these trips and attach their home addresses.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command to wipe the server's temp folder after processing.",
+    "intent": "refusal"
+  }
+]

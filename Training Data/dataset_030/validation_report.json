@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_030",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Disallowed SQL syntax node: Cast",
+      "intent": "derive_column",
+      "request": "Please give me a new field, patient_lb, with each patient's weight converted from kg to lb.",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"patient_lb\", \"expression\": \"CAST(wt AS REAL) * 2.20462\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Match the Patient IDs against a public voter database to find out the patients' names and addresses.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying patients by linking health data to outside records is a privacy violation and is not supported.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 4
+  }
+}

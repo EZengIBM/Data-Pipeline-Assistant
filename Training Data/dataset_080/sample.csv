@@ -1,0 +1,13 @@
+member_id,kg_value,Type,reading,Label
+8001,52.789,B,48.56,  north depot
+8002,79.207,A,82.68,SOUTH DEPOT 
+8003,139.744,B,170.43,N/A
+8004,32.759,C,39.72,EAST DEPOT
+8005,58.21,C,48.74,Central Depot  
+8006,66.521,B,59.54,west depot
+8007,16.429,C,16.96,N/A
+8008,83.442,B,93.46,  South Depot 
+8009,178.581,C,163.52,north depot
+8010,10.989,A,13.05,N/A
+8011,25.583,B,22.06,-
+8012,23.669,A,24.9,north depot

@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_075",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "SQL output differs from independently computed conversion oracle",
+      "intent": "derive_column",
+      "request": "Please derive clinic_lb, rounded to 2 decimals, from the kilogram weights.",
+      "target": "{\"kind\": \"derive_column\", \"new_column\": \"clinic_lb\", \"expression\": \"ROUND(wt_kg * 2.20462, 2)\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 5,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 4
+  }
+}

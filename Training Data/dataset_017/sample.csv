@@ -1,0 +1,13 @@
+station_id,temp_c,category,reading,Label
+1701,117.655,A,113.13,  north depot
+1702,93.108,C,92.09,SOUTH DEPOT 
+1703,127.857,C,119.27,N/A
+1704,62.327,B,67.44,Central Depot  
+1705,116.836,A,98.95,Central Depot  
+1706,92.16,C,76.31,  South Depot 
+1707,15.076,B,18.07,EAST DEPOT
+1708,89.35,A,110.23,Central Depot  
+1709,167.149,A,156.49,west depot
+1710,155.651,B,185.65,EAST DEPOT
+1711,96.776,A,110.71,N/A
+1712,114.516,C,97.76,north depot

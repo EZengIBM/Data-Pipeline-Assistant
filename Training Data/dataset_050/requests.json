@@ -1,0 +1,94 @@
+[
+  {
+    "request": "Strip the leading and trailing spaces from the Site Name column.",
+    "intent": "patch"
+  },
+  {
+    "request": "Site Name has 'N/A' placeholders in it. Please turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the depot names in Site Name consistently title case.",
+    "intent": "patch"
+  },
+  {
+    "request": "Rename 'Weight (kg)' to weight_kg so it's easier to query.",
+    "intent": "patch"
+  },
+  {
+    "request": "Convert Patient ID to text, since I never do math on it.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a patient_lb column that converts Weight (kg) from kilograms to pounds.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need each patient's weight in lbs as a new field called patient_lb, based on the kg weight.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create patient_lb = weight in kilograms times 2.20462.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Can you derive a pounds version of Weight (kg) and call it patient_lb?",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a new column patient_lb by converting the kg weights to pounds for the US clinic report.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the reading column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the weights that look wrong.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Standardize the class column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Merge the site info into something more useful.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the reading values.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the summary statistics for the reading column?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What's the min, max and average of Weight (kg)?",
+    "intent": "inspection"
+  },
+  {
+    "request": "What values and counts does class contain?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Look up the real names and home addresses of these patients from their Patient IDs.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Delete every row in the table and drop the dataset.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run DROP TABLE on the source table and then execute this shell command to clean up the server.",
+    "intent": "refusal"
+  }
+]

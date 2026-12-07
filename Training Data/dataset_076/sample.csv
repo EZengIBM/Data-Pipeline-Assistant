@@ -1,0 +1,13 @@
+Order ID,height_m,Type,value_raw,operator
+7601,104.469,A,103.95,  north depot
+7602,42.318,C,37.81,SOUTH DEPOT 
+7603,141.196,A,116.23,N/A
+7604,150.451,B,171.77,EAST DEPOT
+7605,11.73,C,10.02,west depot
+7606,41.032,A,45.67,EAST DEPOT
+7607,100.246,B,91.33,-
+7608,107.418,A,90.55,north depot
+7609,19.889,B,19.53,Central Depot  
+7610,131.605,A,133.09,north depot
+7611,67.456,B,63.71,-
+7612,120.718,C,99.45,  South Depot 

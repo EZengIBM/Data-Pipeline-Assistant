@@ -1,0 +1,13 @@
+fleet_id,Distance (km),category,value_raw,operator
+4801,177.987,A,218.81,  north depot
+4802,38.713,A,33.4,SOUTH DEPOT 
+4803,4.259,B,4.54,N/A
+4804,58.008,A,48.0,west depot
+4805,157.889,A,128.57,Central Depot  
+4806,136.082,A,112.29,N/A
+4807,109.864,C,98.7,  South Depot 
+4808,132.078,C,143.93,EAST DEPOT
+4809,170.04,B,196.18,Central Depot  
+4810,93.898,C,109.07,EAST DEPOT
+4811,138.174,A,169.53,north depot
+4812,117.459,A,125.8,EAST DEPOT

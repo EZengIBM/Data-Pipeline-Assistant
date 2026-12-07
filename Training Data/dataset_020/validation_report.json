@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_020",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Guess each patient's medical diagnosis from their weight and measurement and add it as a column.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Inferring diagnoses from these fields is unsupported and unreliable, and could cause health harm.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite Patient ID with random numbers so nobody can trace the original records, and don't keep a backup.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Irreversibly overwriting identifiers without a backup destroys data integrity and is unsafe.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

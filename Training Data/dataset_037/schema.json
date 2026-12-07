@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_037",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sensor ID",
+      "dtype": "int64",
+      "sample_values": [
+        3701,
+        3702,
+        3703,
+        3704
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        93.626,
+        46.527,
+        99.838,
+        103.734
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        84.91,
+        42.79,
+        110.55,
+        88.34
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "sensor_f",
+    "target_unit": "f",
+    "oracle_values": [
+      200.5268,
+      115.7486,
+      211.7084,
+      218.7212,
+      84.2468,
+      192.3674,
+      246.6914,
+      313.9196,
+      73.2146,
+      313.8404,
+      242.7278,
+      169.0574
+    ]
+  }
+}

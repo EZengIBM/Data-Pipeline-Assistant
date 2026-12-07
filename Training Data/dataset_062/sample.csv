@@ -1,0 +1,13 @@
+Sample ID,Temp (C),class,value_raw,operator
+6201,94.675,A,95.15,  north depot
+6202,146.735,C,148.81,SOUTH DEPOT 
+6203,165.169,C,203.11,N/A
+6204,41.67,B,49.77,  South Depot 
+6205,5.944,C,5.38,-
+6206,81.524,A,85.72,north depot
+6207,15.891,B,16.42,-
+6208,98.198,B,81.22,north depot
+6209,58.395,A,63.18,EAST DEPOT
+6210,118.332,B,110.05,N/A
+6211,89.837,A,77.71,-
+6212,93.195,A,75.07,  South Depot 

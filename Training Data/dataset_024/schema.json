@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_024",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "UNIT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        2401,
+        2402,
+        2403,
+        2404
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        148.696,
+        98.56,
+        41.843,
+        142.035
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        154.53,
+        88.01,
+        34.77,
+        153.43
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "vol_l",
+    "source_unit": "l",
+    "target_column": "unit_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      39.281328,
+      26.036797,
+      11.053751,
+      37.521677,
+      39.578785,
+      28.646025,
+      16.99366,
+      47.473567,
+      12.82027,
+      44.431626,
+      47.547007,
+      31.262121
+    ]
+  }
+}

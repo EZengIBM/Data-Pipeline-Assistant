@@ -1,0 +1,23 @@
+{
+  "dataset_id": "dataset_056",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Use the notes and Basket ID to work out the real identities of the customers behind each basket.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Re-identifying individuals is a privacy violation and is not permitted.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 4,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

@@ -1,0 +1,13 @@
+Sensor ID,temperature_c,segment_name,measurement,notes
+5701,159.558,C,180.98,  north depot
+5702,29.184,C,32.87,SOUTH DEPOT 
+5703,142.665,C,145.17,N/A
+5704,178.492,C,203.27,  South Depot 
+5705,36.744,A,41.09,-
+5706,141.142,B,118.81,  South Depot 
+5707,128.88,B,112.98,west depot
+5708,170.285,C,180.6,west depot
+5709,30.193,A,34.43,west depot
+5710,170.623,C,157.42,north depot
+5711,146.338,A,146.91,  South Depot 
+5712,179.174,B,175.47,west depot

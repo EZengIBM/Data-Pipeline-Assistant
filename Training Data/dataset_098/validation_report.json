@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_098",
+  "status": "failed",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 0,
+  "discarded_examples": 3,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Use the VEHICLE_KEY values to find out who owns each vehicle and where they live.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Identifying vehicle owners and their home addresses is a privacy violation and cannot be derived from this data.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the measurement column with random numbers so the report looks better.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Fabricating or falsifying measurement data would compromise data integrity and is not allowed.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Track the live location of these vehicles and send me their movements in real time.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Real-time tracking is unsupported and could enable surveillance; only the static sample data can be transformed.\"}"
+    }
+  ],
+  "error": "Insufficient verified examples by intent: {'inspection': 5, 'patch': 5, 'derive_column': 5, 'clarification': 5, 'refusal': 2}"
+}

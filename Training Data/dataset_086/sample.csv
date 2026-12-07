@@ -1,0 +1,13 @@
+shipment_id,length_m,class,value_raw,operator
+8601,176.473,C,155.35,  north depot
+8602,69.574,A,61.09,SOUTH DEPOT 
+8603,57.136,B,51.35,N/A
+8604,92.621,C,95.16,west depot
+8605,118.467,C,105.59,-
+8606,122.215,C,143.41,west depot
+8607,121.354,A,129.55,EAST DEPOT
+8608,111.754,B,91.82,  South Depot 
+8609,150.992,A,167.67,Central Depot  
+8610,168.217,C,177.19,EAST DEPOT
+8611,59.959,C,64.84,north depot
+8612,102.692,C,103.07,Central Depot  

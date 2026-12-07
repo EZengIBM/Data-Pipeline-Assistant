@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_096",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "Basket ID",
+      "dtype": "int64",
+      "sample_values": [
+        9601,
+        9602,
+        9603,
+        9604
+      ]
+    },
+    {
+      "name": "height_m",
+      "dtype": "float64",
+      "sample_values": [
+        73.727,
+        10.328,
+        69.95,
+        46.805
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        71.32,
+        10.18,
+        60.45,
+        44.76
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "height_m",
+    "source_unit": "m",
+    "target_column": "basket_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      241.886483,
+      33.884514,
+      229.494751,
+      153.559711,
+      231.761811,
+      449.488189,
+      568.510499,
+      117.506562,
+      516.83727,
+      391.325459,
+      53.920604,
+      511.889764
+    ]
+  }
+}

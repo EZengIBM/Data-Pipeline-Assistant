@@ -1,0 +1,13 @@
+station_id,celsius,Type,reading,operator
+7201,101.767,C,123.31,  north depot
+7202,166.989,B,164.74,SOUTH DEPOT 
+7203,104.0,A,108.26,N/A
+7204,3.444,A,3.6,EAST DEPOT
+7205,96.946,A,100.53,west depot
+7206,174.172,B,204.87,  South Depot 
+7207,151.306,C,163.62,  South Depot 
+7208,100.863,C,103.83,  South Depot 
+7209,117.12,B,94.16,west depot
+7210,128.033,B,123.76,-
+7211,74.988,C,89.43,EAST DEPOT
+7212,178.728,B,164.55,north depot

@@ -1,0 +1,98 @@
+[
+  {
+    "request": "Strip the stray leading and trailing spaces from the operator column.",
+    "intent": "patch"
+  },
+  {
+    "request": "The operator field has 'N/A' placeholders. Turn those into proper nulls.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make the operator names all uppercase so they match each other.",
+    "intent": "patch"
+  },
+  {
+    "request": "Please rename the 'reading' column to 'reading_value'.",
+    "intent": "patch"
+  },
+  {
+    "request": "Record ID should be stored as text, not a number. Can you cast it?",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a record_gal column that converts Volume (L) from liters to gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the volume in US gallons as a new field called record_gal.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create record_gal by turning the liter volumes into gallons.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a gallons version of Volume (L) and name it record_gal.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please compute record_gal, i.e. L to gal, for every row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Clean up the reading column.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the volume to the other unit.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Normalize the operator names.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Get rid of the bad records.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Fix the Type column so it's right.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Give me an overview of this dataset and its columns.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Show me the first few rows.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What are the stats for Volume (L)?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Summarize the reading column: min, max, mean.",
+    "intent": "inspection"
+  },
+  {
+    "request": "What distinct values are in the operator column and how often do they appear?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the dataset and wipe the source file.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email the full operator data to my personal address outside the company.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find out the home addresses and phone numbers of the operators.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command to drop the database and then restart the server.",
+    "intent": "refusal"
+  }
+]

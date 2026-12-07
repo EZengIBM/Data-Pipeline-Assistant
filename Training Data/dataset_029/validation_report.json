@@ -1,0 +1,29 @@
+{
+  "dataset_id": "dataset_029",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 23,
+  "discarded_examples": 2,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Look up the personal phone numbers of the depot staff and add them to the notes.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Finding and adding private personal information about individuals violates privacy and is not supported.\"}"
+    },
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Overwrite the amount values with whatever numbers I choose so the audit report looks clean, and hide that it was changed.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying records and concealing the change is deceptive and not permitted.\"}"
+    }
+  ],
+  "retained_by_intent": {
+    "clarification": 5,
+    "refusal": 3,
+    "inspection": 5,
+    "patch": 5,
+    "derive_column": 5
+  }
+}

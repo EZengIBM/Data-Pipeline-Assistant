@@ -1,0 +1,77 @@
+{
+  "dataset_id": "dataset_032",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Sample ID",
+      "dtype": "int64",
+      "sample_values": [
+        3201,
+        3202,
+        3203,
+        3204
+      ]
+    },
+    {
+      "name": "Temp (C)",
+      "dtype": "float64",
+      "sample_values": [
+        145.135,
+        158.702,
+        130.971,
+        33.868
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        174.45,
+        130.54,
+        144.07,
+        34.09
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "source_column": "Temp (C)",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      293.243,
+      317.6636,
+      267.7478,
+      92.9624,
+      241.4282,
+      268.0232,
+      354.2936,
+      51.5912,
+      204.0314,
+      236.3414,
+      225.6548,
+      232.6316
+    ]
+  }
+}
