@@ -20,6 +20,7 @@ import pandas as pd
 
 from core.formula import evaluate_formula, quote_known_columns, validate_formula
 from core.ops import apply_op
+from core.units import verify_conversion
 from core.schema import OpType, ProposalCard, TransformOp
 from llm.validation import extract_json_from_llm_response
 
@@ -128,6 +129,10 @@ def _derive_card(action: Dict[str, Any], df: pd.DataFrame, request: str) -> Acti
         return _invalid(f"That formula was rejected: {exc}")
     if sample.isna().all():
         return _invalid("That formula produced no values on your data.")
+    # Check unit-conversion constants against the conversion table (the model writes them from memory)
+    expression, unit_note = verify_conversion(expression, sources, request, new_col)
+    if unit_note:
+        sources = validate_formula(expression, df.columns)
     transform = TransformOp(op_type=OpType.ENGINEER_FEATURE, params={
         "new_column": new_col.strip(), "expression_type": "formula",
         "expression": expression.strip(), "source_columns": sources})
@@ -135,7 +140,8 @@ def _derive_card(action: Dict[str, Any], df: pd.DataFrame, request: str) -> Acti
         id=f"act_{uuid.uuid4().hex[:8]}",
         title=html.escape(f"Create column {new_col.strip()}"),
         reason=html.escape(f"Requested: {request.strip()} (formula: {expression.strip()})"),
-        measured_impact="Adds one new column; existing columns are unchanged.",
+        measured_impact=("Adds one new column; existing columns are unchanged."
+                         + (f" {unit_note}" if unit_note else "")),
         op=transform, category="feature_engineering", estimated_rows_affected=len(df))
     return ActionResult(kind="derive_column", cards=[card])
 

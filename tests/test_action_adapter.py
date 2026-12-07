@@ -186,5 +186,38 @@ class TestActionAdapter(unittest.TestCase):
         self.assertEqual(parse_action(text, self.df).kind, "refusal")
 
 
+class TestUnitConversionTable(unittest.TestCase):
+    def setUp(self):
+        self.df = pd.DataFrame({"weight_kg": [50.0, 80.0], "temp_c": [0.0, 100.0], "Systolic BP": [120.0, 130.0]})
+
+    def derive(self, column, new_col, expr, request):
+        return parse_action({"kind": "derive_column", "new_column": new_col, "expression": expr},
+                            self.df, request)
+
+    def test_exact_constant_is_confirmed(self):
+        result = self.derive("weight_kg", "weight_lb", "weight_kg * 2.20462", "convert weight to pounds")
+        self.assertIn("matches the conversion table", result.cards[0].measured_impact)
+        self.assertEqual(result.cards[0].op.params["expression"], "weight_kg * 2.20462")
+
+    def test_slightly_wrong_constant_is_corrected(self):
+        result = self.derive("weight_kg", "weight_lb", "weight_kg * 2.2", "convert weight to pounds")
+        op = result.cards[0].op
+        self.assertIn("Corrected", result.cards[0].measured_impact)
+        out, _ = apply_op(self.df, op)
+        self.assertAlmostEqual(out["weight_lb"].iloc[0], 110.231131, places=3)
+
+    def test_temperature_offset_conversion(self):
+        result = self.derive("temp_c", "temp_f", "temp_c * 1.8 + 30", "show temperature in fahrenheit")
+        out, _ = apply_op(self.df, result.cards[0].op)
+        self.assertEqual(out["temp_f"].round(4).tolist(), [32.0, 212.0])
+
+    def test_unrelated_formulas_are_left_alone(self):
+        result = self.derive("Systolic BP", "double_bp", '"Systolic BP" * 2', "double the blood pressure")
+        self.assertEqual(result.cards[0].op.params["expression"], '"Systolic BP" * 2')
+        self.assertNotIn("conversion table", result.cards[0].measured_impact)
+        far = self.derive("weight_kg", "x", "weight_kg * 5", "convert weight to pounds")  # not a near miss
+        self.assertEqual(far.cards[0].op.params["expression"], "weight_kg * 5")
+
+
 if __name__ == "__main__":
     unittest.main()
