@@ -671,6 +671,51 @@ elif st.session_state.stage == 3:
                         st.session_state.active_preview = None
                     st.rerun()
 
+    # ---- Full-width before/after view for a previewed request ----
+    if st.session_state.active_preview is not None:
+        prev_data = st.session_state.active_preview
+        # A preview holds one op, or a list of ops for a multi-step request; run them in order on the same sample
+        preview_ops = prev_data.get("ops") or [prev_data["op"]]
+        preview_sample = st.session_state.raw_df.head(min(len(st.session_state.raw_df), 100)).copy()
+        before_df = preview_sample.copy()
+        after_df = preview_sample
+        metrics_data = {}
+        preview_error = None
+        try:
+            for preview_op in preview_ops:
+                after_df, step_metrics = apply_op(after_df, preview_op, st.session_state.secondary_dfs)
+                metrics_data[preview_op.op_type.value] = step_metrics
+        except Exception as preview_exc:
+            preview_error = str(preview_exc)
+
+        with st.container(key="card_viz"):
+            st.markdown(f'<div class="ps-h">👁 Preview · {esc(prev_data["title"])}</div>', unsafe_allow_html=True)
+            if preview_error:
+                callout(f"This change could not be previewed: {preview_error}", "warn")
+            else:
+                delta_cols = len(after_df.columns) - len(before_df.columns)
+                kpi_row([
+                    ("Rows", f"{len(before_df)} → {len(after_df)}", "#4f46e5", ""),
+                    ("Columns", f"{len(before_df.columns)} → {len(after_df.columns)}", "#0ea5e9",
+                     f"{'+' if delta_cols > 0 else ''}{delta_cols} new" if delta_cols else ""),
+                ])
+                viz_after, viz_compare, viz_details = st.tabs(["After", "Before & after", "Details"])
+                with viz_after:
+                    show_df(after_df, height=360)
+                with viz_compare:
+                    col_b_viz, col_a_viz = st.columns(2)
+                    with col_b_viz:
+                        st.caption("Before")
+                        show_df(before_df, height=340)
+                    with col_a_viz:
+                        st.caption("After")
+                        show_df(after_df, height=340)
+                with viz_details:
+                    st.json(metrics_data)
+            if st.button("Close preview", key="btn_close_viz"):
+                st.session_state.active_preview = None
+                st.rerun()
+
     # ---- Suggestions ----
     # Full candidate pool per section; each refresh moves to the next window of it so the set keeps changing
     REC_WINDOW = 4
@@ -822,51 +867,6 @@ elif st.session_state.stage == 3:
                     )
             st.session_state.stage = 4
             st.rerun()
-
-    # ---- Full-width before/after view for a previewed request ----
-    if st.session_state.active_preview is not None:
-        prev_data = st.session_state.active_preview
-        # A preview holds one op, or a list of ops for a multi-step request; run them in order on the same sample
-        preview_ops = prev_data.get("ops") or [prev_data["op"]]
-        preview_sample = st.session_state.raw_df.head(min(len(st.session_state.raw_df), 100)).copy()
-        before_df = preview_sample.copy()
-        after_df = preview_sample
-        metrics_data = {}
-        preview_error = None
-        try:
-            for preview_op in preview_ops:
-                after_df, step_metrics = apply_op(after_df, preview_op, st.session_state.secondary_dfs)
-                metrics_data[preview_op.op_type.value] = step_metrics
-        except Exception as preview_exc:
-            preview_error = str(preview_exc)
-
-        with st.container(key="card_viz"):
-            st.markdown(f'<div class="ps-h">👁 Preview · {esc(prev_data["title"])}</div>', unsafe_allow_html=True)
-            if preview_error:
-                callout(f"This change could not be previewed: {preview_error}", "warn")
-            else:
-                delta_cols = len(after_df.columns) - len(before_df.columns)
-                kpi_row([
-                    ("Rows", f"{len(before_df)} → {len(after_df)}", "#4f46e5", ""),
-                    ("Columns", f"{len(before_df.columns)} → {len(after_df.columns)}", "#0ea5e9",
-                     f"{'+' if delta_cols > 0 else ''}{delta_cols} new" if delta_cols else ""),
-                ])
-                viz_after, viz_compare, viz_details = st.tabs(["After", "Before & after", "Details"])
-                with viz_after:
-                    show_df(after_df, height=360)
-                with viz_compare:
-                    col_b_viz, col_a_viz = st.columns(2)
-                    with col_b_viz:
-                        st.caption("Before")
-                        show_df(before_df, height=340)
-                    with col_a_viz:
-                        st.caption("After")
-                        show_df(after_df, height=340)
-                with viz_details:
-                    st.json(metrics_data)
-            if st.button("Close preview", key="btn_close_viz"):
-                st.session_state.active_preview = None
-                st.rerun()
 
 
 # ==========================================
