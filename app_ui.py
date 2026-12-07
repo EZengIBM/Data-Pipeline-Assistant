@@ -530,28 +530,29 @@ elif st.session_state.stage == 3:
 
     page_title("Build your pipeline")
 
-    # Live preview: only the changes the user has accepted into the plan, applied in order
-    live_ops = [step.op for step in st.session_state.pipeline_steps]
-    st.markdown('<div class="ps-h">🔬 Live preview</div>', unsafe_allow_html=True)
-    live_sample = st.session_state.raw_df.head(min(len(st.session_state.raw_df), 20)).copy()
-    live_after, live_error = live_sample, None
-    for live_op in live_ops:
+    # Live preview: always the original data
+    original_sample = st.session_state.raw_df.head(min(len(st.session_state.raw_df), 20)).copy()
+    st.markdown(f'<div class="ps-h">🔬 Live preview {chip("Original data", "gray")}</div>', unsafe_allow_html=True)
+    show_df(original_sample, height=280)
+
+    # Changes: the data after each step of the pipeline, applied cumulatively
+    steps_now = st.session_state.pipeline_steps
+    st.markdown(f'<div class="ps-h">🧪 Changes {chip(str(len(steps_now)), "indigo") if steps_now else ""}</div>',
+                unsafe_allow_html=True)
+    if not steps_now:
+        st.markdown('<div class="ps-muted">Add a change and its result shows up here.</div>', unsafe_allow_html=True)
+    change_data = original_sample
+    for change_idx, change_step in enumerate(steps_now):
+        before_cols, before_rows = len(change_data.columns), len(change_data)
         try:
-            live_after, _ = apply_op(live_after, live_op, st.session_state.secondary_dfs)
-        except Exception as live_exc:
-            live_error = f"'{live_op.op_type.value}' could not be applied: {live_exc}"
+            change_data, _ = apply_op(change_data, change_step.op, st.session_state.secondary_dfs)
+        except Exception as change_exc:
+            callout(f"Step {change_idx + 1} ({change_step.title.replace('[Custom Tool] ', '')}) could not be applied: {change_exc}", "warn")
             break
-    if live_error:
-        callout(live_error, "warn")
-    else:
-        if live_ops:
-            st.markdown(chip(f"{len(live_ops)} change(s) applied", "indigo")
-                        + chip(f"{len(live_sample)} → {len(live_after)} rows", "gray")
-                        + chip(f"{len(live_sample.columns)} → {len(live_after.columns)} columns", "gray"),
-                        unsafe_allow_html=True)
-        else:
-            st.markdown('<div class="ps-muted">Add a change to see it here. Showing the original data.</div>', unsafe_allow_html=True)
-        show_df(live_after, height=280)
+        with st.expander(f"{change_idx + 1}. {change_step.title.replace('[Custom Tool] ', '')}", expanded=change_idx == len(steps_now) - 1):
+            st.markdown(chip(f"{before_rows} → {len(change_data)} rows", "gray")
+                        + chip(f"{before_cols} → {len(change_data.columns)} columns", "gray"), unsafe_allow_html=True)
+            show_df(change_data, height=240)
 
     # ---- Custom requests: plain-English prompts, above the suggestions ----
     with st.container(key="card_ask"):
