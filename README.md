@@ -1,38 +1,48 @@
 # Data Pipeline Assistant
 
-A local Python/Streamlit application for building and executing **ETL-only** data pipelines. It profiles CSV, Excel and Parquet inputs, previews transformations, supports feature engineering and optional relational joins, persists results to local SQLite, and exports reusable Python, notebook and SQL artifacts.
+A local Python/Streamlit application for building and executing **ETL-only** data pipelines. It profiles CSV, JSON, Excel and Parquet inputs, previews transformations, supports feature engineering and optional relational joins, persists results to local SQLite, and exports reusable Python, notebook and SQL artifacts.
 
-The initial foundation-model target is **Google Gemma 4 E2B Instruct** with one ETL LoRA adapter. The deterministic rule engine remains available when model weights or runtime dependencies are not installed. Model files are optional and are not bundled in this repository. The app currently consumes proposal-array JSON validated into `ProposalCard` objects; the corpus/trainer currently teach single typed JSON targets, so that adapter is not a drop-in replacement for the live proposal UI yet.
+The initial foundation-model target is **Google Gemma 4 E2B Instruct** with one ETL LoRA adapter. The deterministic rule engine remains available when model weights or runtime dependencies are not installed. Model files are optional and are not bundled in this repository.
 
 ## Features
 
 - Five-stage guided flow: start ETL, ingest/profile, build pipeline, run, export.
-- Upload CSV/Excel/Parquet files or explore generated healthcare, finance, sports and retail samples.
+- Upload CSV/JSON/Excel/Parquet files or explore generated healthcare, finance, sports and retail samples.
 - Cleaning, type conversion, null handling, deduplication, filters, feature engineering and multi-table joins.
 - Ten-row before/after preview, streamed execution status, local SQLite persistence.
 - Download cleaned CSV/Parquet and export plans, Python scripts, Jupyter notebooks, SQL and ZIP bundles.
 - Local inference through llama.cpp when a compatible Gemma GGUF and ETL adapter are installed; deterministic fallback otherwise.
 
-## Quick Start (Windows)
+## Quick Start
 
-1. Create/activate a Python virtual environment.
-2. Install the application dependencies:
-   ```cmd
-   python -m pip install -r requirements.txt
-   ```
-3. Launch with `start.bat`, or run:
-   ```cmd
-   python -m streamlit run app_ui.py --server.address=localhost --server.port=8501
-   ```
+Needs Python 3.10+ (no GPU, no model download, no API key). The rule-based engine works out of the box.
 
-## Local model files
+**Windows:** double-click `start.bat`. It installs the dependencies, starts the app and opens your browser.
 
-The runtime searches `models/` for:
+**macOS / Linux:** run `./start.sh`.
 
-- `gemma-4-E2B-it-Q4_K_M.gguf`
-- `gemma4-e2b-etl-lora.gguf`
+**Manually (any OS):**
+```bash
+git clone https://github.com/EZengIBM/Data-Pipeline-Assistant.git
+cd Data-Pipeline-Assistant
+python -m venv .venv
+# Windows: .venv\Scriptsctivate     macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app_ui.py
+```
+Then open http://localhost:8501. Your data stays on your computer.
 
-If either is absent or unsupported by the installed llama.cpp build, the app uses its rule-based fallback. GGUF conversion is not yet implemented by the export helper: it merges an adapter and prints suggested conversion commands only. GGUF adapter compatibility must be verified against the exact conversion/runtime versions.
+## Optional: natural-language requests with the local AI model
+
+Without model files, the "Ask for a change" box uses simple rules. With them, it understands free-form requests ("add a column for weight in pounds"). Everything runs locally through llama.cpp.
+
+Put these in `models/` (they are not stored in git because of their size):
+
+- `gemma-4-E2B-it-Q4_K_M.gguf`: Gemma 4 E2B Instruct, quantized (about 3 GB). Gemma is under Google's license; get the weights from Google and convert them as described in `CLAUDE.md`.
+- `gemma4-e2b-etl-lora.gguf`: the ETL adapter (about 47 MB), built with `training/train_lora.py`.
+- A llama.cpp `llama-server` binary in `models/llama-server/` (from the llama.cpp releases page; the build must support Gemma 4), or `pip install llama-cpp-python`.
+
+The sidebar shows which engine is active. If anything is missing, the app falls back to the rules.
 
 ## Verified synthetic corpus (optional)
 
