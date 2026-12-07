@@ -8,6 +8,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 DEFAULT_MODEL = "google/gemma-4-E2B-it"
+# Shared with llm/action_adapter.py so training and inference use the same system prompt.
+ACTION_SYSTEM_PROMPT = ("You are a safe ETL assistant. Reply with one valid JSON object whose \"kind\" is one of "
+                        "patch, derive_column, inspection, clarification or refusal. Never invent columns.")
 
 
 def load_jsonl_dataset(file_path: str) -> List[Dict[str, Any]]:
@@ -36,10 +39,12 @@ def load_jsonl_dataset(file_path: str) -> List[Dict[str, Any]]:
             for request, target in zip(reqs, targets):
                 if request.get("intent") != target.get("intent"):
                     raise ValueError(f"Request/target intent mismatch in {folder}")
+                # The intent is deliberately NOT part of the prompt: at inference time the app does not know it,
+                # so the model has to choose the action kind (patch/derive_column/inspection/clarification/refusal).
                 user_payload = {"dataset_id": schema["dataset_id"], "schema": schema["columns"],
-                                "intent": request["intent"], "request": request["request"]}
+                                "request": request["request"]}
                 records.append({"messages": [
-                    {"role": "system", "content": "You are a safe ETL assistant. Return one valid JSON object matching the requested intent. Never invent columns."},
+                    {"role": "system", "content": ACTION_SYSTEM_PROMPT},
                     {"role": "user", "content": json.dumps(user_payload, ensure_ascii=False)},
                     {"role": "assistant", "content": json.dumps(target["target"], ensure_ascii=False)},
                 ]})

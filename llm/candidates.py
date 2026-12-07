@@ -140,16 +140,6 @@ def feature_candidates(profile: DatasetProfile) -> List[ProposalCard]:
                                    OpType.ENGINEER_FEATURE,
                                    {"new_column": f"{a}_minus_{b}".lower().replace(" ", "_"),
                                     "expression_type": "difference", "source_columns": [a, b]}, rows))
-    for a in numeric:
-        if len(numeric) >= 2:
-            for b in numeric:
-                if a < b and a not in money and b not in money:
-                    cards.append(_card("features", f"Product of '{a}' and '{b}'",
-                                       f"Combined effect of '{a}' and '{b}'.",
-                                       "New product column",
-                                       OpType.ENGINEER_FEATURE,
-                                       {"new_column": f"{a}_x_{b}".lower().replace(" ", "_"),
-                                        "expression_type": "product", "source_columns": [a, b]}, rows))
     for d in dates:
         cards.append(_card("features", f"Days since '{d}'",
                            f"Age of each record measured from '{d}'.",
@@ -166,6 +156,17 @@ def feature_candidates(profile: DatasetProfile) -> List[ProposalCard]:
                                {"new_column": f"{n}_level".lower().replace(" ", "_"),
                                 "expression_type": "bucket", "source_columns": [n],
                                 "threshold": 0, "low_label": "Low", "high_label": "High"}, rows))
+    # Generic pairwise products need no knowledge of the data, so they are the weakest idea and come last
+    for a in numeric:
+        if len(numeric) >= 2:
+            for b in numeric:
+                if a < b and a not in money and b not in money:
+                    cards.append(_card("features", f"Product of '{a}' and '{b}'",
+                                       f"Combined effect of '{a}' and '{b}'.",
+                                       "New product column",
+                                       OpType.ENGINEER_FEATURE,
+                                       {"new_column": f"{a}_x_{b}".lower().replace(" ", "_"),
+                                        "expression_type": "product", "source_columns": [a, b]}, rows))
     return cards
 
 

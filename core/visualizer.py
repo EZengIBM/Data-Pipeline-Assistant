@@ -12,6 +12,8 @@ import streamlit as st
 try:
     import plotly.express as px
     import plotly.graph_objects as go
+    px.defaults.template = "plotly_white"
+    px.defaults.color_discrete_sequence = ["#6366f1", "#ec4899", "#0ea5e9", "#f59e0b", "#10b981", "#8b5cf6"]
     PLOTLY_AVAILABLE = True
 except ImportError:
     PLOTLY_AVAILABLE = False
@@ -34,13 +36,10 @@ def render_null_distribution_chart(df: pd.DataFrame):
     dirty_cols = null_df[null_df["Missing Count"] > 0]
     clean_cols_count = len(null_df) - len(dirty_cols)
 
-    col_m1, col_m2, col_m3 = st.columns(3)
-    col_m1.metric("Columns with Nulls", f"{len(dirty_cols)} / {len(df.columns)}")
-    col_m2.metric("Total Missing Cells", f"{null_counts.sum():,}")
-    col_m3.metric("Completely Clean Columns", f"{clean_cols_count}")
+    st.caption(f"{len(dirty_cols)} of {len(df.columns)} columns have missing values · {int(null_counts.sum()):,} cells · {clean_cols_count} columns fully clean")
 
     if dirty_cols.empty:
-        st.success("🎉 Excellent! Zero missing values detected across all columns.")
+        st.success("No missing values.")
         return
 
     if PLOTLY_AVAILABLE:
@@ -50,8 +49,8 @@ def render_null_distribution_chart(df: pd.DataFrame):
             y="Missing (%)",
             text="Missing Count",
             color="Missing (%)",
-            color_continuous_scale="Reds",
-            title="Missing Value Distribution by Column",
+            color_continuous_scale=["#c7d2fe", "#6366f1", "#be185d"],
+            template="plotly_white",
             labels={"Missing (%)": "Missing Rate (%)", "Column": "Column Name"},
             hover_data=["Missing Count", "Missing (%)"]
         )
@@ -85,7 +84,7 @@ def render_correlation_heatmap(df: pd.DataFrame):
             corr,
             text_auto=True,
             aspect="auto",
-            color_continuous_scale="RdBu_r",
+            color_continuous_scale=["#be185d", "#f5f3ff", "#4f46e5"],
             zmin=-1,
             zmax=1,
             title="Feature Correlation Matrix (Pearson)",
@@ -122,7 +121,7 @@ def render_distribution_insights(df: pd.DataFrame):
                         x=selected_num,
                         marginal="box",
                         title=f"Distribution & Outlier Box Plot: {selected_num}",
-                        color_discrete_sequence=["#1f77b4"],
+                        color_discrete_sequence=["#6366f1"],
                         opacity=0.85
                     )
                     fig.update_layout(height=360, margin=dict(l=20, r=20, t=40, b=20))
@@ -151,7 +150,7 @@ def render_distribution_insights(df: pd.DataFrame):
                     x=selected_cat,
                     y="Frequency",
                     color="Frequency",
-                    color_continuous_scale="Blues",
+                    color_continuous_scale=["#e0e7ff", "#4f46e5"],
                     title=f"Top {top_n} Frequencies in '{selected_cat}'"
                 )
                 fig.update_layout(height=360, margin=dict(l=20, r=20, t=40, b=20), xaxis_tickangle=-30)
@@ -166,11 +165,13 @@ def render_interactive_chart_builder(df: pd.DataFrame):
         st.info("No data available to plot.")
         return
 
-    st.markdown("### 🎨 Interactive No-Code Visual Studio")
-    st.caption("Select chart dimensions, metrics, and grouping attributes to generate real-time visual insights.")
 
     all_cols = list(df.columns)
     num_cols = list(df.select_dtypes(include=[np.number, "float", "int", "float64", "int64"]).columns)
+
+    # Start on something readable: a count per category when the data has one, rather than an ID against itself
+    categorical = [c for c in all_cols if c not in num_cols and 2 <= df[c].nunique(dropna=True) <= 20]
+    default_x = all_cols.index(categorical[0]) if categorical else 0
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
@@ -180,10 +181,10 @@ def render_interactive_chart_builder(df: pd.DataFrame):
             key="viz_studio_chart_type"
         )
     with c2:
-        x_col = st.selectbox("X-Axis (Dimension)", all_cols, index=0 if all_cols else 0, key="viz_studio_x")
+        x_col = st.selectbox("X-Axis (Dimension)", all_cols, index=default_x, key="viz_studio_x")
     with c3:
         y_options = ["None (Count)"] + num_cols if chart_type not in ["Histogram", "Pie Chart"] else ["None"]
-        y_col = st.selectbox("Y-Axis (Metric)", y_options, index=1 if len(y_options) > 1 else 0, key="viz_studio_y")
+        y_col = st.selectbox("Y-Axis (Metric)", y_options, index=0 if categorical else (1 if len(y_options) > 1 else 0), key="viz_studio_y")
     with c4:
         color_options = ["None"] + all_cols
         color_col = st.selectbox("Color / Group By", color_options, index=0, key="viz_studio_color")

@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
+from core.formula import evaluate_formula, validate_formula
 from core.schema import OpType, TransformOp
 
 NULL_SENTINEL_VALUES = {
@@ -404,7 +405,13 @@ def engineer_feature_op(
     expr_type = params.get("expression_type", "ratio")
     cols = params.get("source_columns", [])
 
-    if expr_type == "ratio" and len(cols) >= 2:
+    if expr_type == "formula":
+        # Free-form arithmetic such as "ht_m * 3.28084"; validated against an allowlisted grammar (core/formula.py)
+        expression = params.get("expression", "")
+        cols = validate_formula(expression, df_out.columns)
+        df_out[new_col] = evaluate_formula(df_out, expression)
+
+    elif expr_type == "ratio" and len(cols) >= 2:
         num_col, den_col = cols[0], cols[1]
         if num_col in df_out.columns and den_col in df_out.columns:
             s_num = _to_number(df_out[num_col]).fillna(0)
@@ -664,6 +671,9 @@ def generate_sql_for_op(table_name: str, op: TransformOp, current_columns: List[
         new_col = params.get("new_column", "new_feature")
         expr_type = params.get("expression_type", "ratio")
         cols = params.get("source_columns", [])
+        if expr_type == "formula":
+            validate_formula(params.get("expression", ""))
+            return f'SELECT *, ({params["expression"]}) AS "{new_col}" FROM {table_name}'
         if expr_type == "ratio" and len(cols) >= 2:
             return f'SELECT *, (TRY_CAST("{cols[0]}" AS DOUBLE) / NULLIF(TRY_CAST("{cols[1]}" AS DOUBLE), 0)) AS "{new_col}" FROM {table_name}'
         elif expr_type == "difference" and len(cols) >= 2:

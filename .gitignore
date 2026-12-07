@@ -18,3 +18,5 @@ training/data/test_tmp/
 
 # Secrets
 .env
+.venv-train/
+models/

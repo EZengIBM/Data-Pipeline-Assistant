@@ -1,5 +1,6 @@
 """Data Pipeline Assistant - Local On-Device Streamlit Application."""
 
+import html
 import io
 import uuid
 
@@ -21,6 +22,7 @@ from core.schema import (
     WorkflowType
 )
 from core.profiler import load_dataset_from_file, profile_dataset
+from llm.action_adapter import run_inspection
 from core.ops import apply_op, simulate_step
 from core.sample_data import get_domain_demo_data
 from core.visualizer import (
@@ -40,7 +42,7 @@ from core.code_export import (
     generate_sql_script,
     build_codebase_zip
 )
-from llm.client import LLMClient
+from llm.client import LLMClient, profile_fingerprint
 from llm.fallback_engine import FallbackEngine
 
 st.set_page_config(
@@ -50,28 +52,133 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS
+# Styling
 st.markdown("""
 <style>
-    .stDeployButton, [data-testid="stDeployButton"], [data-testid="stToolbarActions"], [data-testid="stDecoration"] { display: none !important; }
-    .main-title { font-size: 2.2rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.2rem; }
-    .subtitle { color: #94a3b8; font-size: 1.05rem; margin-bottom: 1.5rem; }
-    .workflow-card { background: rgba(248, 250, 252, 0.05); border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; min-height: 200px; }
-    .stepper-container { display: flex; justify-content: space-between; margin-bottom: 2rem; background: #f8fafc; padding: 12px 20px; border-radius: 10px; border: 1px solid #e2e8f0; }
-    .step-badge { font-weight: 600; padding: 6px 14px; border-radius: 6px; font-size: 0.9rem; }
-    .step-active { background: #3b82f6; color: white; }
-    .step-done { background: #10b981; color: white; }
-    .step-inactive { background: #e2e8f0; color: #64748b; }
-    .card-proposal { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .card-title { font-size: 1.05rem; font-weight: 600; color: #0f172a; }
-    .card-reason { color: #475569; font-size: 0.92rem; margin-top: 4px; }
-    .card-impact { color: #0284c7; font-weight: 600; font-size: 0.88rem; margin-top: 6px; }
-    .tag-cleaning { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
-    .tag-feature, .tag-featureengineering { background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
-    .tag-join { background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
-    .tag-custom { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+    :root { --ink:#1e293b; --muted:#64748b; --line:#e6e8f2; --brand:#4f46e5; --brand2:#7c3aed; --bg:#f7f8fc; }
+    html, body, .stApp, [class*="css"] { font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color: var(--ink); }
+    .stApp { background: var(--bg); }
+    [data-testid="stToolbar"], .stDeployButton, [data-testid="stDeployButton"], [data-testid="stDecoration"], #MainMenu, footer { display: none !important; }
+    header[data-testid="stHeader"] { background: transparent; }
+    .block-container { max-width: 1180px; padding-top: 1.2rem; padding-bottom: 4rem; }
+    section[data-testid="stSidebar"] { background: #ffffff; border-right: 1px solid var(--line); }
+
+    /* top bar + stepper */
+    .ps-top { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:1.6rem; }
+    .ps-brand { font-size:1.15rem; font-weight:800; letter-spacing:-.01em; background:linear-gradient(135deg,#4f46e5,#c026d3); -webkit-background-clip:text; background-clip:text; color:transparent; white-space:nowrap; }
+    .ps-stepper { display:flex; align-items:center; gap:8px; }
+    .ps-step { display:flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600; color:#94a3b8; }
+    .ps-dot { width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.78rem; background:#e8eaf4; color:#64748b; }
+    .ps-step.active { color:var(--brand); }
+    .ps-step.active .ps-dot { background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; box-shadow:0 4px 12px rgba(79,70,229,.35); }
+    .ps-step.done { color:#059669; }
+    .ps-step.done .ps-dot { background:#10b981; color:#fff; }
+    .ps-bar { width:34px; height:3px; border-radius:2px; background:#e3e6f3; }
+    .ps-bar.done { background:#10b981; }
+
+    /* typography */
+    .ps-title { font-size:1.75rem; font-weight:800; letter-spacing:-.02em; margin:.1rem 0 .15rem; }
+    .ps-sub { color:var(--muted); font-size:.98rem; margin-bottom:1.1rem; }
+    .ps-h { font-size:1.05rem; font-weight:700; margin:.2rem 0 .6rem; }
+    .ps-muted { color:var(--muted); font-size:.85rem; }
+
+    /* hero */
+    .ps-hero { text-align:center; padding:2rem 0 1.8rem; }
+    .ps-hero h1 { font-size:4.6rem; font-weight:850; letter-spacing:-.035em; line-height:1.1; margin:0 0 .8rem; background:linear-gradient(135deg,#1e1b4b 0%,#4f46e5 50%,#c026d3 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .ps-hero p { color:var(--muted); font-size:1.6rem; line-height:1.45; max-width:760px; margin:0 auto 2rem; }
+    .ps-feature { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 18px; text-align:center; box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(79,70,229,.06); height:100%; }
+    .ps-feature .ico { font-size:2.4rem; margin-bottom:6px; }
+    .ps-feature b { display:block; font-size:1.3rem; margin-bottom:2px; }
+    .ps-feature span { color:var(--muted); font-size:1.05rem; }
+
+    /* cards */
+    [class*="st-key-card"] { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.05rem 1.2rem; box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.04); margin-bottom:.7rem; }
+    .ps-card-title { font-size:.98rem; font-weight:700; margin-bottom:.5rem; }
+    .ps-rec-title { font-size:1rem; font-weight:650; margin:.45rem 0 .15rem; line-height:1.3; min-height:2.6em; }
+    .ps-rec-sub { color:var(--muted); font-size:.86rem; line-height:1.4; min-height:2.8em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .ps-rec-impact { color:#4f46e5; font-size:.8rem; font-weight:600; margin:.4rem 0 .5rem; min-height:1.2em; }
+
+    /* chips */
+    .ps-chip { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 10px; border-radius:999px; letter-spacing:.02em; margin-right:6px; }
+    .ps-sky { background:#e0f2fe; color:#0369a1; } .ps-amber { background:#fef3c7; color:#b45309; }
+    .ps-violet { background:#ede9fe; color:#6d28d9; } .ps-pink { background:#fce7f3; color:#be185d; }
+    .ps-green { background:#d1fae5; color:#047857; } .ps-gray { background:#eceff6; color:#475569; }
+    .ps-red { background:#fee2e2; color:#b91c1c; } .ps-indigo { background:#e0e7ff; color:#4338ca; }
+
+    /* stat tiles */
+    .ps-kpi { min-height:100px; background:#fff; border:1px solid var(--line); border-left:4px solid var(--tone,#4f46e5); border-radius:14px; padding:14px 18px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+    .ps-kpi .v { font-size:1.7rem; font-weight:800; letter-spacing:-.02em; line-height:1.15; }
+    .ps-kpi .l { color:var(--muted); font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+    .ps-kpi .s { color:var(--muted); font-size:.78rem; margin-top:2px; }
+
+    .ps-compact .ps-rec-title, .ps-compact .ps-rec-sub, .ps-compact .ps-rec-impact { min-height:0; }
+    [class*="st-key-card_upload"], [class*="st-key-card_sample"] { min-height:172px; }
+    [class*="st-key-card_step"] .stButton > button, [class*="st-key-card_step"] [data-testid="stPopover"] button { padding:.3rem .1rem; min-height:2.1rem; }
+
+    /* callouts and rows */
+    .ps-callout { border-radius:12px; padding:10px 14px; font-size:.92rem; margin:.4rem 0 .6rem; border:1px solid transparent; }
+    .ps-callout.info { background:#eef2ff; border-color:#c7d2fe; color:#3730a3; }
+    .ps-callout.warn { background:#fffbeb; border-color:#fde68a; color:#92400e; }
+    .ps-callout.stop { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+    .ps-callout.ok { background:#ecfdf5; border-color:#a7f3d0; color:#065f46; }
+    .ps-empty { border:2px dashed #d5d9ee; border-radius:14px; padding:22px; text-align:center; color:var(--muted); font-size:.92rem; }
+    .ps-steprow { display:flex; align-items:center; gap:10px; }
+    .ps-num { flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:#eef2ff; color:#4338ca; font-weight:800; font-size:.78rem; display:inline-flex; align-items:center; justify-content:center; }
+    .ps-steptitle { font-weight:600; font-size:.92rem; line-height:1.3; }
+    .ps-run { display:flex; align-items:center; gap:10px; padding:8px 4px; font-size:.95rem; }
+
+    /* widgets */
+    .stButton > button, .stDownloadButton > button { border-radius:10px; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); padding:.45rem 1rem; transition:all .15s ease; }
+    .stButton > button:hover, .stDownloadButton > button:hover { border-color:var(--brand); color:var(--brand); transform:translateY(-1px); box-shadow:0 4px 12px rgba(79,70,229,.15); }
+    .stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"],
+    [data-testid="stBaseButton-primary"] { background:linear-gradient(135deg,#4f46e5,#7c3aed) !important; color:#fff !important; border:none !important; }
+    .stButton > button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover { box-shadow:0 6px 18px rgba(79,70,229,.4); color:#fff !important; }
+    .stButton > button:disabled { opacity:.45; transform:none; box-shadow:none; }
+    [data-testid="stFileUploaderDropzone"] { border:2px dashed #c7cdea; border-radius:14px; background:#fafaff; }
+    button[data-baseweb="tab"] { font-weight:600; }
+    div[data-baseweb="tab-highlight"] { background:var(--brand); height:3px; border-radius:3px; }
+    [data-testid="stExpander"] { border:1px solid var(--line); border-radius:14px; background:#fff; }
+    [data-testid="stDataFrame"] { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    textarea, [data-baseweb="select"] > div { border-radius:12px !important; }
+    [data-testid="stProgress"] > div > div > div { background:linear-gradient(90deg,#4f46e5,#c026d3); }
 </style>
 """, unsafe_allow_html=True)
+
+
+def reset_dataset_state():
+    """Forget everything tied to the previously loaded primary dataset (plan, requests, shown recommendations)."""
+    st.session_state.pipeline_steps = []
+    st.session_state.custom_requests = []
+    st.session_state.rec_shown = None
+    st.session_state.rec_round = 0
+    st.session_state.rec_data_sig = None
+    st.session_state.active_preview = None
+    st.session_state.editing_request_id = None
+
+
+def resolve_custom_request(prompt: str):
+    """Turn a natural-language request into (cards, notice).
+
+    With a model loaded, the fine-tuned model picks one action first. Patch / derive_column become cards;
+    clarification, refusal and inspection become a notice the UI shows instead. With no model, or when the model's
+    answer fails validation, the rule-based engine handles the request exactly as before."""
+    client = st.session_state.llm_client
+    action = client.generate_action(st.session_state.raw_df, prompt)
+    if action is not None:
+        if action.kind in ("patch", "derive_column"):
+            return action.cards, None
+        if action.kind in ("clarification", "refusal", "inspection"):
+            return [], {"kind": action.kind, "text": action.message, "query": action.inspection}
+        fallback_note = {"kind": "fallback", "text": action.message, "query": None}
+    else:
+        fallback_note = None
+    cards = client.generate_custom_tool_proposals(
+        profile=st.session_state.profile,
+        user_prompt=prompt,
+        workflow=st.session_state.workflow,
+        secondary_tables=st.session_state.secondary_profiles
+    )
+    return cards, fallback_note
 
 
 def init_session_state():
@@ -169,218 +276,414 @@ def scroll_to_top(stage: int):
 # Demo datasets loaded dynamically from core.sample_data
 
 
-# Navigation Header & Stepper
-st.markdown('<div class="main-title">⚡ On-Device Data Pipeline Assistant</div>', unsafe_allow_html=True)
-st.markdown('<div class="subtitle">ETL data pipeline builder with Feature Engineering & Multi-Table Joins, designed for Gemma 4 E2B LoRA.</div>', unsafe_allow_html=True)
+# ==========================================
+# Small UI helpers
+# ==========================================
+def esc(value) -> str:
+    """HTML-escape text once (some card text is already escaped by the action adapter)."""
+    return html.escape(html.unescape(str(value)))
 
-stages = [
-    (1, "1. Start"),
-    (2, "2. Upload & Profile"),
-    (3, "3. Build Pipeline"),
-    (4, "4. Run Pipeline"),
-    (5, "5. Done & Export")
-]
-stepper_html = '<div class="stepper-container">'
-for s_num, s_name in stages:
-    if st.session_state.stage == s_num:
-        badge_class = "step-active"
-    elif st.session_state.stage > s_num:
-        badge_class = "step-done"
-    else:
-        badge_class = "step-inactive"
-    stepper_html += f'<span class="step-badge {badge_class}">{s_name}</span>'
-stepper_html += '</div>'
-st.markdown(stepper_html, unsafe_allow_html=True)
+
+def chip(text: str, tone: str = "gray") -> str:
+    return f'<span class="ps-chip ps-{tone}">{esc(text)}</span>'
+
+
+def page_title(title: str, sub: str = ""):
+    st.markdown(f'<div class="ps-title">{esc(title)}</div>' + (f'<div class="ps-sub">{esc(sub)}</div>' if sub else ""),
+                unsafe_allow_html=True)
+
+
+def callout(text: str, tone: str = "info"):
+    st.markdown(f'<div class="ps-callout {tone}">{esc(text)}</div>', unsafe_allow_html=True)
+
+
+def kpi_row(items):
+    """items: (label, value, color, sub). One stat tile per column."""
+    for col, (label, value, color, sub) in zip(st.columns(len(items)), items):
+        col.markdown(
+            f'<div class="ps-kpi" style="--tone:{color}"><div class="l">{esc(label)}</div>'
+            f'<div class="v">{esc(value)}</div>' + (f'<div class="s">{esc(sub)}</div>' if sub else "") + '</div>',
+            unsafe_allow_html=True)
+
+
+def show_df(df, height=None, **kwargs):
+    """st.dataframe at full width, across Streamlit versions."""
+    if height is not None:
+        kwargs["height"] = height
+    try:
+        st.dataframe(df, width="stretch", **kwargs)
+    except TypeError:
+        st.dataframe(df, use_container_width=True, **kwargs)
+
+
+def rec_html(tag: str, tone: str, title: str, sub: str = "", impact: str = "", compact: bool = False) -> str:
+    return (f'<div class="{"ps-compact" if compact else ""}">{chip(tag, tone)}<div class="ps-rec-title">{esc(title)}</div>'
+            + (f'<div class="ps-rec-sub">{esc(sub)}</div>' if sub else "")
+            + (f'<div class="ps-rec-impact">{esc(impact)}</div>' if impact else "") + '</div>')
+
+
+ISSUE_WORDS = {
+    "unnormalized_name": "messy name", "sentinel_null_values": "placeholders", "numeric_as_text": "numbers as text",
+    "date_as_text": "dates as text", "contains_nulls": "missing values", "inconsistent_casing": "mixed casing",
+    "leading_trailing_whitespace": "extra spaces",
+}
+
+
+def issue_summary(prof: DatasetProfile):
+    """Short chips for what is wrong with a dataset: (label, count)."""
+    counts = {}
+    for col in prof.columns:
+        for tag in col.issues:
+            if tag in ISSUE_WORDS:
+                counts[ISSUE_WORDS[tag]] = counts.get(ISSUE_WORDS[tag], 0) + 1
+    if prof.duplicate_rows:
+        counts["duplicate rows"] = prof.duplicate_rows
+    return sorted(counts.items(), key=lambda kv: -kv[1])
+
+
+def full_reset():
+    reset_dataset_state()
+    st.session_state.stage = 1
+    st.session_state.raw_df = None
+    st.session_state.current_df = None
+    st.session_state.profile = None
+    st.session_state.secondary_dfs = {}
+    st.session_state.secondary_profiles = {}
+    st.session_state.run_logs = []
+    st.session_state.execution_succeeded = False
+    st.session_state.primary_upload_name = None
+    st.session_state.data_label = None
+
+
+# ==========================================
+# Top bar, stepper and sidebar
+# ==========================================
+STEPS = [(1, "Start"), (2, "Data"), (3, "Build"), (4, "Run"), (5, "Export")]
+current_stage = st.session_state.stage
+stepper = []
+for i, (num, name) in enumerate(STEPS):
+    state = "done" if current_stage > num else "active" if current_stage == num else "todo"
+    stepper.append(f'<div class="ps-step {state}"><span class="ps-dot">{"✓" if state == "done" else num}</span><span>{name}</span></div>')
+    if i < len(STEPS) - 1:
+        stepper.append(f'<div class="ps-bar {"done" if current_stage > num else ""}"></div>')
+st.markdown(f'<div class="ps-top"><div class="ps-brand">⚡ Pipeline Assistant</div>'
+            f'<div class="ps-stepper">{"".join(stepper)}</div></div>', unsafe_allow_html=True)
 
 # Auto-scroll to top when transitioning to a new stage/step of the pipeline
 if st.session_state.get("last_viewed_stage") != st.session_state.stage:
     st.session_state.last_viewed_stage = st.session_state.stage
     scroll_to_top(st.session_state.stage)
 
-# Sidebar
 with st.sidebar:
-    st.header("⚙️ Local System & Model")
-    st.info("**Pipeline Mode:** ETL (in-memory transformations)")
-    st.caption(f"🔒 **Security:** Local inference; SQLite persistence. Backend: {st.session_state.llm_client.backend_status}")
-
-    st.markdown("---")
-    st.subheader("Navigation")
-    col_nav1, col_nav2 = st.columns(2)
-    with col_nav1:
-        if st.button("⏪ Previous Stage", disabled=st.session_state.stage <= 1):
-            st.session_state.stage -= 1
+    ai_on = st.session_state.llm_client.model is not None
+    st.markdown(chip("● AI model on" if ai_on else "● Rules only", "green" if ai_on else "gray"), unsafe_allow_html=True)
+    with st.expander("Model details"):
+        st.caption(st.session_state.llm_client.backend_status)
+    if st.session_state.stage > 1:
+        # Leaving the run/export pages goes back to the builder (stage 4 would just run the pipeline again)
+        if st.button("← Back", key="btn_back", use_container_width=True):
+            st.session_state.stage = 3 if st.session_state.stage >= 4 else st.session_state.stage - 1
             st.rerun()
-    with col_nav2:
-        if st.button("Next Stage ⏩", disabled=st.session_state.stage >= 5 or (st.session_state.stage == 2 and st.session_state.raw_df is None)):
-            st.session_state.stage += 1
-            st.rerun()
-
-    if st.button("🔄 Reset Project"):
-        st.session_state.stage = 1
-        st.session_state.raw_df = None
-        st.session_state.current_df = None
-        st.session_state.profile = None
-        st.session_state.secondary_dfs = {}
-        st.session_state.secondary_profiles = {}
-        st.session_state.pipeline_steps = []
-        st.session_state.run_logs = []
-        st.session_state.execution_succeeded = False
+    if st.button("Start over", key="btn_reset", use_container_width=True):
+        full_reset()
         st.rerun()
 
 
 # ==========================================
-# STAGE 1: ETL PROJECT START
+# STAGE 1: START
 # ==========================================
 if st.session_state.stage == 1:
-    st.header("Stage 1: Start an ETL Pipeline")
-    st.write("Transform data in memory with Pandas, then persist or export the cleaned result.")
+    st.markdown('<div style="height:9vh"></div>', unsafe_allow_html=True)  # vertically centre the landing content
     st.markdown("""
-    <div class="workflow-card">
-        <ul style="margin: 0; padding-left: 20px;">
-            <li style="margin-bottom: 8px;"><strong>How it works:</strong> Profile flat files, apply previewable Python/Pandas transformations, then persist results locally.</li>
-            <li style="margin-bottom: 8px;"><strong>Capabilities:</strong> Cleaning, safe feature engineering, and optional multi-table joins.</li>
-            <li><strong>Model:</strong> Gemma 4 E2B Instruct with an ETL LoRA when trained weights are installed; deterministic rules remain available as fallback.</li>
-        </ul>
+    <div class="ps-hero">
+        <h1>Clean your data<br>by describing it</h1>
+        <p>Upload a file, say what you want, export the code. Everything runs on your computer.</p>
     </div>
     """, unsafe_allow_html=True)
-    if st.button("Start ETL Pipeline", type="primary", use_container_width=True, key="btn_start_etl"):
-        st.session_state.workflow = WorkflowType.ETL
-        st.session_state.stage = 2
-        st.rerun()
+    _, mid, _ = st.columns([2, 1.3, 2])
+    with mid:
+        if st.button("Get started →", type="primary", use_container_width=True, key="btn_start_etl"):
+            st.session_state.workflow = WorkflowType.ETL
+            st.session_state.stage = 2
+            st.rerun()
+    st.write("")
+    for col, (ico, name, text) in zip(st.columns(4), [
+        ("🧹", "Clean", "Spaces, duplicates, formats"),
+        ("✨", "Create", "New columns from a sentence"),
+        ("🔗", "Join", "Combine your tables"),
+        ("📦", "Export", "Python, SQL, notebook"),
+    ]):
+        col.markdown(f'<div class="ps-feature"><div class="ico">{ico}</div><b>{name}</b><span>{text}</span></div>',
+                     unsafe_allow_html=True)
 
 
 # ==========================================
-# STAGE 2: UPLOAD & PROFILE
+# STAGE 2: DATA
 # ==========================================
 elif st.session_state.stage == 2:
-    st.header("Stage 2: Ingest & Profile Datasets")
-    st.write("Upload primary and secondary datasets, or load curated domain demo data.")
+    page_title("Bring your data", "CSV, JSON, Excel or Parquet")
 
-    col_up1, col_up2 = st.columns([3, 2])
-    with col_up1:
-        st.subheader("📁 Primary Dataset")
-        uploaded_file = st.file_uploader("Upload Primary CSV/Excel/Parquet", type=["csv", "xlsx", "xls", "parquet"], key="primary_up")
-        if uploaded_file is not None:
-            # Rerun-safe: reset join tables only when a different primary file is uploaded, not on every rerun
-            if st.session_state.get("primary_upload_name") != uploaded_file.name:
-                df = load_dataset_from_file(uploaded_file, uploaded_file.name)
-                st.session_state.raw_df = df
-                st.session_state.current_df = df.copy()
-                st.session_state.profile = profile_dataset(df)
-                st.session_state.secondary_dfs = {}
-                st.session_state.secondary_profiles = {}
-                st.session_state.primary_upload_name = uploaded_file.name
-            st.success(f"Uploaded primary table `{uploaded_file.name}` ({len(st.session_state.raw_df)} rows).")
+    col_up, col_sample = st.columns([3, 2], gap="large")
+    with col_up:
+        with st.container(key="card_upload"):
+            st.markdown('<div class="ps-card-title">Upload a file</div>', unsafe_allow_html=True)
+            uploaded_file = st.file_uploader("Dataset file", type=["csv", "json", "jsonl", "xlsx", "xls", "parquet"],
+                                             key="primary_up", label_visibility="collapsed")
+            if uploaded_file is not None:
+                # Rerun-safe: reset join tables only when a different primary file is uploaded, not on every rerun
+                if st.session_state.get("primary_upload_name") != uploaded_file.name:
+                    df = load_dataset_from_file(uploaded_file, uploaded_file.name)
+                    st.session_state.raw_df = df
+                    st.session_state.current_df = df.copy()
+                    st.session_state.profile = profile_dataset(df)
+                    st.session_state.secondary_dfs = {}
+                    st.session_state.secondary_profiles = {}
+                    st.session_state.primary_upload_name = uploaded_file.name
+                    st.session_state.data_label = uploaded_file.name
+                    reset_dataset_state()
+    with col_sample:
+        with st.container(key="card_sample"):
+            st.markdown('<div class="ps-card-title">No file? Try a sample</div>', unsafe_allow_html=True)
+            domain_choice = st.selectbox("Sample dataset", ["Healthcare", "Finance & Banking", "Sports Analytics", "E-Commerce & Retail"],
+                                         key="sample_domain", label_visibility="collapsed")
+            if st.button("Load sample", key="btn_load_sample", use_container_width=True):
+                p_df, s_dict = get_domain_demo_data(domain_choice, n_rows=520)
+                st.session_state.raw_df = p_df
+                st.session_state.current_df = p_df.copy()
+                st.session_state.profile = profile_dataset(p_df)
+                st.session_state.secondary_dfs = s_dict
+                st.session_state.secondary_profiles = {k: profile_dataset(v) for k, v in s_dict.items()}
+                st.session_state.primary_upload_name = None
+                st.session_state.data_label = f"{domain_choice} sample"
+                reset_dataset_state()
+                st.toast(f"{domain_choice} sample loaded", icon="✅")
 
-        st.subheader("🔗 Secondary Table (Optional - for Joins)")
-        sec_file = st.file_uploader("Upload Secondary Table to Join", type=["csv", "xlsx", "xls", "parquet"], key="sec_up")
+    with st.expander("＋ Join another table (optional)"):
+        sec_file = st.file_uploader("Second table", type=["csv", "json", "jsonl", "xlsx", "xls", "parquet"],
+                                    key="sec_up", label_visibility="collapsed")
         if sec_file is not None:
             s_df = load_dataset_from_file(sec_file, sec_file.name)
             t_name = os.path.splitext(sec_file.name)[0]
             st.session_state.secondary_dfs[t_name] = s_df
             st.session_state.secondary_profiles[t_name] = profile_dataset(s_df)
-            st.success(f"Loaded secondary table `{t_name}` ({len(s_df)} rows).")
-
-    st.markdown("---")
-    st.subheader("🎯 Playground: Sample Domain Datasets")
-    st.caption("Optional. Load a sample dataset to explore what the app does. Your own uploads above are the main path.")
-    domain_choice = st.selectbox("Select Industry Domain", ["Healthcare", "Finance & Banking", "Sports Analytics", "E-Commerce & Retail"])
-    if st.button(f"Load {domain_choice} Sample Data (500+ Rows)", type="secondary"):
-        p_df, s_dict = get_domain_demo_data(domain_choice, n_rows=520)
-        st.session_state.raw_df = p_df
-        st.session_state.current_df = p_df.copy()
-        st.session_state.profile = profile_dataset(p_df)
-        st.session_state.secondary_dfs = s_dict
-        st.session_state.secondary_profiles = {k: profile_dataset(v) for k, v in s_dict.items()}
-        st.session_state.primary_upload_name = None
-        st.success(f"Loaded {domain_choice} sample primary dataset ({len(p_df)} rows) and relational secondary tables!")
+            st.toast(f"Table {t_name} added", icon="🔗")
 
     if st.session_state.raw_df is not None:
         prof: DatasetProfile = st.session_state.profile
-        st.markdown("---")
-        st.subheader("📊 Primary Dataset Quality Summary")
-
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Total Rows", prof.row_count)
-        m2.metric("Total Columns", prof.column_count)
-        m3.metric("Duplicate Rows", prof.duplicate_rows)
-        m4.metric("Null / Sentinel Cells", prof.total_null_cells)
-
-        if prof.summary_issues:
-            st.warning("⚠️ **Detected Data Issues:**\n" + "\n".join([f"- {issue}" for issue in prof.summary_issues]))
-
-        tab_p_table, tab_p_viz = st.tabs([
-            "📋 Data Table & Quality Audit",
-            "🧩 Missing Values & Quality Matrix"
+        raw = st.session_state.raw_df
+        label = st.session_state.get("data_label") or "your data"
+        st.write("")
+        st.markdown(chip("✓ Loaded", "green") + f"<b>{esc(label)}</b>"
+                    + "".join(chip(f"+ {name}", "violet") for name in st.session_state.secondary_dfs), unsafe_allow_html=True)
+        st.write("")
+        kpi_row([
+            ("Rows", f"{prof.row_count:,}", "#4f46e5", ""),
+            ("Columns", f"{prof.column_count}", "#0ea5e9", ""),
+            ("Duplicates", f"{prof.duplicate_rows:,}", "#f59e0b" if prof.duplicate_rows else "#10b981", ""),
+            ("Missing cells", f"{prof.total_null_cells:,}", "#ec4899" if prof.total_null_cells else "#10b981", ""),
         ])
+        issues = issue_summary(prof)
+        st.markdown(
+            '<div style="margin:.9rem 0 .4rem">' + ("".join(chip(f"{count} · {name}", "amber") for name, count in issues)
+                                                   if issues else chip("✓ Looks clean", "green")) + '</div>',
+            unsafe_allow_html=True)
 
-        with tab_p_table:
-            with st.expander(f"🔍 Primary Dataset Preview ({len(st.session_state.raw_df)} Rows, {len(st.session_state.raw_df.columns)} Columns — Scrollable)", expanded=True):
-                st.caption("Showing top rows below. Scroll vertically to explore all rows, or horizontally to inspect all columns.")
-                st.dataframe(st.session_state.raw_df, use_container_width=True, height=450)
-
-            with st.expander("📋 Detailed Column Quality & Null Breakdown", expanded=False):
-                col_quality_data = []
-                for col_p in prof.columns:
-                    col_quality_data.append({
-                        "Column Name": col_p.name,
-                        "Data Type": col_p.dtype,
-                        "Null Count": col_p.null_count,
-                        "Null Pct (%)": f"{col_p.null_pct:.1f}%",
-                        "Sentinel Nulls ('N/A', '-')": col_p.blank_count,
-                        "Unique Values": col_p.unique_count,
-                        "Detected Issues": ", ".join(col_p.issues) if col_p.issues else "Clean"
-                    })
-                st.dataframe(pd.DataFrame(col_quality_data), use_container_width=True, height=300)
-
-        with tab_p_viz:
-            render_null_distribution_chart(st.session_state.raw_df)
+        tab_preview, tab_cols, tab_missing = st.tabs(["Preview", "Columns", "Missing"])
+        with tab_preview:
+            show_df(raw, height=380)
+        with tab_cols:
+            show_df(pd.DataFrame([{
+                "Column": c.name, "Type": c.dtype, "Missing": float(c.null_pct), "Unique": c.unique_count,
+                "Issues": " · ".join(ISSUE_WORDS.get(t, t) for t in c.issues) or "clean",
+            } for c in prof.columns]), height=340, hide_index=True, column_config={
+                "Missing": st.column_config.ProgressColumn("Missing", min_value=0, max_value=100, format="%.0f%%")})
+        with tab_missing:
+            render_null_distribution_chart(raw)
 
         if st.session_state.secondary_dfs:
-            st.subheader(f"🔗 Relational Tables Available for Joining ({len(st.session_state.secondary_dfs)} Tables)")
-            for s_name, s_table in st.session_state.secondary_dfs.items():
-                with st.expander(f"📁 Table: '{s_name}' ({len(s_table)} rows, {len(s_table.columns)} cols — Scrollable)", expanded=False):
-                    st.dataframe(s_table, use_container_width=True, height=320)
+            with st.expander(f"🔗 Tables to join · {len(st.session_state.secondary_dfs)}"):
+                for tab, (s_name, s_table) in zip(st.tabs(list(st.session_state.secondary_dfs)),
+                                                  st.session_state.secondary_dfs.items()):
+                    with tab:
+                        st.caption(f"{len(s_table):,} rows · {len(s_table.columns)} columns")
+                        show_df(s_table, height=260)
 
-        if st.button("Proceed to Build Pipeline ⏩", type="primary"):
-            st.session_state.stage = 3
-            st.rerun()
+        st.write("")
+        _, right = st.columns([4, 1])
+        with right:
+            if st.button("Continue →", type="primary", use_container_width=True, key="btn_continue_data"):
+                st.session_state.stage = 3
+                st.rerun()
 
 
 # ==========================================
-# STAGE 3: BUILD PIPELINE (PROPOSE, CHOOSE, DIRECT)
+# STAGE 3: BUILD
 # ==========================================
 elif st.session_state.stage == 3:
-    st.header("Stage 3: Build & Refine Pipeline")
-
     if st.session_state.raw_df is None:
-        st.warning("Please upload a dataset first.")
-        if st.button("Go to Stage 2"):
+        page_title("Build your pipeline")
+        callout("Load some data first.", "warn")
+        if st.button("← Back to data", key="btn_to_data"):
             st.session_state.stage = 2
             st.rerun()
         st.stop()
 
-    # User Directive at Top
-    st.subheader("💡 LLM Recommendations: Clean, Features & Join")
-    st.caption(f"Local ETL assistant ({st.session_state.llm_client.backend_status}). Each section offers tailored transformation options.")
+    page_title("Build your pipeline")
 
-    user_directive = st.text_input(
-        "🎯 Custom Directive / Direct Request (Optional):",
-        placeholder="e.g. 'Calculate DTI ratio', 'Join with lab_results', 'Standardize and drop nulls'"
-    )
+    # Live preview: only the changes the user has accepted into the plan, applied in order
+    live_ops = [step.op for step in st.session_state.pipeline_steps]
+    st.markdown('<div class="ps-h">🔬 Live preview</div>', unsafe_allow_html=True)
+    live_sample = st.session_state.raw_df.head(min(len(st.session_state.raw_df), 20)).copy()
+    live_after, live_error = live_sample, None
+    for live_op in live_ops:
+        try:
+            live_after, _ = apply_op(live_after, live_op, st.session_state.secondary_dfs)
+        except Exception as live_exc:
+            live_error = f"'{live_op.op_type.value}' could not be applied: {live_exc}"
+            break
+    if live_error:
+        callout(live_error, "warn")
+    else:
+        if live_ops:
+            st.markdown(chip(f"{len(live_ops)} change(s) applied", "indigo")
+                        + chip(f"{len(live_sample)} → {len(live_after)} rows", "gray")
+                        + chip(f"{len(live_sample.columns)} → {len(live_after.columns)} columns", "gray"),
+                        unsafe_allow_html=True)
+        else:
+            st.markdown('<div class="ps-muted">Add a change to see it here. Showing the original data.</div>', unsafe_allow_html=True)
+        show_df(live_after, height=280)
 
+    # ---- Custom requests: plain-English prompts, above the suggestions ----
+    with st.container(key="card_ask"):
+        st.markdown('<div class="ps-card-title">✍️ Ask for a change</div>', unsafe_allow_html=True)
+        prompt_key = f"ai_custom_prompt_area_{st.session_state.custom_prompt_counter}"
+        custom_prompt_input = st.text_area(
+            "Your request", key=prompt_key, height=84, label_visibility="collapsed",
+            placeholder="e.g. remove extra spaces from names, or add a column for price × quantity")
+        if st.button("Add request", type="primary", key="btn_gen_custom_tool"):
+            if not custom_prompt_input.strip():
+                st.toast("Type a request first", icon="✍️")
+            else:
+                with st.spinner("Thinking…"):
+                    synthesized_cards, notice = resolve_custom_request(custom_prompt_input)
+                st.session_state.custom_requests.append({
+                    "id": f"req_{uuid.uuid4().hex[:6]}",
+                    "prompt": custom_prompt_input,
+                    "cards": synthesized_cards,
+                    "notice": notice
+                })
+                # Advancing the counter gives the text area a new key, which clears it for the next request
+                st.session_state.custom_prompt_counter += 1
+                st.rerun()
+
+    for req in list(st.session_state.custom_requests):
+        is_editing = st.session_state.editing_request_id == req["id"]
+        with st.container(key=f"card_req_{req['id']}"):
+            if is_editing:
+                edited_prompt = st.text_area("Edit request", value=req["prompt"], key=f"edit_area_{req['id']}",
+                                             height=84, label_visibility="collapsed")
+                col_e1, col_e2, _ = st.columns([1, 1, 3])
+                with col_e1:
+                    if st.button("Save", key=f"btn_save_{req['id']}", type="primary", use_container_width=True):
+                        if not edited_prompt.strip():
+                            st.toast("Type a request first", icon="✍️")
+                        else:
+                            with st.spinner("Thinking…"):
+                                new_cards, new_notice = resolve_custom_request(edited_prompt)
+                            # Replace the request in place so its position in the list is kept
+                            for r in st.session_state.custom_requests:
+                                if r["id"] == req["id"]:
+                                    r["prompt"] = edited_prompt
+                                    r["cards"] = new_cards
+                                    r["notice"] = new_notice
+                            st.session_state.editing_request_id = None
+                            # Any open preview of this request is now stale
+                            if st.session_state.active_preview and st.session_state.active_preview.get("id") == f"custom_{req['id']}":
+                                st.session_state.active_preview = None
+                            st.rerun()
+                with col_e2:
+                    if st.button("Cancel", key=f"btn_cancel_{req['id']}", use_container_width=True):
+                        st.session_state.editing_request_id = None
+                        st.rerun()
+                continue
+
+            st.markdown(f'{chip("Request", "pink")}<b>{esc(req["prompt"])}</b>', unsafe_allow_html=True)
+            notice = req.get("notice")
+            if notice:
+                if notice["kind"] == "clarification":
+                    callout(f"{notice['text']} Tap Edit to add the detail.", "info")
+                elif notice["kind"] == "refusal":
+                    callout(notice["text"], "stop")
+                elif notice["kind"] == "fallback":
+                    callout("The AI couldn't make this a safe change, so these are rule-based guesses. "
+                            "Check them, or Edit to rephrase.", "warn")
+                elif notice["kind"] == "inspection":
+                    show_df(run_inspection(st.session_state.raw_df, notice["query"]), height=240)
+            for card_item in req["cards"]:
+                st.markdown(rec_html("Custom", "pink", card_item.title, card_item.reason, card_item.measured_impact, compact=True),
+                            unsafe_allow_html=True)
+
+            preview_id = f"custom_{req['id']}"
+            is_c_active = (st.session_state.active_preview is not None
+                           and st.session_state.active_preview.get("id") == preview_id)
+            has_cards = bool(req["cards"])
+            action_cols = st.columns(4)
+            b_add, b_prev, b_edit, b_del = action_cols if has_cards else (None, None, action_cols[0], action_cols[1])
+            if has_cards:
+                with b_add:
+                    if st.button("＋ Add to plan", key=f"btn_accept_{req['id']}", type="primary", use_container_width=True):
+                        for card_item in req["cards"]:
+                            st.session_state.pipeline_steps.append(PipelineStep(
+                                id=f"step_{len(st.session_state.pipeline_steps)+1}",
+                                title=f"[Custom Tool] {card_item.title}",
+                                reason=card_item.reason,
+                                is_custom=True,
+                                custom_prompt=req["prompt"],
+                                op=card_item.op
+                            ))
+                        st.session_state.custom_requests = [r for r in st.session_state.custom_requests if r["id"] != req["id"]]
+                        if is_c_active:
+                            st.session_state.active_preview = None
+                        st.rerun()
+                with b_prev:
+                    if st.button("Hide preview" if is_c_active else "Preview", key=f"btn_prev_{req['id']}", use_container_width=True):
+                        if is_c_active:
+                            st.session_state.active_preview = None
+                        else:
+                            # Preview every step of the request, applied in order
+                            st.session_state.active_preview = {
+                                "id": preview_id,
+                                "title": f"{req['prompt'][:60]}",
+                                "reason": f"{len(req['cards'])} step(s): " + "; ".join(c.title for c in req["cards"]),
+                                "op": req["cards"][0].op,
+                                "ops": [c.op for c in req["cards"]]
+                            }
+                        st.rerun()
+            with b_edit:
+                if st.button("Edit", key=f"btn_edit_{req['id']}", use_container_width=True):
+                    st.session_state.editing_request_id = req["id"]
+                    st.rerun()
+            with b_del:
+                if st.button("Remove", key=f"btn_remove_{req['id']}", use_container_width=True):
+                    st.session_state.custom_requests = [r for r in st.session_state.custom_requests if r["id"] != req["id"]]
+                    if is_c_active:
+                        st.session_state.active_preview = None
+                    st.rerun()
+
+    # ---- Suggestions ----
     # Full candidate pool per section; each refresh moves to the next window of it so the set keeps changing
     REC_WINDOW = 4
-    pool_key = user_directive
-    if st.session_state.rec_shown is None or st.session_state.get("rec_pool_key") != pool_key:
-        st.session_state.rec_pool_key = pool_key
-        st.session_state.rec_round = 0
+    data_sig = profile_fingerprint(st.session_state.profile, st.session_state.secondary_profiles)
+    if st.session_state.get("rec_data_sig") != data_sig:
+        # The data changed since the recommendations were last shown: never carry them over
+        st.session_state.rec_data_sig = data_sig
         st.session_state.rec_shown = None
+        st.session_state.rec_round = 0
     pool_args = dict(
         profile=st.session_state.profile,
         workflow=st.session_state.workflow,
         applied_steps=st.session_state.pipeline_steps,
-        user_instruction=user_directive,
+        user_instruction="",
         secondary_tables=st.session_state.secondary_profiles,
     )
     st.session_state.llm_pool_key = st.session_state.llm_client.start_model_pool(**pool_args)
@@ -390,16 +693,16 @@ elif st.session_state.stage == 3:
     def show_pool_progress():
         status = st.session_state.llm_client.get_pool_status(st.session_state.llm_pool_key)
         if status["state"] == "running":
-            st.caption(f"Model is building recommendations: {status['cards']} cards so far (round {status['rounds']}).")
-        else:
-            st.caption(f"Recommendation pool ready: {status['cards']} cards from the model and rule engine.")
-            if st.session_state.get("llm_pool_reported") != st.session_state.llm_pool_key:
-                st.session_state.llm_pool_reported = st.session_state.llm_pool_key
-                st.rerun()
-
-    show_pool_progress()
+            st.markdown(chip("✨ finding more ideas…", "indigo"), unsafe_allow_html=True)
+        elif st.session_state.get("llm_pool_reported") != st.session_state.llm_pool_key:
+            st.session_state.llm_pool_reported = st.session_state.llm_pool_key
+            st.rerun()
 
     def window_of(cards: List[ProposalCard], round_idx: int) -> List[ProposalCard]:
+        # Ideas already in the pipeline are not offered again
+        taken = {f"{s.op.op_type.value}|{json.dumps(s.op.params, sort_keys=True, default=str)}"
+                 for s in st.session_state.pipeline_steps}
+        cards = [c for c in cards if f"{c.op.op_type.value}|{json.dumps(c.op.params, sort_keys=True, default=str)}" not in taken]
         if not cards:
             return []
         start = (round_idx * REC_WINDOW) % len(cards)
@@ -416,606 +719,160 @@ elif st.session_state.stage == 3:
     feature_cards = shown["feat"]
     join_cards = shown["join"]
 
-    # Main Builder & Plan Layout
-    col_build, col_plan = st.columns([7, 3])
+    col_build, col_plan = st.columns([7, 3], gap="large")
 
     with col_build:
-        # 3 Dedicated Recommendation Sections
+        head_l, head_r = st.columns([3, 2])
+        with head_l:
+            st.markdown('<div class="ps-h">💡 Suggestions</div>', unsafe_allow_html=True)
+        with head_r:
+            show_pool_progress()
+
         rec_tab_clean, rec_tab_feat, rec_tab_join = st.tabs([
-            f"🧹 1. Clean Recommendations ({len(clean_cards)} Options)",
-            f"✨ 2. Feature Engineering ({len(feature_cards)} Options)",
-            f"🔗 3. Multi-Table Joins ({len(join_cards)} Options)"
+            f"🧹 Clean · {len(clean_cards)}",
+            f"✨ Features · {len(feature_cards)}",
+            f"🔗 Joins · {len(join_cards)}",
         ])
 
-        def render_proposal_card_deck(section_key: str, source_pool: List[ProposalCard]):
+        def render_proposal_card_deck(section_key: str, source_pool: List[ProposalCard], tag: str, tone: str):
             cards = st.session_state.rec_shown[section_key]
-
-            ctrl_refresh, ctrl_add = st.columns([1, 1])
-            with ctrl_refresh:
-                if st.button("🔄 Refresh Recommendations", key=f"refresh_{section_key}"):
-                    st.session_state.rec_round += 1
-                    st.session_state.rec_shown[section_key] = window_of(source_pool, st.session_state.rec_round)
-                    st.rerun()
-            with ctrl_add:
-                with st.popover("➕ Add Custom Recommendation"):
-                    new_rec_text = st.text_input("Describe the change", key=f"add_rec_text_{section_key}")
-                    if st.button("Add", key=f"add_rec_btn_{section_key}", type="primary"):
-                        if new_rec_text.strip():
-                            added = FallbackEngine.synthesize_custom_proposals(
-                                profile=st.session_state.profile,
-                                user_prompt=new_rec_text,
-                                secondary_tables=st.session_state.secondary_profiles,
-                                workflow=st.session_state.workflow
-                            )
-                            st.session_state.rec_shown[section_key] = cards + added
-                            st.rerun()
-
-            for idx, card in enumerate(cards):
-                with st.container():
-                    tag_class = f"tag-{card.category.lower().replace('_', '')}"
-                    tag_label = card.category.replace("_", " ").title()
-
-                    st.markdown(f"""
-                    <div class="card-proposal">
-                        <span class="{tag_class}">[{tag_label}]</span>
-                        <div class="card-title" style="margin-top: 6px;">Option {idx+1}: {card.title}</div>
-                        <div class="card-reason">{card.reason}</div>
-                        <div class="card-impact">Impact: {card.measured_impact}</div>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                    c_act1, c_act2, c_act3 = st.columns([1, 1, 1])
-                    with c_act1:
-                        if st.button(f"➕ Accept Option {idx+1}", key=f"accept_{section_key}_{card.id}_{idx}", type="primary"):
-                            step = PipelineStep(
-                                id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                                title=card.title,
-                                reason=card.reason,
-                                op=card.op
-                            )
-                            st.session_state.pipeline_steps.append(step)
-                            st.success(f"Added '{card.title}' to pipeline!")
-                            st.rerun()
-
-                    with c_act2:
-                        if st.button(f"🔄 Refresh Option {idx+1}", key=f"refresh_card_{section_key}_{card.id}_{idx}"):
-                            shown_ids = {c.id for sec in st.session_state.rec_shown.values() for c in sec}
-                            replacement = next((c for c in source_pool if c.id not in shown_ids), None)
-                            if replacement is None:
-                                st.toast("No other recommendations are available for this section.")
-                            else:
-                                new_cards = list(cards)
-                                new_cards[idx] = replacement
-                                st.session_state.rec_shown[section_key] = new_cards
+            if st.button("↻ Show other ideas", key=f"refresh_{section_key}"):
+                st.session_state.rec_round += 1
+                st.session_state.rec_shown[section_key] = window_of(source_pool, st.session_state.rec_round)
+                st.rerun()
+            if not cards:
+                st.markdown('<div class="ps-empty">Nothing to suggest here for this data.</div>', unsafe_allow_html=True)
+                return
+            for row_start in range(0, len(cards), 2):
+                for col, idx in zip(st.columns(2), range(row_start, min(row_start + 2, len(cards)))):
+                    card = cards[idx]
+                    with col, st.container(key=f"card_rec_{section_key}_{idx}"):
+                        st.markdown(rec_html(tag, tone, card.title, card.reason, card.measured_impact), unsafe_allow_html=True)
+                        c_add, c_del = st.columns([4, 1])
+                        with c_add:
+                            if st.button("＋ Add", key=f"accept_{section_key}_{card.id}_{idx}", type="primary", use_container_width=True):
+                                st.session_state.pipeline_steps.append(PipelineStep(
+                                    id=f"step_{len(st.session_state.pipeline_steps)+1}",
+                                    title=card.title,
+                                    reason=card.reason,
+                                    op=card.op
+                                ))
+                                st.session_state.rec_shown[section_key] = [c for c in cards if c.id != card.id]
                                 st.rerun()
-
-                    with c_act3:
-                        if st.button("🗑️ Delete", key=f"del_{section_key}_{card.id}_{idx}"):
-                            st.session_state.rec_shown[section_key] = [c for c in cards if c.id != card.id]
-                            st.rerun()
+                        with c_del:
+                            if st.button("✕", key=f"del_{section_key}_{card.id}_{idx}", help="Dismiss", use_container_width=True):
+                                st.session_state.rec_shown[section_key] = [c for c in cards if c.id != card.id]
+                                st.rerun()
 
         with rec_tab_clean:
-            st.markdown("##### 🧹 Data Cleaning & Normalization Recommendations")
-            st.caption("Standardize dirty headers, remove duplicates, fix sentinels, parse dates, and cast formatted values.")
-            render_proposal_card_deck("clean", pool.get("clean", []))
-
+            render_proposal_card_deck("clean", pool.get("clean", []), "Clean", "sky")
         with rec_tab_feat:
-            st.markdown("##### ✨ Domain Feature Engineering Recommendations")
-            st.caption("Calculate domain ratios, score differences, product interactions, and risk classifications.")
-            render_proposal_card_deck("feat", pool.get("features", []))
-
+            render_proposal_card_deck("feat", pool.get("features", []), "Feature", "amber")
         with rec_tab_join:
-            st.markdown("##### 🔗 Multi-Table Relational Join Recommendations")
-            st.caption("Enrich primary dataset by joining secondary clinical, financial, athletic, or logistic tables on matching keys.")
-            render_proposal_card_deck("join", pool.get("join", []))
-
-        # Live preview: only the changes the user has accepted into the pipeline, applied in order
-        live_ops = [step.op for step in st.session_state.pipeline_steps]
-        st.markdown("---")
-        st.markdown("#### 🔬 Live Preview: Accepted Changes Combined")
-        if not live_ops:
-            st.caption("No changes accepted yet. The table below shows the original dataset. Accept a recommendation or add a custom request to see its effect.")
-            st.dataframe(st.session_state.raw_df.head(min(len(st.session_state.raw_df), 20)), use_container_width=True, height=300)
-        else:
-            st.caption(f"Applies {len(live_ops)} accepted change(s) in order. Updates as you accept or remove changes.")
-            live_sample = st.session_state.raw_df.head(min(len(st.session_state.raw_df), 20)).copy()
-            live_before = live_sample.copy()
-            live_after = live_sample
-            live_error = None
-            for live_op in live_ops:
-                try:
-                    live_after, _ = apply_op(live_after, live_op, st.session_state.secondary_dfs)
-                except Exception as live_exc:
-                    live_error = f"'{live_op.op_type.value}' could not be applied: {live_exc}"
-                    break
-            if live_error:
-                st.warning(live_error)
-            else:
-                lp1, lp2, lp3 = st.columns(3)
-                lp1.metric("Rows Before", len(live_before))
-                lp2.metric("Rows After", len(live_after))
-                lp3.metric("Columns After", len(live_after.columns))
-                st.dataframe(live_after, use_container_width=True, height=300)
-
-        st.markdown("---")
-        st.subheader("🛠️ Custom AI & Manual Pipeline Tools")
-
-        tab_ai_prompt, tab_feat, tab_join, tab_null, tab_clean = st.tabs([
-            "🤖 AI Prompt Studio (Custom Fixes & Features)",
-            "✨ Manual Feature Builder",
-            "🔗 Join Secondary Table",
-            "🧩 Decide on Null Values",
-            "🧹 Other Cleaning"
-        ])
-
-        with tab_ai_prompt:
-            st.markdown("#### 🤖 Prompt-to-Transformation Studio")
-            st.caption("Write a prompt describing any custom feature calculation, data fix, casing change, or transformation. The local LLM will automate this task and generate a custom pipeline tool.")
-
-            prompt_key = f"ai_custom_prompt_area_{st.session_state.custom_prompt_counter}"
-            custom_prompt_input = st.text_area(
-                "💬 What would you like the assistant to do?",
-                placeholder="Examples:\n- 'Calculate Debt-to-Income ratio between monthly_debt and gross_income'\n- 'Convert all patient names to UPPERCASE'\n- 'Classify orders with unit_price >= 100 as Premium vs Standard'\n- 'Calculate patient BMI from weight_lbs and height_in'\n- 'Parse and convert admission_date into standard ISO dates'",
-                key=prompt_key,
-                height=110
-            )
-
-            if st.button("✨ Add Custom Request", type="primary", key="btn_gen_custom_tool"):
-                if not custom_prompt_input.strip():
-                    st.warning("Please enter a description of what you'd like to accomplish.")
-                else:
-                    with st.spinner("🤖 LLM analyzing dataset attributes and synthesizing custom tool..."):
-                        synthesized_cards = st.session_state.llm_client.generate_custom_tool_proposals(
-                            profile=st.session_state.profile,
-                            user_prompt=custom_prompt_input,
-                            workflow=st.session_state.workflow,
-                            secondary_tables=st.session_state.secondary_profiles
-                        )
-                    st.session_state.custom_requests.append({
-                        "id": f"req_{uuid.uuid4().hex[:6]}",
-                        "prompt": custom_prompt_input,
-                        "cards": synthesized_cards
-                    })
-                    # Advancing the counter gives the text area a new key, which clears it for the next request
-                    st.session_state.custom_prompt_counter += 1
-                    st.rerun()
-
-            for req in list(st.session_state.custom_requests):
-                st.markdown("---")
-                is_editing = st.session_state.editing_request_id == req["id"]
-
-                if is_editing:
-                    edited_prompt = st.text_area(
-                        "✏️ Edit request",
-                        value=req["prompt"],
-                        key=f"edit_area_{req['id']}",
-                        height=110
-                    )
-                    col_e1, col_e2 = st.columns([1, 1])
-                    with col_e1:
-                        if st.button("💾 Save Changes", key=f"btn_save_{req['id']}", type="primary"):
-                            if not edited_prompt.strip():
-                                st.warning("Please enter a description of what you'd like to accomplish.")
-                            else:
-                                with st.spinner("🤖 Regenerating steps for the edited request..."):
-                                    new_cards = st.session_state.llm_client.generate_custom_tool_proposals(
-                                        profile=st.session_state.profile,
-                                        user_prompt=edited_prompt,
-                                        workflow=st.session_state.workflow,
-                                        secondary_tables=st.session_state.secondary_profiles
-                                    )
-                                # Replace the request in place so its position in the list is kept
-                                for r in st.session_state.custom_requests:
-                                    if r["id"] == req["id"]:
-                                        r["prompt"] = edited_prompt
-                                        r["cards"] = new_cards
-                                st.session_state.editing_request_id = None
-                                # Any open preview of this request is now stale
-                                if st.session_state.active_preview and st.session_state.active_preview.get("id") == f"custom_{req['id']}":
-                                    st.session_state.active_preview = None
-                                st.rerun()
-                    with col_e2:
-                        if st.button("Cancel", key=f"btn_cancel_{req['id']}"):
-                            st.session_state.editing_request_id = None
-                            st.rerun()
-                    continue
-
-                st.markdown(f"**Request:** \"{req['prompt']}\"")
-                for card_item in req["cards"]:
-                    st.markdown(f"""
-                    <div class="card-proposal" style="border: 2px solid #8a3ffc; background-color: #faf5ff;">
-                        <span class="tag-custom">[Custom Tool]</span>
-                        <div class="card-title" style="margin-top: 6px; color: #581c87;">{card_item.title}</div>
-                        <div class="card-reason" style="color: #3b0764;"><strong>Description:</strong> {card_item.reason}</div>
-                        <div class="card-impact" style="color: #7e22ce;"><strong>Impact:</strong> {card_item.measured_impact}</div>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                col_c_act1, col_c_act2, col_c_act3, col_c_act4 = st.columns([1, 1, 1, 1])
-                with col_c_act1:
-                    if st.button("➕ Add to Pipeline", key=f"btn_accept_{req['id']}", type="primary"):
-                        for card_item in req["cards"]:
-                            st.session_state.pipeline_steps.append(PipelineStep(
-                                id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                                title=f"[Custom Tool] {card_item.title}",
-                                reason=card_item.reason,
-                                is_custom=True,
-                                custom_prompt=req["prompt"],
-                                op=card_item.op
-                            ))
-                        st.session_state.custom_requests = [r for r in st.session_state.custom_requests if r["id"] != req["id"]]
-                        if st.session_state.active_preview and st.session_state.active_preview.get("id") == f"custom_{req['id']}":
-                            st.session_state.active_preview = None
-                        st.rerun()
-
-                with col_c_act2:
-                    preview_id = f"custom_{req['id']}"
-                    is_c_active = st.session_state.active_preview is not None and st.session_state.active_preview.get("id") == preview_id
-                    btn_c_label = "👁️ Hide Visual Diff" if is_c_active else "👁️ Preview Changes on Table"
-                    if st.button(btn_c_label, key=f"btn_prev_{req['id']}"):
-                        if is_c_active:
-                            st.session_state.active_preview = None
-                        else:
-                            # Preview every step of the request, applied in order
-                            st.session_state.active_preview = {
-                                "id": preview_id,
-                                "title": f"[Custom Request] {req['prompt'][:60]}",
-                                "reason": f"{len(req['cards'])} step(s): " + "; ".join(c.title for c in req["cards"]),
-                                "op": req["cards"][0].op,
-                                "ops": [c.op for c in req["cards"]]
-                            }
-                        st.rerun()
-
-                with col_c_act3:
-                    if st.button("✏️ Edit", key=f"btn_edit_{req['id']}"):
-                        st.session_state.editing_request_id = req["id"]
-                        st.rerun()
-
-                with col_c_act4:
-                    if st.button("🗑️ Remove", key=f"btn_remove_{req['id']}"):
-                        st.session_state.custom_requests = [r for r in st.session_state.custom_requests if r["id"] != req["id"]]
-                        if st.session_state.active_preview and st.session_state.active_preview.get("id") == f"custom_{req['id']}":
-                            st.session_state.active_preview = None
-                        st.rerun()
-
-        with tab_feat:
-            f_col1, f_col2 = st.columns(2)
-            with f_col1:
-                new_f_name = st.text_input("New Feature Name", value="engineered_metric")
-                f_type = st.selectbox("Calculation Type", ["ratio", "difference", "sum", "product", "combine_text", "date_diff", "bucket"])
-            with f_col2:
-                avail_cols = list(st.session_state.raw_df.columns)
-                f_src_cols = st.multiselect("Source Columns for Feature", options=avail_cols)
-
-            if st.button("➕ Add Feature Step", type="secondary"):
-                if f_src_cols:
-                    step = PipelineStep(
-                        id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                        title=f"Engineer Feature: {new_f_name} ({f_type})",
-                        op=TransformOp(
-                            op_type=OpType.ENGINEER_FEATURE,
-                            params={
-                                "new_column": new_f_name,
-                                "expression_type": f_type,
-                                "source_columns": f_src_cols
-                            }
-                        )
-                    )
-                    st.session_state.pipeline_steps.append(step)
-                    st.success(f"Added feature step '{new_f_name}'!")
-                    st.rerun()
-                else:
-                    st.error("Please select at least one source column.")
-
-        with tab_join:
-            if not st.session_state.secondary_dfs:
-                st.info("No secondary tables uploaded. You can upload secondary tables in Stage 2.")
-            else:
-                j_table = st.selectbox("Select Secondary Table", list(st.session_state.secondary_dfs.keys()))
-                j_how = st.selectbox("Join Type", ["left", "inner", "right", "outer"])
-                p_cols = list(st.session_state.raw_df.columns)
-                s_cols = list(st.session_state.secondary_dfs[j_table].columns)
-
-                j_col_l, j_col_r = st.columns(2)
-                with j_col_l:
-                    l_key = st.selectbox("Primary Table Key", p_cols)
-                with j_col_r:
-                    r_key = st.selectbox("Secondary Table Key", s_cols)
-
-                if st.button("🔗 Add Join Step", type="secondary"):
-                    step = PipelineStep(
-                        id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                        title=f"Join with '{j_table}' on {l_key} = {r_key}",
-                        op=TransformOp(
-                            op_type=OpType.JOIN_DATASETS,
-                            params={
-                                "right_table_name": j_table,
-                                "left_on": [l_key],
-                                "right_on": [r_key],
-                                "how": j_how
-                            }
-                        )
-                    )
-                    st.session_state.pipeline_steps.append(step)
-                    st.success("Join step added to pipeline!")
-                    st.rerun()
-
-        with tab_null:
-            st.markdown("#### 🧩 Custom Null Value Decision Center")
-            st.caption("Decide how to treat missing, empty, and sentinel null values across your dataset.")
-
-            all_cols = list(st.session_state.raw_df.columns)
-            cols_with_missing = [
-                c.name for c in st.session_state.profile.columns
-                if c.null_count > 0 or c.blank_count > 0
-            ]
-            default_null_targets = cols_with_missing if cols_with_missing else all_cols
-
-            null_target_cols = st.multiselect(
-                "Target Columns for Null Handling:",
-                options=all_cols,
-                default=default_null_targets,
-                key="null_target_cols"
-            )
-
-            null_strategy = st.selectbox(
-                "Select How to Handle Nulls:",
-                [
-                    "Standardize Text Sentinels ('N/A', '-', 'None', '?') to NaN",
-                    "Drop Rows containing Nulls (Drop Incomplete Rows)",
-                    "Impute with Mean (Average - for Numeric Columns)",
-                    "Impute with Median (Middle Value - for Numeric Columns)",
-                    "Impute with Mode (Most Frequent Value - for Categorical/Status)",
-                    "Fill with Custom Constant Value (e.g. 0, 'Unknown')",
-                    "Forward Fill (Propagate Last Known Value)",
-                    "Backward Fill (Propagate Next Known Value)"
-                ],
-                key="null_strategy_select"
-            )
-
-            null_op = None
-            step_title = ""
-
-            if null_strategy == "Standardize Text Sentinels ('N/A', '-', 'None', '?') to NaN":
-                st.info("Converts strings like `'N/A'`, `'None'`, `'-'`, `'?'`, `'missing'` into true `NaN` values so numerical calculations and drop/fill logic function properly.")
-                null_op = TransformOp(op_type=OpType.STANDARDIZE_NULLS, params={"columns": null_target_cols})
-                step_title = f"Standardize text sentinels to NaN ({len(null_target_cols)} cols)"
-
-            elif null_strategy == "Drop Rows containing Nulls (Drop Incomplete Rows)":
-                drop_mode = st.radio("Drop Condition:", ["Drop if ANY selected column is null", "Drop if ALL selected columns are null"], horizontal=True)
-                how_val = "any" if "ANY" in drop_mode else "all"
-                null_op = TransformOp(op_type=OpType.DROP_NULLS, params={"columns": null_target_cols, "how": how_val})
-                step_title = f"Drop rows with nulls (how='{how_val}')"
-
-            elif null_strategy == "Impute with Mean (Average - for Numeric Columns)":
-                st.info("Replaces `NaN` with the arithmetic mean of each numeric column.")
-                null_op = TransformOp(op_type=OpType.FILL_NULLS, params={"columns": null_target_cols, "strategy": "mean"})
-                step_title = f"Impute nulls with column Mean"
-
-            elif null_strategy == "Impute with Median (Middle Value - for Numeric Columns)":
-                st.info("Replaces `NaN` with the median, which is resilient to outliers and extreme values.")
-                null_op = TransformOp(op_type=OpType.FILL_NULLS, params={"columns": null_target_cols, "strategy": "median"})
-                step_title = f"Impute nulls with column Median"
-
-            elif null_strategy == "Impute with Mode (Most Frequent Value - for Categorical/Status)":
-                st.info("Replaces `NaN` with the most frequently occurring value in each column.")
-                null_op = TransformOp(op_type=OpType.FILL_NULLS, params={"columns": null_target_cols, "strategy": "mode"})
-                step_title = f"Impute nulls with column Mode"
-
-            elif null_strategy == "Fill with Custom Constant Value (e.g. 0, 'Unknown')":
-                const_type = st.radio("Value Type:", ["Text / String", "Number"], horizontal=True)
-                if const_type == "Number":
-                    custom_fill_val = st.number_input("Fill Numeric Value", value=0.0)
-                else:
-                    custom_fill_val = st.text_input("Fill Text Value", value="Unknown")
-                null_op = TransformOp(op_type=OpType.FILL_NULLS, params={"columns": null_target_cols, "strategy": "value", "value": custom_fill_val})
-                step_title = f"Fill nulls with '{custom_fill_val}'"
-
-            elif null_strategy == "Forward Fill (Propagate Last Known Value)":
-                st.info("Carries the last valid observation forward.")
-                null_op = TransformOp(op_type=OpType.FILL_NULLS, params={"columns": null_target_cols, "strategy": "ffill"})
-                step_title = "Forward fill nulls (ffill)"
-
-            elif null_strategy == "Backward Fill (Propagate Next Known Value)":
-                st.info("Carries the next valid observation backward.")
-                null_op = TransformOp(op_type=OpType.FILL_NULLS, params={"columns": null_target_cols, "strategy": "bfill"})
-                step_title = "Backward fill nulls (bfill)"
-
-            c_null1, c_null2 = st.columns([1, 1])
-            with c_null1:
-                if st.button("➕ Add Null Handling Step", type="secondary", key="btn_add_null"):
-                    if null_op and null_target_cols:
-                        step = PipelineStep(
-                            id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                            title=step_title,
-                            op=null_op
-                        )
-                        st.session_state.pipeline_steps.append(step)
-                        st.success(f"Added step: '{step_title}'!")
-                        st.rerun()
-                    else:
-                        st.error("Please select at least one target column.")
-
-            with c_null2:
-                if st.checkbox("Preview Null Operation Diff", key="prev_null_diff"):
-                    if null_op:
-                        _, after_sample, _ = simulate_step(
-                            st.session_state.raw_df,
-                            null_op,
-                            sample_size=10,
-                            context_tables=st.session_state.secondary_dfs
-                        )
-                        st.caption("Preview after applying null handling:")
-                        st.dataframe(after_sample.head(5), use_container_width=True)
-
-        with tab_clean:
-            op_choice = st.selectbox("Operation Type", [op.value for op in OpType if op not in (OpType.ENGINEER_FEATURE, OpType.JOIN_DATASETS)])
-            new_title = st.text_input("Step Title", value=f"Manual {op_choice.replace('_', ' ').title()}")
-            selected_cols = st.multiselect("Target Column(s)", options=list(st.session_state.raw_df.columns), key="clean_cols")
-
-            params = {}
-            if op_choice == OpType.TRIM_TEXT.value:
-                params["columns"] = selected_cols
-            elif op_choice == OpType.DROP_NULLS.value:
-                params["columns"] = selected_cols
-                params["how"] = "any"
-            elif op_choice == OpType.STANDARDIZE_CASE.value:
-                params["columns"] = selected_cols
-                params["case"] = "title"
-            elif op_choice == OpType.PARSE_DATES.value:
-                params["columns"] = selected_cols
-                params["output_format"] = "%Y-%m-%d"
-            elif op_choice == OpType.CAST_TYPES.value:
-                params["casts"] = {c: "float" for c in selected_cols}
-
-            if st.button("Add Cleaning Step", type="secondary"):
-                step = PipelineStep(
-                    id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                    title=new_title,
-                    op=TransformOp(op_type=OpType(op_choice), params=params)
-                )
-                st.session_state.pipeline_steps.append(step)
-                st.success("Cleaning step added!")
-                st.rerun()
+            render_proposal_card_deck("join", pool.get("join", []), "Join", "violet")
 
     with col_plan:
-        st.subheader("📋 Pipeline Step Plan")
-        if not st.session_state.pipeline_steps:
-            st.info("No steps added yet. Accept proposal cards or add custom steps on the left.")
-        else:
-            for s_idx, step in enumerate(st.session_state.pipeline_steps):
-                expander_title = f"{s_idx+1}. {step.title}"
-                with st.expander(expander_title, expanded=True):
-                    if step.is_custom:
-                        st.markdown(
-                            f"<div style='background-color:#faf5ff; border-left:4px solid #8a3ffc; padding:8px 10px; margin-bottom:8px; border-radius:4px; font-size:0.88rem;'>"
-                            f"<span style='background:#7e22ce; color:white; padding:1px 6px; border-radius:3px; font-size:0.75rem; font-weight:bold;'>Custom AI Tool</span> "
-                            f"<strong>Description:</strong> {step.reason or 'User defined transformation'}"
-                            + (f"<br><span style='color:#6b21a8; font-size:0.8rem; font-style:italic;'><strong>Prompt:</strong> \"{step.custom_prompt}\"</span>" if step.custom_prompt else "")
-                            + f"</div>",
-                            unsafe_allow_html=True
+        steps = st.session_state.pipeline_steps
+        st.markdown(f'<div class="ps-h">📋 Your pipeline {chip(str(len(steps)), "indigo") if steps else ""}</div>', unsafe_allow_html=True)
+        if not steps:
+            st.markdown('<div class="ps-empty">Nothing yet.<br>Add suggestions or requests.</div>', unsafe_allow_html=True)
+        for s_idx, step in enumerate(steps):
+            with st.container(key=f"card_step_{s_idx}"):
+                shown_title = step.title.replace("[Custom Tool] ", "")
+                st.markdown(f'<div class="ps-steprow"><span class="ps-num">{s_idx+1}</span>'
+                            f'<span class="ps-steptitle">{esc(shown_title)}</span></div>'
+                            + (f'<div style="margin-top:6px">{chip("Custom", "pink")}</div>' if step.is_custom else ""),
+                            unsafe_allow_html=True)
+                p1, p2, p3, p4 = st.columns([1, 1, 1, 1])
+                with p1:
+                    if st.button("↑", key=f"up_{s_idx}", disabled=s_idx == 0, help="Move up", use_container_width=True):
+                        steps[s_idx - 1], steps[s_idx] = steps[s_idx], steps[s_idx - 1]
+                        st.rerun()
+                with p2:
+                    if st.button("↓", key=f"down_{s_idx}", disabled=s_idx == len(steps) - 1, help="Move down", use_container_width=True):
+                        steps[s_idx + 1], steps[s_idx] = steps[s_idx], steps[s_idx + 1]
+                        st.rerun()
+                with p3:
+                    if st.button("✕", key=f"del_{s_idx}", help="Remove", use_container_width=True):
+                        steps.pop(s_idx)
+                        st.rerun()
+                with p4:
+                    with st.popover("⋯", help="Details", use_container_width=True):
+                        if step.reason:
+                            st.write(step.reason)
+                        if step.custom_prompt:
+                            st.caption(f"Your request: “{step.custom_prompt}”")
+                        st.code(f"{step.op.op_type.value}\n{json.dumps(step.op.params, indent=2, default=str)}", language="json")
+
+        if st.button("Run pipeline →", type="primary", disabled=len(steps) == 0, use_container_width=True, key="btn_run"):
+            st.session_state.stage = 4
+            st.rerun()
+        if st.button("Auto-pick & run", key="btn_autopick", use_container_width=True,
+                     help="Use the top clean, feature and join suggestions"):
+            if not st.session_state.pipeline_steps:
+                for top_card in (clean_cards[:1] + feature_cards[:1] + join_cards[:1]):
+                    st.session_state.pipeline_steps.append(
+                        PipelineStep(
+                            id=f"step_{len(st.session_state.pipeline_steps)+1}",
+                            title=top_card.title,
+                            reason=top_card.reason,
+                            op=top_card.op
                         )
-                    elif step.reason:
-                        st.caption(f"💡 **Description:** {step.reason}")
+                    )
+            st.session_state.stage = 4
+            st.rerun()
 
-                    st.caption(f"⚙️ Op: `{step.op.op_type.value}` | Params: `{step.op.params}`")
-                    p_col1, p_col2, p_col3 = st.columns(3)
-                    with p_col1:
-                        if st.button("⬆️ Up", key=f"up_{s_idx}", disabled=s_idx == 0):
-                            st.session_state.pipeline_steps[s_idx - 1], st.session_state.pipeline_steps[s_idx] = (
-                                st.session_state.pipeline_steps[s_idx],
-                                st.session_state.pipeline_steps[s_idx - 1]
-                            )
-                            st.rerun()
-                    with p_col2:
-                        if st.button("⬇️ Down", key=f"down_{s_idx}", disabled=s_idx == len(st.session_state.pipeline_steps) - 1):
-                            st.session_state.pipeline_steps[s_idx + 1], st.session_state.pipeline_steps[s_idx] = (
-                                st.session_state.pipeline_steps[s_idx],
-                                st.session_state.pipeline_steps[s_idx + 1]
-                            )
-                            st.rerun()
-                    with p_col3:
-                        if st.button("🗑️ Delete", key=f"del_{s_idx}"):
-                            st.session_state.pipeline_steps.pop(s_idx)
-                            st.rerun()
-
-        st.markdown("---")
-        col_exec_btn1, col_exec_btn2 = st.columns(2)
-        with col_exec_btn1:
-            if st.button("🚀 Approve & Run Pipeline", type="primary", disabled=len(st.session_state.pipeline_steps) == 0):
-                st.session_state.stage = 4
-                st.rerun()
-        with col_exec_btn2:
-            if st.button("⚡ Quick Auto-Approve Top 3"):
-                if not st.session_state.pipeline_steps:
-                    for top_card in (clean_cards[:1] + feature_cards[:1] + join_cards[:1]):
-                        st.session_state.pipeline_steps.append(
-                            PipelineStep(
-                                id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                                title=top_card.title,
-                                reason=top_card.reason,
-                                op=top_card.op
-                            )
-                        )
-                st.session_state.stage = 4
-                st.rerun()
-
-    # =========================================================================
-    # EXPANDED FULL-WIDTH VISUALIZATION CANVAS (TAKES UP MAJOR SPACE IN UI)
-    # =========================================================================
+    # ---- Full-width before/after view for a previewed request ----
     if st.session_state.active_preview is not None:
         prev_data = st.session_state.active_preview
-        st.markdown("---")
-        st.markdown(f"### 🔬 Table Change Visualizer: `{prev_data['title']}`")
-        st.caption(f"Reason: {prev_data.get('reason', '')} — Inspect the full table before and after transformation below.")
-
         # A preview holds one op, or a list of ops for a multi-step request; run them in order on the same sample
         preview_ops = prev_data.get("ops") or [prev_data["op"]]
         preview_sample = st.session_state.raw_df.head(min(len(st.session_state.raw_df), 100)).copy()
         before_df = preview_sample.copy()
         after_df = preview_sample
         metrics_data = {}
-        for preview_op in preview_ops:
-            after_df, step_metrics = apply_op(after_df, preview_op, st.session_state.secondary_dfs)
-            metrics_data[preview_op.op_type.value] = step_metrics
+        preview_error = None
+        try:
+            for preview_op in preview_ops:
+                after_df, step_metrics = apply_op(after_df, preview_op, st.session_state.secondary_dfs)
+                metrics_data[preview_op.op_type.value] = step_metrics
+        except Exception as preview_exc:
+            preview_error = str(preview_exc)
 
-        v_m1, v_m2, v_m3, v_m4, v_m5 = st.columns(5)
-        v_m1.metric("Rows In", len(before_df))
-        v_m2.metric("Rows Out", len(after_df))
-        v_m3.metric("Columns Before", len(before_df.columns))
-        v_m4.metric("Columns After", len(after_df.columns))
-        delta_cols = len(after_df.columns) - len(before_df.columns)
-        v_m5.metric("Net New Columns", f"{'+' if delta_cols > 0 else ''}{delta_cols}")
-
-        viz_tabs = st.tabs([
-            "⚡ Transformed Dataset Preview (Full Scrollable View)",
-            "🔄 Side-by-Side Comparison (Before vs After)",
-            "📊 Transformation Metrics & Column Impact"
-        ])
-
-        with viz_tabs[0]:
-            st.markdown(f"**Transformed Output Preview ({len(after_df)} Rows, {len(after_df.columns)} Columns):**")
-            st.dataframe(after_df, use_container_width=True, height=420)
-
-        with viz_tabs[1]:
-            col_b_viz, col_a_viz = st.columns(2)
-            with col_b_viz:
-                st.markdown("**Original Input Data:**")
-                st.dataframe(before_df, use_container_width=True, height=380)
-            with col_a_viz:
-                st.markdown("**Transformed Output Data:**")
-                st.dataframe(after_df, use_container_width=True, height=380)
-
-        with viz_tabs[2]:
-            st.markdown("**Operation Details & Metrics:**")
-            st.json(metrics_data)
-
-        col_act_p1, col_act_p2 = st.columns([2, 8])
-        with col_act_p1:
-            if st.button("➕ Accept This Transformation", key="btn_accept_viz", type="primary"):
-                for preview_op in preview_ops:
-                    st.session_state.pipeline_steps.append(
-                        PipelineStep(
-                            id=f"step_{len(st.session_state.pipeline_steps)+1}",
-                            title=prev_data["title"],
-                            reason=prev_data.get("reason", ""),
-                            op=preview_op
-                        )
-                    )
-                st.session_state.active_preview = None
-                st.success(f"Added '{prev_data['title']}' to pipeline!")
-                st.rerun()
-        with col_act_p2:
-            if st.button("❌ Close Visualizer", key="btn_close_viz"):
+        with st.container(key="card_viz"):
+            st.markdown(f'<div class="ps-h">👁 Preview · {esc(prev_data["title"])}</div>', unsafe_allow_html=True)
+            if preview_error:
+                callout(f"This change could not be previewed: {preview_error}", "warn")
+            else:
+                delta_cols = len(after_df.columns) - len(before_df.columns)
+                kpi_row([
+                    ("Rows", f"{len(before_df)} → {len(after_df)}", "#4f46e5", ""),
+                    ("Columns", f"{len(before_df.columns)} → {len(after_df.columns)}", "#0ea5e9",
+                     f"{'+' if delta_cols > 0 else ''}{delta_cols} new" if delta_cols else ""),
+                ])
+                viz_after, viz_compare, viz_details = st.tabs(["After", "Before & after", "Details"])
+                with viz_after:
+                    show_df(after_df, height=360)
+                with viz_compare:
+                    col_b_viz, col_a_viz = st.columns(2)
+                    with col_b_viz:
+                        st.caption("Before")
+                        show_df(before_df, height=340)
+                    with col_a_viz:
+                        st.caption("After")
+                        show_df(after_df, height=340)
+                with viz_details:
+                    st.json(metrics_data)
+            if st.button("Close preview", key="btn_close_viz"):
                 st.session_state.active_preview = None
                 st.rerun()
 
 
 # ==========================================
-# STAGE 4: RUN PIPELINE & LIVE PROGRESS
+# STAGE 4: RUN
 # ==========================================
 elif st.session_state.stage == 4:
-    st.header("Stage 4: Executing Pipeline")
+    page_title("Running your pipeline")
 
     plan = PipelinePlan(
         name="Data Pipeline Plan",
@@ -1025,210 +882,148 @@ elif st.session_state.stage == 4:
 
     progress_bar = st.progress(0)
     status_text = st.empty()
-    logs_area = st.expander("Execution Logs", expanded=True)
+    steps_area = st.empty()
 
     executor = PipelineExecutor(db_path="data/pipelines.db")
     run_logs = []
+    step_rows = {}
     final_df = st.session_state.raw_df
     execution_success = True
+    failure_message = ""
 
-    with st.spinner("Executing pipeline steps safely on CPU..."):
-        for df_step, event in executor.execute_stream(
-            st.session_state.raw_df,
-            plan,
-            context_tables=st.session_state.secondary_dfs
-        ):
-            progress_bar.progress(int(event.progress_pct))
-            status_text.markdown(f"**Status:** {event.message}")
-            run_logs.append(f"[{event.status.upper()}] Step {event.step_index+1}/{event.total_steps}: {event.step_title} -> {event.message}")
+    def draw_steps():
+        icons = {"success": "✅", "failed": "❌", "skipped": "⏭️", "started": "⏳"}
+        steps_area.markdown("".join(
+            f'<div class="ps-run">{icons.get(status, "•")}<span>{esc(title)}</span></div>'
+            for _, (title, status) in sorted(step_rows.items())), unsafe_allow_html=True)
 
-            if event.status == "failed":
-                execution_success = False
-                st.error(f"❌ Error at Step {event.step_index+1}: {event.error_details}")
-                break
+    for df_step, event in executor.execute_stream(
+        st.session_state.raw_df,
+        plan,
+        context_tables=st.session_state.secondary_dfs
+    ):
+        progress_bar.progress(int(event.progress_pct))
+        status_text.markdown(f'<div class="ps-muted">{esc(event.message)}</div>', unsafe_allow_html=True)
+        run_logs.append(f"[{event.status.upper()}] Step {event.step_index+1}/{event.total_steps}: {event.step_title} -> {event.message}")
+        if event.step_title:
+            step_rows[event.step_index] = (event.step_title.replace("[Custom Tool] ", ""), event.status)
+            draw_steps()
 
-            final_df = df_step
+        if event.status == "failed":
+            execution_success = False
+            failure_message = f"Step {event.step_index+1} failed: {event.error_details}"
+            break
 
+        final_df = df_step
+
+    status_text.empty()
     st.session_state.current_df = final_df
     st.session_state.run_logs = run_logs
     st.session_state.execution_succeeded = execution_success
 
-    with logs_area:
+    with st.expander("Logs"):
         for log in run_logs:
             st.text(log)
 
     if execution_success:
-        st.success("🎉 Pipeline executed successfully!")
         executor.save_to_sqlite(final_df, table_name="clean_data")
-
-        if st.button("View Clean Results & Export ⏩", type="primary"):
+        callout(f"Done. {len(st.session_state.raw_df):,} → {len(final_df):,} rows, {len(final_df.columns)} columns.", "ok")
+        if st.button("See results →", type="primary", key="btn_results"):
             st.session_state.stage = 5
             st.rerun()
     else:
-        st.warning("Execution stopped due to an error.")
-        if st.button("Back to Builder"):
+        callout(failure_message or "The pipeline stopped because of an error.", "stop")
+        if st.button("← Back to builder", key="btn_back_builder"):
             st.session_state.stage = 3
             st.rerun()
 
 
 # ==========================================
-# STAGE 5: DONE & EXPORT
+# STAGE 5: EXPORT
 # ==========================================
 elif st.session_state.stage == 5:
-    st.header("Stage 5: Pipeline Results & Exports")
+    page_title("Your clean data")
 
     if st.session_state.current_df is not None:
-        tab_res_table, tab_res_studio, tab_res_dist, tab_res_quality, tab_res_code = st.tabs([
-            "📋 Clean Output Table",
-            "🎨 Interactive Visual Studio",
-            "📈 Distributions & Heatmaps",
-            "✅ Quality & Null Audit",
-            "💻 Developer Codebase & Scripts"
+        out_df = st.session_state.current_df
+        raw_df = st.session_state.raw_df
+        d_rows, d_cols = len(out_df) - len(raw_df), len(out_df.columns) - len(raw_df.columns)
+        kpi_row([
+            ("Rows", f"{len(out_df):,}", "#4f46e5", f"{d_rows:+,} vs original" if d_rows else "unchanged"),
+            ("Columns", f"{len(out_df.columns)}", "#0ea5e9", f"{d_cols:+d} vs original" if d_cols else "unchanged"),
+            ("Steps applied", f"{len(st.session_state.pipeline_steps)}", "#10b981", ""),
         ])
+        st.write("")
+
+        current_plan = PipelinePlan(
+            name="Data Pipeline Plan",
+            workflow=st.session_state.workflow,
+            steps=st.session_state.pipeline_steps
+        )
+        zip_bytes = build_codebase_zip(
+            plan=current_plan,
+            raw_df=st.session_state.raw_df,
+            secondary_dfs=st.session_state.secondary_dfs,
+            workflow=st.session_state.workflow
+        )
+        parquet_buffer = io.BytesIO()
+        out_df.to_parquet(parquet_buffer, index=False)
+        dl1, dl2, dl3, dl4 = st.columns(4)
+        with dl1:
+            st.download_button("⬇ CSV", data=out_df.to_csv(index=False).encode("utf-8"),
+                               file_name="clean_dataset.csv", mime="text/csv", type="primary", use_container_width=True)
+        with dl2:
+            st.download_button("⬇ Parquet", data=parquet_buffer.getvalue(), file_name="clean_dataset.parquet",
+                               mime="application/octet-stream", use_container_width=True)
+        with dl3:
+            st.download_button("⬇ Code (.zip)", data=zip_bytes, file_name="pipeline_codebase.zip",
+                               mime="application/zip", use_container_width=True)
+        with dl4:
+            st.download_button("⬇ Plan (.json)", data=json.dumps(current_plan.model_dump(), indent=2),
+                               file_name="pipeline_plan.json", mime="application/json", use_container_width=True)
+        st.write("")
+
+        tab_res_table, tab_res_charts, tab_res_quality, tab_res_code = st.tabs(["Table", "Charts", "Quality", "Code"])
 
         with tab_res_table:
-            st.subheader(f"✨ Clean Output Preview ({len(st.session_state.current_df)} Rows, {len(st.session_state.current_df.columns)} Columns — Scrollable)")
-            st.caption("Scroll vertically through the entire cleaned dataset or horizontally across all engineered and joined features.")
-            st.dataframe(st.session_state.current_df, use_container_width=True, height=480)
+            show_df(out_df, height=460)
 
-        with tab_res_studio:
-            render_interactive_chart_builder(st.session_state.current_df)
-
-        with tab_res_dist:
-            render_distribution_insights(st.session_state.current_df)
+        with tab_res_charts:
+            render_interactive_chart_builder(out_df)
             st.markdown("---")
-            render_correlation_heatmap(st.session_state.current_df)
+            render_distribution_insights(out_df)
+            st.markdown("---")
+            render_correlation_heatmap(out_df)
 
         with tab_res_quality:
-            st.subheader("🔍 Post-Pipeline Cleanliness Audit")
-            render_null_distribution_chart(st.session_state.current_df)
+            render_null_distribution_chart(out_df)
 
         with tab_res_code:
-            st.subheader("💻 Standalone Developer Codebase Export")
-            st.caption("Export a complete, standalone Python & SQL project to run in your IDE (VS Code, PyCharm), notebook environments, or CI/CD pipelines.")
-
-            current_plan = PipelinePlan(
-                name="Data Pipeline Plan",
-                workflow=st.session_state.workflow,
-                steps=st.session_state.pipeline_steps
-            )
-
-            # Generate ZIP bundle
-            zip_bytes = build_codebase_zip(
-                plan=current_plan,
-                raw_df=st.session_state.raw_df,
-                secondary_dfs=st.session_state.secondary_dfs,
-                workflow=st.session_state.workflow
-            )
-
-            st.download_button(
-                label="📦 Download Complete Codebase Bundle (.ZIP)",
-                data=zip_bytes,
-                file_name="pipeline_codebase.zip",
-                mime="application/zip",
-                type="primary"
-            )
-
-            st.markdown("---")
-            st.markdown("#### 📂 Codebase File Inspector & Individual Downloads")
-            c_tab_py, c_tab_nb, c_tab_sql = st.tabs([
-                "🐍 pipeline.py (Python Script)",
-                "📓 pipeline_notebook.ipynb (Jupyter Notebook)",
-                "🗄️ pipeline_sql.sql (SQL Script)"
-            ])
-
+            c_tab_py, c_tab_nb, c_tab_sql = st.tabs(["Python", "Notebook", "SQL"])
             with c_tab_py:
                 sec_names = {t: f"data/{t}.csv" for t in st.session_state.secondary_dfs.keys()}
                 py_script_str = generate_python_script(current_plan, secondary_filenames=sec_names)
-                st.download_button(
-                    "📥 Download pipeline.py",
-                    data=py_script_str,
-                    file_name="pipeline.py",
-                    mime="text/x-python"
-                )
+                st.download_button("⬇ pipeline.py", data=py_script_str, file_name="pipeline.py", mime="text/x-python")
                 st.code(py_script_str, language="python")
-
             with c_tab_nb:
                 nb_script_str = generate_jupyter_notebook(current_plan)
-                st.download_button(
-                    "📥 Download pipeline_notebook.ipynb",
-                    data=nb_script_str,
-                    file_name="pipeline_notebook.ipynb",
-                    mime="application/x-ipynb+json"
-                )
-                st.caption("Interactive Jupyter Notebook JSON preview:")
+                st.download_button("⬇ pipeline_notebook.ipynb", data=nb_script_str,
+                                   file_name="pipeline_notebook.ipynb", mime="application/x-ipynb+json")
                 st.code(nb_script_str, language="json")
-
             with c_tab_sql:
                 sql_script_str = generate_sql_script(current_plan)
-                st.download_button(
-                    "📥 Download pipeline_sql.sql",
-                    data=sql_script_str,
-                    file_name="pipeline_sql.sql",
-                    mime="text/x-sql"
-                )
+                st.download_button("⬇ pipeline_sql.sql", data=sql_script_str, file_name="pipeline_sql.sql", mime="text/x-sql")
                 st.code(sql_script_str, language="sql")
 
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Final Row Count", len(st.session_state.current_df))
-        m2.metric("Final Column Count", len(st.session_state.current_df.columns))
-        m3.metric("SQLite Table", "clean_data (in data/pipelines.db)")
-
-        st.markdown("---")
-        st.subheader("💾 Download & Export Artifacts")
-
-        col_dl1, col_dl2, col_dl3 = st.columns(3)
-
-        with col_dl1:
-            csv_data = st.session_state.current_df.to_csv(index=False).encode("utf-8")
-            st.download_button(
-                "📥 Download Clean CSV",
-                data=csv_data,
-                file_name="clean_dataset.csv",
-                mime="text/csv"
-            )
-
-        with col_dl2:
-            parquet_buffer = io.BytesIO()
-            st.session_state.current_df.to_parquet(parquet_buffer, index=False)
-            st.download_button(
-                "📥 Download Clean Parquet",
-                data=parquet_buffer.getvalue(),
-                file_name="clean_dataset.parquet",
-                mime="application/octet-stream"
-            )
-
-        with col_dl3:
-            plan = PipelinePlan(
-                name="Data Pipeline Plan",
-                workflow=st.session_state.workflow,
-                steps=st.session_state.pipeline_steps
-            )
-            plan_json_str = json.dumps(plan.model_dump(), indent=2)
-            st.download_button(
-                "📋 Download Pipeline Plan (JSON)",
-                data=plan_json_str,
-                file_name="pipeline_plan.json",
-                mime="application/json"
-            )
-
-        with st.expander("🔍 Query SQLite Table Directly", expanded=False):
-            executor = PipelineExecutor(db_path="data/pipelines.db")
-            sql_query = st.text_area("SQL Query", value="SELECT * FROM clean_data LIMIT 10")
-            if st.button("Run Query"):
+        with st.expander("Saved database table"):
+            st.caption("The result is also saved as clean_data in data/pipelines.db.")
+            if st.button("Show first 50 rows", key="btn_show_db"):
                 try:
-                    df_queried = executor.read_from_sqlite("clean_data", limit=50)
-                    st.dataframe(df_queried, use_container_width=True)
+                    show_df(PipelineExecutor(db_path="data/pipelines.db").read_from_sqlite("clean_data", limit=50))
                 except Exception as e:
-                    st.error(f"SQL Error: {e}")
+                    callout(f"Could not read the table: {e}", "stop")
 
-        if st.button("Start New Pipeline 🔄"):
-            st.session_state.stage = 1
-            st.session_state.raw_df = None
-            st.session_state.current_df = None
-            st.session_state.secondary_dfs = {}
-            st.session_state.secondary_profiles = {}
-            st.session_state.pipeline_steps = []
-            st.session_state.custom_requests = []
-            st.session_state.rec_shown = None
+        st.write("")
+        if st.button("Start a new pipeline", key="btn_new_pipeline"):
+            full_reset()
             st.rerun()

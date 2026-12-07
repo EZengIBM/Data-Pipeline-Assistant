@@ -50,7 +50,8 @@ def detect_string_issues(series: pd.Series) -> Tuple[int, int, bool, bool, bool]
         if val != stripped:
             whitespace_count += 1
 
-        if stripped and any(c.isalpha() for c in stripped):
+        # Placeholders like N/A vs n/a say nothing about a column's casing, so they are not counted
+        if stripped and lower_val not in NULL_SENTINELS and any(c.isalpha() for c in stripped):
             if stripped.isupper():
                 casing_seen.add("UPPER")
             elif stripped.islower():
@@ -136,7 +137,8 @@ def profile_dataset(df: pd.DataFrame) -> DatasetProfile:
             blank_count = b_cnt
             if ws_cnt > 0:
                 issues.append("leading_trailing_whitespace")
-            if mixed_case:
+            # Letters in a numeric or date column come from placeholders like "N/A", so casing is not an issue there
+            if mixed_case and not pot_num and not pot_date:
                 issues.append("inconsistent_casing")
             if pot_num:
                 issues.append("numeric_as_text")
@@ -190,6 +192,25 @@ def profile_dataset(df: pd.DataFrame) -> DatasetProfile:
     )
 
 
+def _json_to_dataframe(payload: Any) -> pd.DataFrame:
+    """Flatten parsed JSON into a table. Accepts a list of records, a dict wrapping one list of records
+    (e.g. {"data": [...]}), a dict of equal-length columns, or a single record."""
+    if isinstance(payload, dict):
+        list_keys = [k for k, v in payload.items() if isinstance(v, list) and v and all(isinstance(i, dict) for i in v)]
+        if len(list_keys) == 1:
+            payload = payload[list_keys[0]]
+        elif all(isinstance(v, list) for v in payload.values()) and payload:
+            return pd.DataFrame(payload)
+        else:
+            payload = [payload]
+    if isinstance(payload, list):
+        if payload and not all(isinstance(i, dict) for i in payload):
+            return pd.DataFrame({"value": payload})
+        # json_normalize flattens nested objects into dotted column names such as "address.city"
+        return pd.json_normalize(payload)
+    raise ValueError("JSON must contain a list of records or an object of columns")
+
+
 def load_dataset_from_file(file_obj, filename: str) -> pd.DataFrame:
     """Load a dataset from uploaded file object safely."""
     lower_name = filename.lower()
@@ -199,5 +220,25 @@ def load_dataset_from_file(file_obj, filename: str) -> pd.DataFrame:
         return pd.read_excel(file_obj)
     elif lower_name.endswith(".parquet"):
         return pd.read_parquet(file_obj)
+    elif lower_name.endswith((".jsonl", ".ndjson")):
+        import json
+        raw = file_obj.read() if hasattr(file_obj, "read") else open(file_obj, "rb").read()
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8-sig")
+        return _json_to_dataframe([json.loads(line) for line in raw.splitlines() if line.strip()])
+    elif lower_name.endswith(".json"):
+        import json
+        raw = file_obj.read() if hasattr(file_obj, "read") else open(file_obj, "rb").read()
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8-sig")
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            # Newline-delimited JSON saved with a .json extension
+            payload = [json.loads(line) for line in raw.splitlines() if line.strip()]
+        df = _json_to_dataframe(payload)
+        if df.empty:
+            raise ValueError("JSON file contains no records")
+        return df
     else:
         return pd.read_csv(file_obj)

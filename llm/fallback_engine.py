@@ -183,13 +183,14 @@ class FallbackEngine:
             d_col = [col_names_lower[k] for k in col_names_lower if "admission" in k or "date" in k][0]
             feature_cards.append(ProposalCard(
                 id=f"prop_feat_days_{uuid.uuid4().hex[:6]}",
-                title=f"Calculate Days Elapsed Since Intake ({d_col})",
-                reason=f"Computes elapsed duration from intake date to present day.",
-                measured_impact="Adds time feature 'days_since_intake'",
+                title=f"Days since '{d_col}'",
+                reason=f"Age of each record measured from '{d_col}'.",
+                measured_impact="New recency column in days",
                 category="feature_engineering",
                 op=TransformOp(
                     op_type=OpType.ENGINEER_FEATURE,
-                    params={"new_column": "days_since_intake", "expression_type": "date_diff", "source_columns": [d_col]}
+                    params={"new_column": f"days_since_{d_col}".lower().replace(" ", "_"),
+                            "expression_type": "date_diff", "source_columns": [d_col]}
                 ),
                 estimated_rows_affected=profile.row_count
             ))

@@ -10,6 +10,7 @@ import zipfile
 from typing import Any, Dict, List, Optional
 import pandas as pd
 
+from core.formula import validate_formula
 from core.schema import OpType, PipelinePlan, PipelineStep, TransformOp, WorkflowType
 
 
@@ -35,6 +36,7 @@ def generate_python_script(
         '"""',
         '',
         'import os',
+        'import sqlite3',
         'import sys',
         'from typing import Dict, Any, Optional',
         'import numpy as np',
@@ -197,7 +199,21 @@ def generate_python_script(
             lines.append(f'    new_col = {repr(new_col)}')
             lines.append(f'    src_cols = {repr(src_cols)}')
             lines.append(f'    expr_type = {repr(expr_type)}')
-            lines.append('    if expr_type == "ratio" and len(src_cols) >= 2:')
+            if expr_type == "formula":
+                # Same evaluation as core/ops.py: validated scalar expression run through in-memory SQLite
+                validate_formula(params.get("expression", ""))
+                lines.append(f'    formula = {repr(params.get("expression", ""))}')
+                lines.append('    _tbl = df.copy()')
+                lines.append('    for _c in _tbl.columns:')
+                lines.append('        if pd.api.types.is_integer_dtype(_tbl[_c]) and not pd.api.types.is_bool_dtype(_tbl[_c]):')
+                lines.append('            _tbl[_c] = _tbl[_c].astype("float64")')
+                lines.append('    _con = sqlite3.connect(":memory:")')
+                lines.append('    _tbl.to_sql("input", _con, index=False)')
+                lines.append('    df[new_col] = pd.read_sql_query(f"SELECT ({formula}) AS value FROM input ORDER BY rowid", _con)["value"].to_numpy()')
+                lines.append('    _con.close()')
+            lines.append('    if expr_type == "formula":')
+            lines.append('        pass')
+            lines.append('    elif expr_type == "ratio" and len(src_cols) >= 2:')
             lines.append('        c1, c2 = src_cols[0], src_cols[1]')
             lines.append('        num = pd.to_numeric(df[c1], errors="coerce").fillna(0)')
             lines.append('        den = pd.to_numeric(df[c2], errors="coerce").replace(0, np.nan)')
@@ -459,7 +475,10 @@ def generate_sql_script(
             new_c = p.get("new_column", "feature_col")
             expr_type = p.get("expression_type", "ratio")
             srcs = p.get("source_columns", [])
-            if expr_type == "ratio" and len(srcs) >= 2:
+            if expr_type == "formula":
+                validate_formula(p.get("expression", ""))
+                calc = f"({p['expression']})"
+            elif expr_type == "ratio" and len(srcs) >= 2:
                 calc = f"ROUND(CAST({srcs[0]} AS FLOAT) / NULLIF(CAST({srcs[1]} AS FLOAT), 0), 4)"
             elif expr_type == "difference" and len(srcs) >= 2:
                 calc = f"(CAST({srcs[0]} AS FLOAT) - CAST({srcs[1]} AS FLOAT))"

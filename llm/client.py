@@ -18,6 +18,7 @@ from core.schema import (
 )
 from llm.candidates import build_candidate_pool
 from llm.fallback_engine import FallbackEngine
+from llm.server_backend import find_server_binary, get_shared_model
 from llm.prompts import (
     ETL_SYSTEM_PROMPT,
     build_pipeline_proposal_user_prompt,
@@ -69,6 +70,18 @@ def merge_into_pool(pool: Dict[str, List[ProposalCard]], new_cards: List[Proposa
     return added
 
 
+def profile_fingerprint(profile: DatasetProfile, secondary_tables: Optional[Dict[str, DatasetProfile]] = None) -> str:
+    """Identity of the data being profiled: column names, types, issues and counts, plus the secondary tables.
+
+    Row and column counts alone are not enough: two different datasets can share them (e.g. two 520-row samples)."""
+    def table_part(p: DatasetProfile):
+        return [p.row_count, p.duplicate_rows, p.total_null_cells,
+                [[c.name, c.dtype, c.null_count, c.unique_count, sorted(c.issues)] for c in p.columns]]
+    payload = [table_part(profile),
+               {name: table_part(sec) for name, sec in sorted((secondary_tables or {}).items())}]
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
 class LLMClient:
     """Manages local model inference, LoRA adapters, memory caching, and fallback routing."""
 
@@ -76,6 +89,7 @@ class LLMClient:
         self.models_dir = models_dir
         os.makedirs(models_dir, exist_ok=True)
         self.model = None
+        self.etl_lora_active = False
         self.current_workflow: WorkflowType = WorkflowType.ETL
         self._cache: Dict[str, List[ProposalCard]] = {}
         self._cat_cache: Dict[str, Dict[str, List[ProposalCard]]] = {}
@@ -86,6 +100,14 @@ class LLMClient:
         self.backend_status = "Fallback Engine (Active)"
         self._initialize_local_model()
 
+    @property
+    def _proposal_model(self):
+        """Model used by the older proposal-array prompts (pool, categorized and single custom proposals).
+
+        The ETL LoRA is trained on typed single actions only, so while it is loaded those prompts stay on the
+        rule engine; the model is used through ``generate_action`` instead."""
+        return None if self.etl_lora_active else self.model
+
     def _find_lora_path(self, workflow: WorkflowType = WorkflowType.ETL) -> Optional[str]:
         """Find the ETL Gemma adapter if present."""
         matches = glob.glob(os.path.join(self.models_dir, "gemma4-e2b-etl-lora*"))
@@ -93,28 +115,37 @@ class LLMClient:
 
     def _initialize_local_model(self):
         """Attempt to load the base GGUF model with the ETL LoRA adapter applied, if available."""
-        if not LLAMA_CPP_AVAILABLE:
-            self.backend_status = "Fallback Heuristic Engine (llama-cpp-python not installed)"
-            return
-
         base_path = os.path.join(self.models_dir, BASE_MODEL_GGUF)
         if not os.path.isfile(base_path):
             self.backend_status = f"Fallback Heuristic Engine (missing {BASE_MODEL_GGUF} in models/)"
             return
 
         lora_path = os.path.join(self.models_dir, ETL_LORA_GGUF)
+        lora_path = lora_path if os.path.isfile(lora_path) else None
+        adapter_note = "+ETL LoRA" if lora_path else ""
+
+        if LLAMA_CPP_AVAILABLE:
+            try:
+                self.model = Llama(model_path=base_path, lora_path=lora_path, n_ctx=2048, n_threads=4, verbose=False)
+                self.etl_lora_active = lora_path is not None
+                self.backend_status = f"Local Gemma 4 E2B GGUF {adapter_note} ({BASE_MODEL_GGUF})"
+            except Exception as e:
+                self.backend_status = f"Fallback Heuristic Engine (Init error: {str(e)[:40]})"
+                self.model = None
+            return
+
+        # No Python bindings: use llama.cpp's prebuilt llama-server binary (models/llama-server/) instead.
+        server_bin = find_server_binary(self.models_dir)
+        if not server_bin:
+            self.backend_status = "Fallback Heuristic Engine (install llama-cpp-python or place llama-server in models/llama-server/)"
+            return
         try:
-            self.model = Llama(
-                model_path=base_path,
-                lora_path=lora_path if os.path.isfile(lora_path) else None,
-                n_ctx=2048,
-                n_threads=4,
-                verbose=False
-            )
-            adapter_note = "+ETL LoRA" if os.path.isfile(lora_path) else ""
-            self.backend_status = f"Local Gemma 4 E2B GGUF {adapter_note} ({BASE_MODEL_GGUF})"
+            self.model = get_shared_model(server_bin, base_path, lora_path, n_ctx=2048, n_threads=4,
+                                          log_path=os.path.join(self.models_dir, "llama-server.log"))
+            self.etl_lora_active = lora_path is not None
+            self.backend_status = f"Local Gemma 4 E2B GGUF {adapter_note} via llama-server ({BASE_MODEL_GGUF})"
         except Exception as e:
-            self.backend_status = f"Fallback Heuristic Engine (Init error: {str(e)[:40]})"
+            self.backend_status = f"Fallback Heuristic Engine (llama-server error: {str(e)[:60]})"
             self.model = None
 
     def _compute_cache_key(
@@ -127,8 +158,7 @@ class LLMClient:
         limit: int = 4
     ) -> str:
         """Generate cache hash for proposal requests."""
-        sec_keys = list(secondary_tables.keys()) if secondary_tables else []
-        content = f"{profile.row_count}_{profile.column_count}_{profile.duplicate_rows}_{profile.total_null_cells}_{workflow.value}_{len(applied_steps)}_{user_instruction or ''}_{sec_keys}_{limit}"
+        content = f"{profile_fingerprint(profile, secondary_tables)}_{workflow.value}_{len(applied_steps)}_{user_instruction or ''}_{limit}"
         return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
     def generate_proposals(
@@ -148,7 +178,7 @@ class LLMClient:
                 return self._cache[cache_key]
 
         # Try local ETL inference; the deterministic engine remains the fallback.
-        if self.model is not None:
+        if self._proposal_model is not None:
             try:
                 system_prompt = ETL_SYSTEM_PROMPT
                 sec_summaries = [
@@ -170,7 +200,7 @@ class LLMClient:
                 ]
 
                 with self._infer_lock:
-                    response = self.model.create_chat_completion(
+                    response = self._proposal_model.create_chat_completion(
                         messages=messages,
                         temperature=0.2,
                         max_tokens=600,
@@ -265,19 +295,20 @@ class LLMClient:
             if pool_key in self._pools or pool_key in self._pool_status and self._pool_status[pool_key]["state"] == "running":
                 return pool_key
             pool = {section: [] for section in POOL_SECTIONS}
-            for seed in (
-                build_candidate_pool(profile, secondary_tables),
-                FallbackEngine.generate_categorized_proposals(
-                    profile=profile,
-                    workflow=workflow,
-                    applied_steps=applied_steps,
-                    user_instruction=user_instruction,
-                    secondary_tables=secondary_tables,
-                    limit=10_000
-                ),
-            ):
-                for key in ("clean", "features", "join"):
-                    merge_into_pool(pool, seed.get(key, []))
+            candidates = build_candidate_pool(profile, secondary_tables)
+            rules = FallbackEngine.generate_categorized_proposals(
+                profile=profile,
+                workflow=workflow,
+                applied_steps=applied_steps,
+                user_instruction=user_instruction,
+                secondary_tables=secondary_tables,
+                limit=10_000
+            )
+            # Feature ideas the rule engine recognised from column meaning (BMI, pulse pressure, order value, ...) lead;
+            # the generic per-column candidates follow. Cleaning and joins keep candidates first.
+            for source, key in ((candidates, "clean"), (rules, "clean"), (rules, "features"),
+                                (candidates, "features"), (candidates, "join"), (rules, "join")):
+                merge_into_pool(pool, source.get(key, []))
             self._pools[pool_key] = pool
             self._pool_status[pool_key] = {"state": "running", "rounds": 0, "cards": sum(len(v) for v in pool.values())}
 
@@ -306,7 +337,7 @@ class LLMClient:
     ) -> None:
         """Background worker: ask the model for batches, focusing on each section in turn, until the pool is full."""
         try:
-            if self.model is None:
+            if self._proposal_model is None:
                 return
             for round_idx in range(self.POOL_MAX_ROUNDS):
                 with self._lock:
@@ -360,7 +391,7 @@ class LLMClient:
             secondary_tables=sec_summaries
         )
         with self._infer_lock:
-            response = self.model.create_chat_completion(
+            response = self._proposal_model.create_chat_completion(
                 messages=[
                     {"role": "system", "content": ETL_SYSTEM_PROMPT},
                     {"role": "user", "content": user_prompt}
@@ -387,7 +418,7 @@ class LLMClient:
             user_prompt = "Calculate custom feature"
 
         # Try LLM if available
-        if self.model is not None:
+        if self._proposal_model is not None:
             try:
                 cards = self.generate_proposals(
                     profile=profile,
@@ -409,6 +440,22 @@ class LLMClient:
             workflow=workflow
         )
 
+    def generate_action(self, df, user_prompt: str):
+        """Ask the fine-tuned model for one typed action (patch / derive_column / inspection / clarification /
+        refusal) and validate it against ``df``. Returns None when no model is loaded or inference fails, so the
+        caller can fall back to the rule-based path; otherwise an ``ActionResult``."""
+        if self.model is None or not user_prompt or not user_prompt.strip():
+            return None
+        from llm.action_adapter import build_action_messages, parse_action
+        try:
+            with self._infer_lock:
+                response = self.model.create_chat_completion(
+                    messages=build_action_messages(df, user_prompt.strip()),
+                    temperature=0.0, max_tokens=400, response_format={"type": "json_object"})
+            return parse_action(response["choices"][0]["message"]["content"], df, user_prompt)
+        except Exception:
+            return None
+
     def generate_custom_tool_proposals(
         self,
         profile: DatasetProfile,
@@ -427,7 +474,7 @@ class LLMClient:
             and re.findall(r"[a-z0-9]+", c.name.lower())
             for c in profile.columns
         )
-        if names_a_column or self.model is None:
+        if names_a_column or self._proposal_model is None:
             return FallbackEngine.synthesize_custom_proposals(
                 profile=profile,
                 user_prompt=user_prompt,
@@ -449,7 +496,7 @@ class LLMClient:
                 column_values=column_value_samples(profile)
             )
             with self._infer_lock:
-                response = self.model.create_chat_completion(
+                response = self._proposal_model.create_chat_completion(
                     messages=[
                         {"role": "system", "content": ETL_SYSTEM_PROMPT},
                         {"role": "user", "content": llm_prompt}
