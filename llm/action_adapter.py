@@ -80,6 +80,35 @@ def _referenced_columns(op_type: str, params: Dict[str, Any]) -> List[str]:
     return refs
 
 
+def _column_resolver(df: pd.DataFrame):
+    """Map a column name the model wrote to the real one: exact, else ignoring surrounding spaces and case.
+
+    Real headers often carry stray whitespace (' Patient Full Name'), which the model naturally drops."""
+    exact = set(df.columns)
+    loose: Dict[str, List[Any]] = {}
+    for col in df.columns:
+        loose.setdefault(str(col).strip().casefold(), []).append(col)
+
+    def resolve(name: Any) -> Any:
+        if name in exact or not isinstance(name, str):
+            return name
+        matches = loose.get(name.strip().casefold(), [])
+        return matches[0] if len(matches) == 1 else name
+    return resolve
+
+
+def _resolve_params(params: Dict[str, Any], resolve) -> Dict[str, Any]:
+    out = dict(params)
+    if isinstance(out.get("columns"), list):
+        out["columns"] = [resolve(c) for c in out["columns"]]
+    if isinstance(out.get("column"), str):
+        out["column"] = resolve(out["column"])
+    for key in ("casts", "mapping"):
+        if isinstance(out.get(key), dict):
+            out[key] = {resolve(k): v for k, v in out[key].items()}
+    return out
+
+
 def _patch_card(action: Dict[str, Any], df: pd.DataFrame, request: str) -> ActionResult:
     op = action.get("op")
     if not isinstance(op, dict):
@@ -88,7 +117,7 @@ def _patch_card(action: Dict[str, Any], df: pd.DataFrame, request: str) -> Actio
     params = op.get("params", {})
     if op_type not in PATCH_PARAMS or not isinstance(params, dict):
         return _invalid(f"Unsupported operation: {op_type or 'none'}.")
-    params = {k: v for k, v in params.items() if k in PATCH_PARAMS[op_type]}
+    params = _resolve_params({k: v for k, v in params.items() if k in PATCH_PARAMS[op_type]}, _column_resolver(df))
     missing = [c for c in _referenced_columns(op_type, params) if c not in df.columns]
     if missing:
         return _invalid("The model referred to columns that don't exist: " + ", ".join(map(str, missing)))

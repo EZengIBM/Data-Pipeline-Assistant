@@ -135,6 +135,17 @@ class TestActionAdapter(unittest.TestCase):
             with self.subTest(action=action):
                 self.assertEqual(parse_action(action, self.df).kind, "invalid")
 
+    def test_model_dropping_header_whitespace_still_matches_the_column(self):
+        df = pd.DataFrame({" Patient Full Name": ["linda smith", "David"], "Weight": [1, 2]})
+        result = parse_action({"kind": "patch", "op": {"op_type": "standardize_case",
+                              "params": {"columns": ["Patient Full Name"], "case": "upper"}}}, df, "upper case names")
+        self.assertEqual(result.kind, "patch")
+        self.assertEqual(result.cards[0].op.params["columns"], [" Patient Full Name"])
+        out, _ = apply_op(df, result.cards[0].op)
+        self.assertEqual(out[" Patient Full Name"].tolist(), ["LINDA SMITH", "DAVID"])
+        self.assertEqual(parse_action({"kind": "patch", "op": {"op_type": "trim_text", "params": {"columns": ["ghost"]}}},
+                                      df).kind, "invalid")
+
     def test_unknown_patch_params_are_dropped(self):
         result = parse_action({"kind": "patch", "op": {"op_type": "trim_text",
                                "params": {"columns": ["name"], "evil": "x"}}}, self.df)
