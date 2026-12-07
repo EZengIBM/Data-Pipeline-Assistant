@@ -26,7 +26,7 @@ Needs Python 3.10+ (no GPU, no model download, no API key). The rule-based engin
 git clone https://github.com/EZengIBM/Data-Pipeline-Assistant.git
 cd Data-Pipeline-Assistant
 python -m venv .venv
-# Windows: .venv\Scriptsctivate     macOS/Linux: source .venv/bin/activate
+# Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m streamlit run app_ui.py
 ```
