@@ -36,11 +36,24 @@ Then open http://localhost:8501. Your data stays on your computer.
 
 Without model files, the "Ask for a change" box uses simple rules. With them, it understands free-form requests ("add a column for weight in pounds"). Everything runs locally through llama.cpp.
 
-Put these in `models/` (they are not stored in git because of their size):
+**Install from a shared folder** (network drive, USB stick, cloud-synced folder, or a web URL):
+```bash
+python setup_model.py install "D:/shared/gemma-etl"      # or https://example.com/gemma-etl
+python setup_model.py status                              # check what is installed
+```
+It copies the files into `models/`, checks their SHA-256, and unpacks the llama.cpp runtime for your OS. Set the `MODEL_SOURCE` environment variable to skip the argument.
 
-- `gemma-4-E2B-it-Q4_K_M.gguf`: Gemma 4 E2B Instruct, quantized (about 3 GB). Gemma is under Google's license; get the weights from Google and convert them as described in `CLAUDE.md`.
+**Create the shared folder** (on a machine that already has the files in `models/`):
+```bash
+python setup_model.py package "D:/shared/gemma-etl"
+```
+Run it once on each OS (Windows, macOS, Linux) you want to support; the runtime zips and one manifest accumulate in the same folder.
+
+**By hand**, `models/` needs:
+
+- `gemma-4-E2B-it-Q4_K_M.gguf`: Gemma 4 E2B Instruct, quantized (about 3 GB). Gemma is under Google's license; see `CLAUDE.md` for converting it.
 - `gemma4-e2b-etl-lora.gguf`: the ETL adapter (about 47 MB), built with `training/train_lora.py`.
-- A llama.cpp `llama-server` binary in `models/llama-server/` (from the llama.cpp releases page; the build must support Gemma 4), or `pip install llama-cpp-python`.
+- A llama.cpp `llama-server` in `models/llama-server/` (release b13041 or newer), or `pip install llama-cpp-python`.
 
 The sidebar shows which engine is active. If anything is missing, the app falls back to the rules.
 
