@@ -33,8 +33,10 @@ Optional training pipeline (needs network and the extra requirements files; do n
 python training/generate_verified_corpus.py --count 100 --output "Training Data"   # billed API calls; teacher defaults to claude-opus-5-5 (--model to override); add --limit 1 to smoke-test
 python training/train_lora.py --dataset "Training Data" --output_dir models/gemma4-e2b-etl-lora --epochs 1   # add --dry_run to validate only
 python training/generate_verified_corpus.py --test-set 50 --model claude-advantage-assist   # held-out set -> "Testing Data/test_NNN" (billed)
-python training/score_model.py [--engine model|rules|app]   # score on "Testing Data"; report -> Testing Data/score_<engine>.json
+python training/score_model.py [--engine model|base|rules|app]   # score on "Testing Data"; report -> Testing Data/score_<engine>.json
 ```
+
+Training with tracking and recovery (12 GB GPU; uses `.venv-train`): `training/run_with_retries.sh --output_dir models/lora-v2 --epochs 2 --eval_steps 250 --save_steps 250` resumes from the newest checkpoint if the process dies. `train_lora.py` holds out 4% of the training datasets for validation (never "Testing Data"), logs loss and token accuracy for train and validation to `<output_dir>/metrics.jsonl`, and the training step scores only the answer tokens' logits (same loss, about 1.5 GB less memory). `python training/plot_training.py --metrics models/lora-v2/metrics.jsonl` writes `plots/training_curves.png` and, when `Testing Data/score_base.json` and `score_model.json` exist, `plots/test_comparison.png`. For scoring, a Vulkan build of llama.cpp in `models/llama-server-gpu/` (set `LLAMA_SERVER_BIN`) is about 10x faster than the CPU build. `--engine base` scores the GGUF without the LoRA. Last result on the 1,068-request test set: base 1.8%, fine-tuned 94.6%.
 
 ## Architecture
 

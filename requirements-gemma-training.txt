@@ -4,3 +4,4 @@ transformers>=4.57.0
 peft>=0.17.0
 datasets>=3.0.0
 accelerate>=1.0.0
+matplotlib>=3.8  # training/plot_training.py

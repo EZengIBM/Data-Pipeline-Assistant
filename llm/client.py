@@ -85,8 +85,9 @@ def profile_fingerprint(profile: DatasetProfile, secondary_tables: Optional[Dict
 class LLMClient:
     """Manages local model inference, LoRA adapters, memory caching, and fallback routing."""
 
-    def __init__(self, models_dir: str = "models"):
+    def __init__(self, models_dir: str = "models", use_lora: bool = True):
         self.models_dir = models_dir
+        self.use_lora = use_lora  # False loads the plain base model, e.g. to score it against the fine-tuned one
         os.makedirs(models_dir, exist_ok=True)
         self.model = None
         self.etl_lora_active = False
@@ -121,7 +122,7 @@ class LLMClient:
             return
 
         lora_path = os.path.join(self.models_dir, ETL_LORA_GGUF)
-        lora_path = lora_path if os.path.isfile(lora_path) else None
+        lora_path = lora_path if (self.use_lora and os.path.isfile(lora_path)) else None
         adapter_note = "+ETL LoRA" if lora_path else ""
 
         if LLAMA_CPP_AVAILABLE:

@@ -77,7 +77,10 @@ class LlamaServerModel:
     def create_chat_completion(self, messages: List[Dict[str, str]], temperature: float = 0.2,
                                max_tokens: int = 512, response_format: Optional[Dict[str, Any]] = None,
                                **_ignored: Any) -> Dict[str, Any]:
-        body: Dict[str, Any] = {"messages": messages, "temperature": temperature, "max_tokens": max_tokens}
+        # Gemma 4 "thinks" before answering by default and can use the whole token budget doing so. Training
+        # rendered every example with thinking off, so ask for the same here.
+        body: Dict[str, Any] = {"messages": messages, "temperature": temperature, "max_tokens": max_tokens,
+                                "chat_template_kwargs": {"enable_thinking": False}}
         if response_format:
             body["response_format"] = response_format
         request = urllib.request.Request(f"{self.base_url}/v1/chat/completions", method="POST",

@@ -2,6 +2,7 @@
 
 Usage:
     python training/score_model.py                          # model in models/, test set in "Testing Data"
+    python training/score_model.py --engine base            # the same GGUF WITHOUT the LoRA: the before-training baseline
     python training/score_model.py --engine rules           # score the rule fallback instead, for comparison
     python training/score_model.py --engine app             # model first, rules on failure (what users get)
     python training/score_model.py --limit 5 --out "Testing Data/score_quick.json"
@@ -151,10 +152,10 @@ def judge(item: dict[str, Any], raw: str, df: pd.DataFrame) -> dict[str, Any]:
 
 
 # --- engines -----------------------------------------------------------------------------------------------------------
-def model_engine(models_dir: str) -> Callable[[pd.DataFrame, str], str]:
-    """The app's model, called exactly as LLMClient.generate_action calls it."""
+def model_engine(models_dir: str, use_lora: bool = True) -> Callable[[pd.DataFrame, str], str]:
+    """The app's model, called exactly as LLMClient.generate_action calls it (use_lora=False: plain base model)."""
     from llm.client import LLMClient
-    client = LLMClient(models_dir=models_dir)
+    client = LLMClient(models_dir=models_dir, use_lora=use_lora)
     if client.model is None:
         raise SystemExit(f"No model loaded: {client.backend_status}")
     print(f"[model] {client.backend_status}", flush=True)
@@ -281,13 +282,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--test-dir", default="Testing Data")
     parser.add_argument("--models-dir", default="models")
-    parser.add_argument("--engine", choices=("model", "rules", "app"), default="model")
+    parser.add_argument("--engine", choices=("model", "base", "rules", "app"), default="model",
+                        help="model = fine-tuned (base + LoRA); base = the same GGUF without the LoRA; "
+                             "rules = rule fallback; app = model then rules")
     parser.add_argument("--limit", type=int, help="Score only the first N requests")
     parser.add_argument("--out", help="Report path (default: <test-dir>/score_<engine>.json)")
     parser.add_argument("--show-failures", type=int, default=15)
     args = parser.parse_args()
 
-    ask = {"model": lambda: model_engine(args.models_dir), "rules": rules_engine,
+    ask = {"model": lambda: model_engine(args.models_dir), "base": lambda: model_engine(args.models_dir, use_lora=False),
+           "rules": rules_engine,
            "app": lambda: app_engine(args.models_dir)}[args.engine]()
     summary, rows = run(Path(args.test_dir), ask, args.limit)
     failures = [r for r in rows if not r["correct"]]
