@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_253",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "TRIP_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        25301,
+        25302,
+        25303,
+        25304
+      ]
+    },
+    {
+      "name": "distance_km",
+      "dtype": "float64",
+      "sample_values": [
+        5.856,
+        99.311,
+        64.166,
+        23.882
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        6.44,
+        85.87,
+        80.05,
+        24.54
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "Patient Age",
+      "dtype": "str",
+      "sample_values": [
+        "33 yrs",
+        "81yrs",
+        "22",
+        "51 yrs"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "distance_km",
+    "source_unit": "km",
+    "target_column": "trip_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      3.63875,
+      61.708994,
+      39.870904,
+      14.839587,
+      56.579575,
+      49.833348,
+      64.343608,
+      16.185477,
+      14.144272,
+      75.341257,
+      22.73038,
+      33.887099
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"distance_km\" * 0.6213711922",
+    "statement": "derive trip_mi from distance_km (km to mi)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_int",
+    "casts": {
+      "Patient Age": "int"
+    },
+    "expected": {
+      "Patient Age": [
+        33.0,
+        81.0,
+        22.0,
+        51.0,
+        52.0,
+        87.0,
+        80.0,
+        null,
+        71.0,
+        23.0,
+        85.0,
+        88.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "TRIP_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "distance_km",
+        "dtype": "float64"
+      },
+      {
+        "name": "measurement",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

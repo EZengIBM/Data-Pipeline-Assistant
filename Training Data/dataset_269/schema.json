@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_269",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "batch_id",
+      "dtype": "int64",
+      "sample_values": [
+        26901,
+        26902,
+        26903,
+        26904
+      ]
+    },
+    {
+      "name": "Volume (L)",
+      "dtype": "float64",
+      "sample_values": [
+        130.855,
+        71.706,
+        55.551,
+        6.739
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        152.17,
+        79.81,
+        60.34,
+        7.98
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "distance_text",
+      "dtype": "str",
+      "sample_values": [
+        "146.4 km",
+        "15.5km",
+        "105.2",
+        "364.9 km"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Volume (L)",
+    "source_unit": "l",
+    "target_column": "batch_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      34.568234,
+      18.942721,
+      14.675022,
+      1.780255,
+      16.144875,
+      47.47753,
+      23.723179,
+      0.861465,
+      36.430647,
+      2.321544,
+      34.710623,
+      36.069788
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Volume (L)\" * 0.2641720524",
+    "statement": "derive batch_gal from Volume (L) (l to gal)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_float",
+    "casts": {
+      "distance_text": "float"
+    },
+    "expected": {
+      "distance_text": [
+        146.4,
+        15.5,
+        105.2,
+        364.9,
+        369.6,
+        327.6,
+        30.5,
+        null,
+        215.6,
+        283.4,
+        310.6,
+        248.1
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "batch_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "Volume (L)",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_251",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "PARCEL_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        25101,
+        25102,
+        25103,
+        25104
+      ]
+    },
+    {
+      "name": "ht_m",
+      "dtype": "float64",
+      "sample_values": [
+        40.257,
+        24.511,
+        11.569,
+        14.904
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        36.36,
+        26.65,
+        9.38,
+        15.65
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "weight_text",
+      "dtype": "str",
+      "sample_values": [
+        "118.7 kg",
+        "91.8kg",
+        "61.5",
+        "61.1 kg"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "ht_m",
+    "source_unit": "m",
+    "target_column": "parcel_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      132.076772,
+      80.416667,
+      37.956037,
+      48.897638,
+      144.058399,
+      283.838583,
+      287.801837,
+      91.87664,
+      142.700131,
+      303.746719,
+      247.093176,
+      169.206037
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"ht_m\" * 3.280839895",
+    "statement": "derive parcel_ft from ht_m (m to ft)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_float",
+    "casts": {
+      "weight_text": "float"
+    },
+    "expected": {
+      "weight_text": [
+        118.7,
+        91.8,
+        61.5,
+        61.1,
+        112.6,
+        84.6,
+        65.2,
+        null,
+        53.2,
+        69.8,
+        93.8,
+        112.3
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "PARCEL_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "ht_m",
+        "dtype": "float64"
+      },
+      {
+        "name": "measurement",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

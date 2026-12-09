@@ -16,6 +16,22 @@ def is_non_standard_column_name(name: str) -> bool:
     return bool(re.search(r"[^a-zA-Z0-9_]", name) or not name.islower())
 
 
+_NUMBER_TOKEN = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)")
+
+
+def _is_number_with_text(value: str) -> bool:
+    """True for a measurement with a short label around one number: '110 kg', '72.5kg', 'Age: 45 yrs'.
+    The number must sit at the start or end of the cell, so ids like 'A12B' and dates are not matched."""
+    found = _NUMBER_TOKEN.findall(value.replace(",", ""))
+    if len(found) != 1:
+        return False
+    rest = _NUMBER_TOKEN.sub("", value.replace(",", "")).strip()
+    if not rest or len(rest) > 12 or any(ch.isdigit() for ch in rest):
+        return False
+    unsigned = value.strip().lstrip("-$")
+    return bool(re.match(r"^[\d.]", unsigned) or re.search(r"\d$", unsigned))
+
+
 def detect_string_issues(series: pd.Series) -> Tuple[int, int, bool, bool, bool]:
     """
     Inspect string series for:
@@ -64,6 +80,8 @@ def detect_string_issues(series: pd.Series) -> Tuple[int, int, bool, bool, bool]
         # Check numeric pattern (e.g., "$1,234.50", "45.2%")
         clean_num = re.sub(r"[\$,% ]", "", stripped)
         if clean_num and re.match(r"^-?\d+(\.\d+)?$", clean_num):
+            num_matches += 1
+        elif _is_number_with_text(stripped):
             num_matches += 1
 
         # Check date pattern (e.g. YYYY-MM-DD, MM/DD/YYYY, DD-Mon-YYYY)

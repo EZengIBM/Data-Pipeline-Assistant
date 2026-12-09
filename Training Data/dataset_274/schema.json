@@ -1,0 +1,154 @@
+{
+  "dataset_id": "dataset_274",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "Asset ID",
+      "dtype": "int64",
+      "sample_values": [
+        27401,
+        27402,
+        27403,
+        27404
+      ]
+    },
+    {
+      "name": "Volume (L)",
+      "dtype": "float64",
+      "sample_values": [
+        9.797,
+        132.895,
+        58.036,
+        167.246
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        10.32,
+        123.91,
+        49.37,
+        170.33
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "distance_text",
+      "dtype": "str",
+      "sample_values": [
+        "150.8 km",
+        "333.5km",
+        "190.8",
+        "302.6 km"
+      ]
+    },
+    {
+      "name": "Total Cost ($)",
+      "dtype": "str",
+      "sample_values": [
+        "$1,767.33",
+        "$2,431.20",
+        "1307.17",
+        "$3,860.02"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Volume (L)",
+    "source_unit": "l",
+    "target_column": "asset_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      2.588094,
+      35.107145,
+      15.331489,
+      44.181719,
+      42.183257,
+      9.344294,
+      3.020279,
+      44.905815,
+      34.958944,
+      8.316136,
+      44.567939,
+      37.012354
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Volume (L)\" * 0.2641720524",
+    "statement": "derive asset_gal from Volume (L) (l to gal)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "multi",
+    "casts": {
+      "distance_text": "float",
+      "Total Cost ($)": "float"
+    },
+    "expected": {
+      "distance_text": [
+        150.8,
+        333.5,
+        190.8,
+        302.6,
+        345.8,
+        1.8,
+        13.8,
+        null,
+        115.9,
+        161.8,
+        82.2,
+        263.6
+      ],
+      "Total Cost ($)": [
+        1767.33,
+        2431.2,
+        1307.17,
+        3860.02,
+        3768.93,
+        3083.35,
+        3072.82,
+        null,
+        413.16,
+        2743.66,
+        1469.44,
+        3426.9
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "Asset ID",
+        "dtype": "int64"
+      },
+      {
+        "name": "Volume (L)",
+        "dtype": "float64"
+      },
+      {
+        "name": "reading",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

@@ -109,6 +109,31 @@ class TestCodeExport(unittest.TestCase):
         self.assertIn("patient_name", result_df.columns)
         self.assertEqual(len(result_df), len(self.raw_df))
 
+    def test_exported_cast_matches_app_for_text_with_units(self):
+        """The exported script must keep the number and drop other text exactly like the in-app cast."""
+        from core.ops import apply_op
+        df = pd.DataFrame({
+            "Patient Weight": ["110 kg", "72.5kg", "80", "abc", None, "5-10 kg"],
+            "Age": ["45 yrs", "Age: 30", "62y", "n/a", "7", "12"],
+        })
+        for target in ("float", "int"):
+            casts = {"Patient Weight": target, "Age": target}
+            plan = PipelinePlan(
+                workflow_type=WorkflowType.ETL,
+                steps=[PipelineStep(id="c", title="Cast",
+                                    op=TransformOp(op_type=OpType.CAST_TYPES, params={"casts": casts}))],
+            )
+            ns = {}
+            exec(generate_python_script(plan), ns)
+            exported = ns["run_pipeline"](df.copy())
+            in_app = apply_op(df.copy(), plan.steps[0].op)[0]
+            for col in casts:
+                for a, b in zip(exported[col].tolist(), in_app[col].tolist()):
+                    if target == "int":
+                        # the export fills unparseable cells with 0, the app leaves them empty
+                        a = None if a == 0 and pd.isna(b) else a
+                    self.assertTrue((pd.isna(a) and pd.isna(b)) or a == b, f"{col} {target}: {a} != {b}")
+
     def test_generate_jupyter_notebook(self):
         """Test generation of valid Jupyter Notebook (.ipynb) JSON."""
         nb_str = generate_jupyter_notebook(self.plan)

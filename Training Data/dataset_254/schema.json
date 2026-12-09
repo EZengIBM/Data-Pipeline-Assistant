@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_254",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "record_id",
+      "dtype": "int64",
+      "sample_values": [
+        25401,
+        25402,
+        25403,
+        25404
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        1.76,
+        36.512,
+        109.492,
+        63.912
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        1.74,
+        31.65,
+        103.01,
+        68.56
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "Items Shipped",
+      "dtype": "float64",
+      "sample_values": [
+        33.0,
+        6.0,
+        32.0,
+        11.0
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "volume_l",
+    "source_unit": "l",
+    "target_column": "record_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      0.464943,
+      9.64545,
+      28.924726,
+      16.883764,
+      37.284979,
+      34.547364,
+      1.896755,
+      10.833432,
+      41.337114,
+      16.111853,
+      41.862024,
+      19.797318
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"volume_l\" * 0.2641720524",
+    "statement": "derive record_gal from volume_l (l to gal)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "float_to_int",
+    "casts": {
+      "Items Shipped": "int"
+    },
+    "expected": {
+      "Items Shipped": [
+        33.0,
+        6.0,
+        32.0,
+        11.0,
+        4.0,
+        24.0,
+        null,
+        21.0,
+        17.0,
+        5.0,
+        6.0,
+        11.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "record_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "volume_l",
+        "dtype": "float64"
+      },
+      {
+        "name": "reading",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

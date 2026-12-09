@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_265",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "Ward ID",
+      "dtype": "int64",
+      "sample_values": [
+        26501,
+        26502,
+        26503,
+        26504
+      ]
+    },
+    {
+      "name": "weight_kg",
+      "dtype": "float64",
+      "sample_values": [
+        150.549,
+        42.191,
+        98.975,
+        48.535
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        121.81,
+        41.01,
+        101.35,
+        45.42
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    },
+    {
+      "name": "Quantity (raw)",
+      "dtype": "str",
+      "sample_values": [
+        "36 units",
+        "182units",
+        "120",
+        "33 units"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "weight_kg",
+    "source_unit": "kg",
+    "target_column": "ward_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      331.903731,
+      93.015233,
+      218.202524,
+      107.001359,
+      46.103068,
+      212.741674,
+      107.735498,
+      264.166701,
+      180.887081,
+      47.174515,
+      242.135907,
+      269.678258
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"weight_kg\" * 2.2046226218",
+    "statement": "derive ward_lb from weight_kg (kg to lb)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_int",
+    "casts": {
+      "Quantity (raw)": "int"
+    },
+    "expected": {
+      "Quantity (raw)": [
+        36.0,
+        182.0,
+        120.0,
+        33.0,
+        155.0,
+        45.0,
+        48.0,
+        null,
+        88.0,
+        36.0,
+        31.0,
+        108.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "Ward ID",
+        "dtype": "int64"
+      },
+      {
+        "name": "weight_kg",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

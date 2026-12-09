@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_257",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Site ID",
+      "dtype": "int64",
+      "sample_values": [
+        25701,
+        25702,
+        25703,
+        25704
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        132.981,
+        2.264,
+        116.46,
+        141.922
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        161.21,
+        2.64,
+        96.41,
+        117.83
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "Height",
+      "dtype": "str",
+      "sample_values": [
+        "152 cm",
+        "166cm",
+        "167",
+        "168 cm"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "site_f",
+    "target_unit": "f",
+    "oracle_values": [
+      271.3658,
+      36.0752,
+      241.628,
+      287.4596,
+      120.7508,
+      146.6456,
+      330.9962,
+      352.3406,
+      343.193,
+      73.2326,
+      214.817,
+      123.773
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temp_c\" * 9 / 5 + 32",
+    "statement": "derive site_f from temp_c (c to f)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_float",
+    "casts": {
+      "Height": "float"
+    },
+    "expected": {
+      "Height": [
+        152.0,
+        166.0,
+        167.0,
+        168.0,
+        168.0,
+        195.0,
+        193.0,
+        null,
+        189.0,
+        168.0,
+        158.0,
+        183.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "Site ID",
+        "dtype": "int64"
+      },
+      {
+        "name": "temp_c",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

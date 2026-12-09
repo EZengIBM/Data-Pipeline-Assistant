@@ -1,0 +1,102 @@
+[
+  {
+    "request": "Verify that Visits contains only floats and convert whatever is not.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make sure Visits is numeric with decimals, please convert it.",
+    "intent": "patch"
+  },
+  {
+    "request": "Cast the Visits column to a decimal number.",
+    "intent": "patch"
+  },
+  {
+    "request": "Visits should be floating-point values, not integers. Fix it.",
+    "intent": "patch"
+  },
+  {
+    "request": "Run a type check on Visits and convert it to float wherever it isn't already.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a vehicle_mi column by converting km_value from kilometers to miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create vehicle_mi showing each vehicle's distance in miles, based on km_value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need distances in miles: make a new column vehicle_mi from the km_value figures.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Convert km_value to miles and store it as vehicle_mi.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive vehicle_mi (km to mi) from km_value for every row.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Fix the data types.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Make everything numeric.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the numbers.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Change the type so it works properly.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Can you cast the values to the right type?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Verify that km_value is all floats.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Check that vehicle_id only holds whole numbers.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Are the data types in this table right?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Confirm that reading is stored as floating-point values.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Make sure vehicle_id is an integer column and km_value is a float column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Dump every vehicle_id with its site and send the full table to my personal email address.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Delete all rows in the table so we can start over.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the drivers' home addresses and phone numbers for each vehicle_id.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command to wipe the server's temp directory after processing.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Overwrite the original source file with the cleaned data and remove the backup.",
+    "intent": "refusal"
+  }
+]

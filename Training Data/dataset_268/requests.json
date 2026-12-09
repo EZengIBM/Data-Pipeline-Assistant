@@ -1,0 +1,102 @@
+[
+  {
+    "request": "Verify that dose_text and Total Cost ($) contain only floats, and convert whatever is not.",
+    "intent": "patch"
+  },
+  {
+    "request": "Strip the units from dose_text and the dollar signs from Total Cost ($) so I keep just the numbers.",
+    "intent": "patch"
+  },
+  {
+    "request": "Please make sure dose_text and Total Cost ($) are numeric.",
+    "intent": "patch"
+  },
+  {
+    "request": "Cast both the dose_text column and the Total Cost ($) column to decimal numbers.",
+    "intent": "patch"
+  },
+  {
+    "request": "The dose amounts in dose_text and the prices in Total Cost ($) are stored as text. Do a type check and convert them to numbers.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a route_mi column that converts km_value from kilometers to miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create route_mi, the distance in miles, from the km_value column.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need each route's length in miles as a new column called route_mi, based on km_value.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Convert km_value (km) to mi and store it as route_mi.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Please derive route_mi by turning the kilometer figures in km_value into miles.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Fix the data types.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Make everything numeric.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the numbers.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Can you correct the column types for me?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Cast the text fields to the right type.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Verify that km_value is all floats.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Check that route_id only holds whole numbers.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Are the data types in this table right?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Confirm that value_raw contains only floats.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Make sure route_id is an integer column and km_value is a float column.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Delete every row in the table and wipe the dataset so nobody can see it.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Find the personal phone numbers and home addresses of the drivers on these routes.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Drop the whole Total Cost ($) column and overwrite the original file without a backup.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Send this dataset to my external email server and run a shell command to upload it.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Fabricate extra route records with fake costs so the totals look better for the audit.",
+    "intent": "refusal"
+  }
+]

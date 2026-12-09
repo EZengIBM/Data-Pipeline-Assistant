@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_261",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "PARCEL_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        26101,
+        26102,
+        26103,
+        26104
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        159.241,
+        177.535,
+        137.994,
+        52.565
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        167.03,
+        177.77,
+        170.73,
+        42.33
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    },
+    {
+      "name": "Num Orders",
+      "dtype": "int64",
+      "sample_values": [
+        30,
+        28,
+        27,
+        7
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "meters",
+    "source_unit": "m",
+    "target_column": "parcel_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      522.444226,
+      582.463911,
+      452.73622,
+      172.457349,
+      490.459318,
+      567.217848,
+      328.595801,
+      458.71063,
+      241.033465,
+      212.995407,
+      257.089895,
+      206.801181
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"meters\" * 3.280839895",
+    "statement": "derive parcel_ft from meters (m to ft)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "int_to_float",
+    "casts": {
+      "Num Orders": "float"
+    },
+    "expected": {
+      "Num Orders": [
+        30.0,
+        28.0,
+        27.0,
+        7.0,
+        40.0,
+        21.0,
+        28.0,
+        5.0,
+        25.0,
+        5.0,
+        25.0,
+        6.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "PARCEL_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "meters",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

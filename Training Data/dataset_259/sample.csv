@@ -1,0 +1,13 @@
+batch_id,volume_l,class,value_raw,operator,Days Admitted
+25901,76.249,B,61.33,  north depot,4 days
+25902,33.048,C,33.39,SOUTH DEPOT ,26days
+25903,21.658,A,22.69,N/A,8
+25904,158.738,B,141.47,  South Depot ,18 days
+25905,84.895,B,89.95,Central Depot  ,approx. 3 days
+25906,9.714,C,10.32,  South Depot ,16days
+25907,105.6,C,98.62,Central Depot  ,3
+25908,157.603,B,158.12,west depot,N/A
+25909,116.071,B,113.15,N/A,12days
+25910,91.445,B,78.98,EAST DEPOT,23days
+25911,14.316,A,13.07,EAST DEPOT,26 DAYS
+25912,149.075,B,140.95,west depot,27

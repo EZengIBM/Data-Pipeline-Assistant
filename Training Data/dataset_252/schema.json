@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_252",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "Station ID",
+      "dtype": "int64",
+      "sample_values": [
+        25201,
+        25202,
+        25203,
+        25204
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        102.937,
+        135.872,
+        47.334,
+        98.752
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        107.57,
+        162.17,
+        43.44,
+        98.54
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Unit Cost",
+      "dtype": "str",
+      "sample_values": [
+        "$1,854.56",
+        "$2,487.57",
+        "4312.35",
+        "$946.14"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "celsius",
+    "source_unit": "c",
+    "target_column": "station_f",
+    "target_unit": "f",
+    "oracle_values": [
+      217.2866,
+      276.5696,
+      117.2012,
+      209.7536,
+      193.2818,
+      312.116,
+      69.7244,
+      75.9776,
+      196.0232,
+      267.0782,
+      275.1296,
+      40.3322
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"celsius\" * 9 / 5 + 32",
+    "statement": "derive station_f from celsius (c to f)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "money_to_float",
+    "casts": {
+      "Unit Cost": "float"
+    },
+    "expected": {
+      "Unit Cost": [
+        1854.56,
+        2487.57,
+        4312.35,
+        946.14,
+        3110.47,
+        3198.67,
+        1649.97,
+        null,
+        2468.41,
+        3054.94,
+        2796.26,
+        2133.17
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "Station ID",
+        "dtype": "int64"
+      },
+      {
+        "name": "celsius",
+        "dtype": "float64"
+      },
+      {
+        "name": "reading",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

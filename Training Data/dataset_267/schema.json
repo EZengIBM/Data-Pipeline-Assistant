@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_267",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "SAMPLE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        26701,
+        26702,
+        26703,
+        26704
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        74.238,
+        107.248,
+        13.609,
+        20.699
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        86.68,
+        105.91,
+        12.84,
+        25.51
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "Num Orders",
+      "dtype": "int64",
+      "sample_values": [
+        29,
+        7,
+        15,
+        6
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      165.6284,
+      225.0464,
+      56.4962,
+      69.2582,
+      65.2712,
+      109.211,
+      262.4738,
+      105.8054,
+      262.4378,
+      257.8136,
+      182.2658,
+      223.016
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temp_c\" * 9 / 5 + 32",
+    "statement": "derive sample_f from temp_c (c to f)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "int_to_float",
+    "casts": {
+      "Num Orders": "float"
+    },
+    "expected": {
+      "Num Orders": [
+        29.0,
+        7.0,
+        15.0,
+        6.0,
+        26.0,
+        22.0,
+        31.0,
+        18.0,
+        18.0,
+        36.0,
+        35.0,
+        7.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "SAMPLE_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "temp_c",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

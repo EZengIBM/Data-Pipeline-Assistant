@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_260",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "MEMBER_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        26001,
+        26002,
+        26003,
+        26004
+      ]
+    },
+    {
+      "name": "weight_kg",
+      "dtype": "float64",
+      "sample_values": [
+        70.805,
+        29.383,
+        157.841,
+        100.814
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        65.29,
+        32.08,
+        157.75,
+        110.37
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Visits",
+      "dtype": "float64",
+      "sample_values": [
+        23.0,
+        26.0,
+        27.0,
+        12.0
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "weight_kg",
+    "source_unit": "kg",
+    "target_column": "member_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      156.098305,
+      64.778426,
+      347.979839,
+      222.256825,
+      196.749341,
+      202.849532,
+      333.405079,
+      331.603902,
+      34.914608,
+      273.276202,
+      202.880397,
+      360.746809
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"weight_kg\" * 2.2046226218",
+    "statement": "derive member_lb from weight_kg (kg to lb)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "float_to_int",
+    "casts": {
+      "Visits": "int"
+    },
+    "expected": {
+      "Visits": [
+        23.0,
+        26.0,
+        27.0,
+        12.0,
+        6.0,
+        40.0,
+        null,
+        36.0,
+        38.0,
+        11.0,
+        21.0,
+        16.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "MEMBER_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "weight_kg",
+        "dtype": "float64"
+      },
+      {
+        "name": "measurement",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

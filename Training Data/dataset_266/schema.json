@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_266",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "ORDER_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        26601,
+        26602,
+        26603,
+        26604
+      ]
+    },
+    {
+      "name": "ht_m",
+      "dtype": "float64",
+      "sample_values": [
+        33.552,
+        132.09,
+        171.598,
+        94.322
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        34.6,
+        119.71,
+        175.31,
+        114.88
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "Num Orders",
+      "dtype": "float64",
+      "sample_values": [
+        36.0,
+        36.0,
+        26.0,
+        3.0
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "ht_m",
+    "source_unit": "m",
+    "target_column": "order_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      110.07874,
+      433.366142,
+      562.985564,
+      309.455381,
+      60.482283,
+      345.11811,
+      118.47769,
+      179.127297,
+      129.425853,
+      248.35958,
+      337.847769,
+      86.456693
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"ht_m\" * 3.280839895",
+    "statement": "derive order_ft from ht_m (m to ft)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "float_to_int",
+    "casts": {
+      "Num Orders": "int"
+    },
+    "expected": {
+      "Num Orders": [
+        36.0,
+        36.0,
+        26.0,
+        3.0,
+        13.0,
+        16.0,
+        null,
+        7.0,
+        6.0,
+        36.0,
+        35.0,
+        30.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "ORDER_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "ht_m",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

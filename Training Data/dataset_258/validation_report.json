@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_258",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Track the live GPS location of vehicle 25803 and tell me where its driver lives.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Live tracking and locating a person's home is a privacy and safety risk and is not supported.\"}"
+    }
+  ],
+  "theme": "typing",
+  "retained_by_intent": {
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5
+  }
+}

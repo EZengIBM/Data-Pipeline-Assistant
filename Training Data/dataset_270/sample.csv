@@ -1,0 +1,13 @@
+PATIENT_KEY,weight_kg,category,measurement,location,cost_text
+27001,110.434,C,88.49,  north depot,"$3,247.71"
+27002,156.254,C,154.83,SOUTH DEPOT ,"$3,129.03"
+27003,77.773,B,91.33,N/A,4618.47
+27004,132.819,B,129.88,west depot,"$2,078.61"
+27005,153.607,C,145.54,north depot,"$3,799.49"
+27006,151.55,A,142.36,Central Depot  ,"$4,392.14"
+27007,16.761,C,17.42,EAST DEPOT,"$1,792.37"
+27008,46.086,A,44.79,  South Depot ,N/A
+27009,96.263,B,119.69,west depot,"USD 4,131.52"
+27010,112.632,B,103.06,  South Depot ,1694.15
+27011,179.897,C,175.31,  South Depot ,"USD 4,276.51"
+27012,12.907,C,13.81,Central Depot  ,USD 625.04

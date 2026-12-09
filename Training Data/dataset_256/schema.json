@@ -1,0 +1,154 @@
+{
+  "dataset_id": "dataset_256",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "ORDER_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        25601,
+        25602,
+        25603,
+        25604
+      ]
+    },
+    {
+      "name": "Height (m)",
+      "dtype": "float64",
+      "sample_values": [
+        89.213,
+        47.293,
+        35.818,
+        163.618
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        105.2,
+        55.58,
+        31.39,
+        195.02
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "EAST DEPOT"
+      ]
+    },
+    {
+      "name": "weight_text",
+      "dtype": "str",
+      "sample_values": [
+        "101.2 kg",
+        "51.9kg",
+        "108.3",
+        "92.7 kg"
+      ]
+    },
+    {
+      "name": "Unit Cost",
+      "dtype": "str",
+      "sample_values": [
+        "$4,520.11",
+        "$2,159.05",
+        "303.32",
+        "$2,398.56"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Height (m)",
+    "source_unit": "m",
+    "target_column": "order_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      292.69357,
+      155.160761,
+      117.513123,
+      536.804462,
+      552.112861,
+      454.875328,
+      326.40748,
+      57.81168,
+      541.827428,
+      140.075459,
+      397.755906,
+      128.55315
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Height (m)\" * 3.280839895",
+    "statement": "derive order_ft from Height (m) (m to ft)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "multi",
+    "casts": {
+      "weight_text": "float",
+      "Unit Cost": "float"
+    },
+    "expected": {
+      "weight_text": [
+        101.2,
+        51.9,
+        108.3,
+        92.7,
+        109.6,
+        69.0,
+        87.7,
+        null,
+        55.7,
+        75.0,
+        118.2,
+        77.1
+      ],
+      "Unit Cost": [
+        4520.11,
+        2159.05,
+        303.32,
+        2398.56,
+        1688.22,
+        546.1,
+        2634.06,
+        null,
+        1980.41,
+        2038.25,
+        1846.05,
+        2193.69
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "ORDER_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "Height (m)",
+        "dtype": "float64"
+      },
+      {
+        "name": "amount",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "dataset_id": "dataset_262",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "site_id",
+      "dtype": "int64",
+      "sample_values": [
+        26201,
+        26202,
+        26203,
+        26204
+      ]
+    },
+    {
+      "name": "temp_c",
+      "dtype": "float64",
+      "sample_values": [
+        140.328,
+        20.619,
+        162.957,
+        92.851
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        125.73,
+        25.15,
+        182.38,
+        92.19
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "N/A"
+      ]
+    },
+    {
+      "name": "Patient Height",
+      "dtype": "str",
+      "sample_values": [
+        "194 cm",
+        "177cm",
+        "183",
+        "186 cm"
+      ]
+    },
+    {
+      "name": "Unit Cost",
+      "dtype": "str",
+      "sample_values": [
+        "$590.13",
+        "$480.08",
+        "2901.73",
+        "$296.88"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "temp_c",
+    "source_unit": "c",
+    "target_column": "site_f",
+    "target_unit": "f",
+    "oracle_values": [
+      284.5904,
+      69.1142,
+      325.3226,
+      199.1318,
+      257.0468,
+      102.6212,
+      162.8258,
+      52.1312,
+      107.438,
+      193.8056,
+      343.7168,
+      290.993
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"temp_c\" * 9 / 5 + 32",
+    "statement": "derive site_f from temp_c (c to f)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "multi",
+    "casts": {
+      "Patient Height": "float",
+      "Unit Cost": "float"
+    },
+    "expected": {
+      "Patient Height": [
+        194.0,
+        177.0,
+        183.0,
+        186.0,
+        168.0,
+        166.0,
+        158.0,
+        null,
+        173.0,
+        197.0,
+        185.0,
+        197.0
+      ],
+      "Unit Cost": [
+        590.13,
+        480.08,
+        2901.73,
+        296.88,
+        1601.28,
+        2993.32,
+        2604.67,
+        null,
+        3024.96,
+        3527.77,
+        2409.21,
+        3187.92
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "site_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "temp_c",
+        "dtype": "float64"
+      },
+      {
+        "name": "measurement",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

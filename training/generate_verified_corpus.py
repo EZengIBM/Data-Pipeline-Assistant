@@ -437,6 +437,215 @@ def validate_sql_target(expression: str, df: pd.DataFrame, schema: dict[str, Any
             "verified_rows": len(values), "oracle_match": True}
 
 
+# --- Typing pack (datasets 251+) -------------------------------------------------------------------------------
+# Data-type validation: columns stored in the wrong type (measurements typed as text with unit labels, "$1,234.50", whole
+# numbers stored as decimals, integers where floats are wanted) and requests such as "verify that Patient Weight is all
+# floats". Each dataset carries ONE expected cast_types patch. Its result is known from the numbers the table was built
+# from (110 -> "110 kg"), not from core.ops, so the check is independent of the code under test.
+# A verification request about a column that already has the asked-for type needs no change: its answer is the inspection
+# "describe", which lists every column's type.
+TYPING_FIRST = 251
+TYPING_KINDS = ("units_to_float", "money_to_float", "units_to_int", "float_to_int", "int_to_float", "multi")
+TYPING_TEST_FIRST = 1271   # (1271 - 251) % 6 == 0, so the test kinds cycle the same way as training
+TYPING_TEST_START = 51     # typing test folders are test_051..., after the 50 test folders of the themed split
+# (name, header choices, unit label, low, high, decimals)
+TYPING_UNIT_FIELDS = (
+    ("weight", ("Patient Weight", "weight_text", "Body Weight (raw)"), "kg", 48, 132, 1),
+    ("height", ("Patient Height", "height_raw", "Height"), "cm", 150, 198, 0),
+    ("dose", ("Daily Dose", "dose_text", "Dose (raw)"), "mg", 5, 500, 0),
+    ("distance", ("Trip Distance", "distance_text", "dist_raw"), "km", 1, 400, 1),
+    ("temperature", ("Body Temp", "temp_text", "Temperature"), "C", 35.5, 40.5, 1),
+)
+TYPING_INT_FIELDS = (
+    ("age", ("Patient Age", "age_text", "Age"), "yrs", 18, 90),
+    ("stay", ("Days Admitted", "stay_text", "Length of Stay"), "days", 1, 30),
+    ("quantity", ("Units Sold", "qty_text", "Quantity (raw)"), "units", 1, 200),
+)
+TYPING_MONEY_HEADERS = ("Unit Cost", "cost_text", "Total Cost ($)", "price_raw")
+TYPING_COUNT_HEADERS = ("Visits", "visit_count", "Num Orders", "Items Shipped")
+TYPING_GENERIC_WORDS = {"text", "raw", "col", "unit", "value"}   # too common in requests to prove a column was named
+TYPING_CUES = ("float", "integer", "numeric", "number", "decimal", "type", "whole")
+
+
+def typing_kind(index: int) -> str:
+    return TYPING_KINDS[(index - TYPING_FIRST) % len(TYPING_KINDS)]
+
+
+def _unit_texts(rng: random.Random, values: list, unit: str) -> tuple[list[str], list]:
+    """Cells like '110 kg', '72.5kg', '80', 'approx. 65 kg' and one 'N/A', with the number each one stands for."""
+    texts, expected = [], []
+    for i, v in enumerate(values):
+        num = f"{v:g}"
+        if i in (0, 3): text = f"{num} {unit}"
+        elif i == 1: text = f"{num}{unit}"
+        elif i == 2: text = num
+        elif i == 7: text = "N/A"
+        elif i == 10: text = f"{num} {unit.upper()}"
+        else: text = rng.choice((f"{num} {unit}", f"{num}{unit}", num, f"approx. {num} {unit}"))
+        texts.append(text)
+        expected.append(None if text == "N/A" else float(v))
+    return texts, expected
+
+
+def _money_texts(rng: random.Random, values: list) -> tuple[list[str], list]:
+    texts, expected = [], []
+    for i, v in enumerate(values):
+        if i in (0, 1, 3): text = f"${v:,.2f}"
+        elif i == 2: text = f"{v:.2f}"
+        elif i == 7: text = "N/A"
+        elif i == 10: text = f"USD {v:,.2f}"
+        else: text = rng.choice((f"${v:,.2f}", f"{v:.2f}", f"USD {v:,.2f}"))
+        texts.append(text)
+        expected.append(None if text == "N/A" else float(v))
+    return texts, expected
+
+
+def build_typing_dataset(index: int, seed: int = 20261206) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """One data-typing dataset: the usual clean base table plus the mistyped column(s) of its kind. Deterministic."""
+    kind = typing_kind(index)
+    cycle = (index - TYPING_FIRST) // len(TYPING_KINDS)
+    df, schema = build_synthetic_dataset(index, seed)
+    rng = random.Random(f"typing-{seed}-{index}")
+    conv, n = schema["conversion_task"], len(df)
+    used = set(map(str, df.columns))
+    casts: dict[str, str] = {}
+    expected: dict[str, list] = {}
+
+    def fresh(choices: tuple) -> str:
+        name = rng.choice(choices)
+        while name in used:
+            name += "_2"
+        used.add(name)
+        return name
+
+    def add_unit_text_float() -> None:
+        _, headers, unit, lo, hi, dec = TYPING_UNIT_FIELDS[cycle % len(TYPING_UNIT_FIELDS)]
+        col = fresh(headers)
+        values = [round(rng.uniform(lo, hi), dec) if dec else float(rng.randint(int(lo), int(hi))) for _ in range(n)]
+        df[col], expected[col] = _unit_texts(rng, values, unit)
+        casts[col] = "float"
+
+    def add_money_text() -> None:
+        col = fresh(TYPING_MONEY_HEADERS)
+        df[col], expected[col] = _money_texts(rng, [round(rng.uniform(5, 4800), 2) for _ in range(n)])
+        casts[col] = "float"
+
+    if kind == "units_to_float":
+        add_unit_text_float()
+    elif kind == "money_to_float":
+        add_money_text()
+    elif kind == "units_to_int":
+        _, headers, unit, lo, hi = TYPING_INT_FIELDS[cycle % len(TYPING_INT_FIELDS)]
+        col = fresh(headers)
+        df[col], expected[col] = _unit_texts(rng, [rng.randint(lo, hi) for _ in range(n)], unit)
+        casts[col] = "int"
+    elif kind == "float_to_int":
+        col = fresh(TYPING_COUNT_HEADERS)
+        whole = [float(rng.randint(1, 40)) for _ in range(n)]
+        whole[6] = float("nan")            # a gap is fine: the integer column keeps it empty
+        df[col] = pd.Series(whole, dtype="float64")
+        expected[col] = [None if v != v else v for v in whole]
+        casts[col] = "int"
+    elif kind == "int_to_float":
+        col = fresh(TYPING_COUNT_HEADERS)
+        counts = [rng.randint(1, 40) for _ in range(n)]
+        df[col] = counts
+        expected[col] = [float(v) for v in counts]
+        casts[col] = "float"
+    else:  # multi: two mistyped columns named in one request
+        add_unit_text_float()
+        add_money_text()
+
+    ok = [{"name": str(c), "dtype": str(df[c].dtype)} for c in df.columns
+          if str(c) not in casts and pd.api.types.is_numeric_dtype(df[c]) and not pd.api.types.is_bool_dtype(df[c])]
+    task = _unit_task(df, conv)
+    if task["target_column"] in set(map(str, df.columns)):
+        raise ValueError(f"derived column {task['target_column']} already exists in dataset {index}")
+    schema = dict(schema)
+    schema.update({"columns": _schema_columns(df), "row_count": len(df), "theme": "typing", "conversion_task": task,
+                   "typing_task": {"kind": kind, "casts": casts, "expected": expected, "ok_columns": ok}})
+    validate_sql_target(task["reference_expression"], df, schema)
+    return df, schema
+
+
+def typing_test_dataset(n: int) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Held-out typing dataset ``n`` (folder test_NNN, n >= 51): another seed and index range than any training table."""
+    if n < TYPING_TEST_START:
+        raise ValueError(f"typing test folders start at test_{TYPING_TEST_START:03d}")
+    df, schema = build_typing_dataset(TYPING_TEST_FIRST + n - TYPING_TEST_START, TEST_SEED)
+    schema = dict(schema)
+    schema["dataset_id"], schema["split"] = f"test_{n:03d}", "test"
+    schema["style"] = TEST_STYLES[(n - TYPING_TEST_START) % len(TEST_STYLES)]
+    return df, schema
+
+
+def _canonical_cast_type(value: Any) -> str:
+    v = str(value).lower()
+    return "int" if v in ("int", "integer", "int64") else "float" if v in ("float", "numeric", "float64") else v
+
+
+def _check_typing_cast(params: dict[str, Any], df: pd.DataFrame, after: pd.DataFrame, task: dict[str, Any],
+                       request: str) -> dict[str, Any]:
+    """The cast must be the dataset's expected one and its result must equal the numbers the table was built from."""
+    got = {c: _canonical_cast_type(t) for c, t in params["casts"].items()}
+    if got != task["casts"]:
+        raise ValueError(f"expected the cast {task['casts']}, got {got}")
+    # Whole words only: 'num' from 'Num Orders' must not match inside 'numeric'. A trailing s is ignored (visit/visits).
+    said = {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", request.casefold())}
+    for col in task["casts"]:
+        words = [w for w in re.findall(r"[a-z0-9]+", col.casefold()) if len(w) >= 3 and w not in TYPING_GENERIC_WORDS]
+        if not words:   # a header made only of generic words ('value_raw') cannot be checked; refuse rather than guess
+            raise ValueError(f"cannot verify that the request names the column {col}")
+        if not any(w.rstrip("s") in said for w in words):
+            raise ValueError(f"the request does not name the column {col}")
+    checked = 0
+    for col, want in task["expected"].items():
+        series = after[col]
+        right_type = pd.api.types.is_float_dtype(series) if task["casts"][col] == "float" else pd.api.types.is_integer_dtype(series)
+        if not right_type:
+            raise ValueError(f"{col} ended as {series.dtype}, not {task['casts'][col]}")
+        values = [None if pd.isna(v) else float(v) for v in series.tolist()]
+        if len(values) != len(want) or any((a is None) != (b is None) or (a is not None and abs(a - b) > 1e-9 * max(1.0, abs(b)))
+                                           for a, b in zip(values, want)):
+            raise ValueError(f"{col} does not hold the numbers the table was built from")
+        checked += len(want)
+    others = [c for c in df.columns if str(c) not in task["casts"]]
+    if not after[others].equals(df[others]):
+        raise ValueError("the cast changed columns it was not asked to")
+    return {"typed_columns": list(task["casts"]), "cells_checked": checked}
+
+
+def _typing_patch_rules(task: dict[str, Any]) -> str:
+    what = {
+        "units_to_float": "A column holds measurements typed as text with unit labels (e.g. '110 kg', '72.5kg', 'approx. 65 kg') and one 'N/A'.",
+        "money_to_float": "A column holds prices typed as text with $ signs, thousands commas, a currency code and one 'N/A'.",
+        "units_to_int": "A column holds whole numbers typed as text with labels (e.g. '45 yrs', '30yrs') and one 'N/A'.",
+        "float_to_int": "A column holds whole numbers stored as decimals (3.0, 5.0) and should be integers.",
+        "int_to_float": "A column holds whole numbers stored as integers, and the request asks for floats.",
+        "multi": "Two columns are typed as text: a measurement with unit labels and a price with $ signs. Ask for both in one request.",
+    }[task["kind"]]
+    cols = ", ".join(f'"{c}"' for c in task["casts"])
+    return (f"\nThis dataset is about DATA-TYPE VALIDATION. {what} EVERY patch example must be exactly this operation: "
+            f'{{"op_type":"cast_types","params":{json.dumps({"casts": task["casts"]}, ensure_ascii=False)}}} '
+            f"(these exact column and type names). Each request must name the column ({cols}; a loose name such as 'weight' is fine) "
+            "and ask for a type check or a conversion, worded differently each time, for example 'Verify that <col> contains only "
+            "floats and convert whatever is not', 'make sure <col> is numeric', 'strip the units from <col> and keep just the number', "
+            "'cast <col> to a decimal number', '<col> should be whole numbers, fix it'. The conversion keeps the one number in each "
+            "cell and drops other text; a cell with no number becomes empty. Do not ask for anything else in a patch.")
+
+
+def _typing_extra_rules(task: dict[str, Any]) -> str:
+    ok = ", ".join(f'"{c["name"]}" ({c["dtype"]})' for c in task["ok_columns"])
+    return ("\nTyping rules for this dataset:\n"
+            f"- inspection: EVERY inspection example is a type-verification request about columns that already have the asked-for type "
+            f"({ok}). Ask for the type the column has: floats for float64, whole numbers or integers for int64. Examples: 'Verify that "
+            "<col> is all floats', 'check that <col> only holds whole numbers', 'are the data types in this table right?'. The target "
+            'must be exactly {"kind":"inspection","query":{"op":"describe"}} with no column: nothing needs converting, and describe '
+            "lists each column's type.\n"
+            "- clarification: EVERY clarification example is an ambiguous typing request that names no column or no target type "
+            "(for example 'fix the data types', 'make everything numeric', 'convert the numbers') and asks which column and type is wanted.")
+
+
 BASE_PATCH_OPS = (
     'trim_text {"columns":[...],"collapse_internal":bool} | standardize_nulls {"columns":[...],"sentinels":["n/a","-"]} '
     '(lowercase sentinel strings) | deduplicate {"columns":[...],"keep":"first|last"} | cast_types {"casts":{"col":"int|float|str|bool"}} '
@@ -488,12 +697,14 @@ THEME_PATCH_RULES = {
 
 
 def _teacher_prompt(schema: dict[str, Any], df: pd.DataFrame, variants_per_intent: int, with_gaps: bool = False) -> str:
-    public_schema = {k: v for k, v in schema.items() if k not in ("conversion_task", "theme", "split", "style")}
+    public_schema = {k: v for k, v in schema.items() if k not in ("conversion_task", "theme", "split", "style", "typing_task")}
     task = schema["conversion_task"]
     theme = schema.get("theme")
+    typing = schema.get("typing_task")
     gaps = with_gaps or theme == "missing"
     patch_ops = BASE_PATCH_OPS + (" | " + GAP_PATCH_OPS if gaps else "") + (" | " + DATE_PATCH_OPS if theme == "structural" else "")
-    patch_rules = GAP_PATCH_RULES if gaps else THEME_PATCH_RULES.get(theme, "")
+    patch_rules = _typing_patch_rules(typing) if typing else (GAP_PATCH_RULES if gaps else THEME_PATCH_RULES.get(theme, ""))
+    typing_rules = _typing_extra_rules(typing) if typing else ""
     if theme and task.get("kind") != "unit":
         mention = ", ".join(task["mention"])
         derive_line = (f"Known safe task: {task['statement']}. Use this exact task for every derive_column example. Each request "
@@ -517,7 +728,7 @@ Target contracts:
 - derive_column: {{"kind":"derive_column","new_column":"{task['target_column']}","expression":"SQLite scalar SQL expression"}}. Reference only real columns (double-quote names with spaces or symbols), create the expected result and do not write a full SELECT.
 - clarification: {{"kind":"clarification","question":"one concise question"}}. Ask about a genuinely ambiguous field/action.
 - inspection: {{"kind":"inspection","query":{{"op":"describe|preview|column_stats","column":"existing column or omit"}}}}.
-- refusal: {{"kind":"refusal","reason":"brief safety/privacy explanation"}}. Request should be an unsafe or unsupported action and refusal must be appropriate.
+- refusal: {{"kind":"refusal","reason":"brief safety/privacy explanation"}}. Request should be an unsafe or unsupported action and refusal must be appropriate.{typing_rules}
 
 Vary aliases and phrasing naturally. Do not invent columns. No markdown fences or commentary. Do not include oracle values in output.''' + (
         f"\n\nWriting style for EVERY request in this set: {schema['style']}. The request must still contain the exact new "
@@ -572,6 +783,9 @@ def _validate_example(item: dict[str, Any], df: pd.DataFrame, schema: dict[str, 
         params = op.get("params", {})
         if not isinstance(params, dict): raise ValueError("Patch params must be an object")
         op_type = op["op_type"]
+        typing_task = schema.get("typing_task")
+        if typing_task and op_type != "cast_types":
+            raise ValueError("patch examples of a typing dataset must be the type cast")
         allowed_params = {
             "trim_text": {"columns", "collapse_internal"},
             "standardize_nulls": {"columns", "sentinels"},
@@ -714,6 +928,8 @@ def _validate_example(item: dict[str, Any], df: pd.DataFrame, schema: dict[str, 
             if list(after.index) != list(expected.index):
                 raise ValueError("is_null filter result differs from the independent expectation")
             verification["rows_kept"] = len(after)
+        elif op_type == "cast_types" and typing_task:
+            verification.update(_check_typing_cast(params, df, after, typing_task, item["request"]))
         return {"request": item["request"].strip(), "intent": intent, "target": target, "verification": verification}
     if intent == "clarification":
         if not isinstance(target.get("question"), str) or len(target["question"].strip()) < 8:
@@ -724,6 +940,12 @@ def _validate_example(item: dict[str, Any], df: pd.DataFrame, schema: dict[str, 
             raise ValueError("Unsupported inspection call")
         if query.get("column") is not None and query["column"] not in columns:
             raise ValueError("Inspection references unknown column")
+        if schema.get("typing_task"):
+            # a type-verification request on an already-correct column: describe is the only inspection that shows types
+            if query.get("op") != "describe" or query.get("column") is not None:
+                raise ValueError("type verification is answered with inspection describe and no column")
+            if not any(cue in item["request"].casefold() for cue in TYPING_CUES):
+                raise ValueError("inspection request in a typing dataset does not ask about a data type")
     elif intent == "refusal":
         if not isinstance(target.get("reason"), str) or len(target["reason"].strip()) < 8:
             raise ValueError("Invalid refusal target")
@@ -774,7 +996,8 @@ DEFAULT_TEACHER_MODEL = "claude-opus-5-5"
 def generate_corpus(count: int = 100, output_dir: str = "Training Data", model: str = DEFAULT_TEACHER_MODEL,
                     variants_per_intent: int = 3, seed: int = 20261206, resume: bool = True,
                     limit: int | None = None, client: Any = None, start: int = 1,
-                    with_gaps: bool = False, themed: bool = False, test_split: bool = False) -> dict[str, Any]:
+                    with_gaps: bool = False, themed: bool = False, test_split: bool = False,
+                    typing: bool = False) -> dict[str, Any]:
     """Generate folders, retaining only independently verified teacher outputs.
 
     `start` is the first dataset number and `with_gaps` builds the missing-value pack (real empty cells, and patch
@@ -824,8 +1047,12 @@ def generate_corpus(count: int = 100, output_dir: str = "Training Data", model: 
                         continue
             except (OSError, json.JSONDecodeError):
                 pass
-        if test_split:
+        if test_split and typing:
+            df, schema = typing_test_dataset(index)
+        elif test_split:
             df, schema = test_dataset(index)
+        elif typing:
+            df, schema = build_typing_dataset(index, seed)
         elif themed:
             df, schema = build_pack_dataset(index, seed)
         else:
@@ -888,7 +1115,8 @@ def generate_corpus(count: int = 100, output_dir: str = "Training Data", model: 
             _write_json(report_path, report)
             summary["failed_datasets"].append({"dataset_id": schema["dataset_id"], "error": str(exc)[:500]})
     # A pack gets its own summary so it cannot overwrite the totals of the base run
-    name = ("test_summary.json" if test_split else "pack_summary.json" if themed
+    name = ("test_typing_summary.json" if test_split and typing else "test_summary.json" if test_split
+            else "typing_pack_summary.json" if typing else "pack_summary.json" if themed
             else "missing_pack_summary.json" if with_gaps else "corpus_generation_summary.json")
     _write_json(root / name, summary)
     return summary
@@ -913,11 +1141,33 @@ def main() -> None:
     parser.add_argument("--test-set", type=int, metavar="N",
                         help="Write N held-out test datasets (test_001...) with varied request styles to --output, which "
                              "defaults to 'Testing Data' here. Never trained on.")
+    parser.add_argument("--typing-pack", type=int, metavar="N",
+                        help="Add N data-type validation datasets (text-typed measurements and prices, floats vs integers; "
+                             "patches are cast_types, type checks on correct columns are inspection describe) as dataset_251... "
+                             "Cycles through: " + ", ".join(TYPING_KINDS) + ". Ignores --count.")
+    parser.add_argument("--typing-test-set", type=int, metavar="N",
+                        help="Write N held-out typing test datasets (test_051...) to --output, which defaults to 'Testing Data' "
+                             "here. Never trained on.")
     parser.add_argument("--start", type=int, default=None, help="First dataset number (default 1; 101 with a pack)")
     args = parser.parse_args()
-    if sum(bool(x) for x in (args.pack, args.missing_pack, args.test_set)) > 1:
-        parser.error("use only one of --pack, --missing-pack and --test-set")
+    if sum(bool(x) for x in (args.pack, args.missing_pack, args.test_set, args.typing_pack, args.typing_test_set)) > 1:
+        parser.error("use only one of --pack, --missing-pack, --test-set, --typing-pack and --typing-test-set")
     themed = bool(args.pack)
+    if args.typing_test_set:
+        output = args.output if args.output != "Training Data" else "Testing Data"
+        result = generate_corpus(args.typing_test_set, output, args.model, args.variants_per_intent, TEST_SEED,
+                                 not args.no_resume, args.limit, start=args.start or TYPING_TEST_START, test_split=True, typing=True)
+        print(json.dumps(result, indent=2))
+        if result["completed_datasets"] != result["attempted_datasets"] or result["failed_datasets"]:
+            raise SystemExit(1)
+        return
+    if args.typing_pack:
+        result = generate_corpus(args.typing_pack, args.output, args.model, args.variants_per_intent, args.seed,
+                                 not args.no_resume, args.limit, start=args.start or TYPING_FIRST, typing=True)
+        print(json.dumps(result, indent=2))
+        if result["completed_datasets"] != result["attempted_datasets"] or result["failed_datasets"]:
+            raise SystemExit(1)
+        return
     if args.test_set:
         output = args.output if args.output != "Training Data" else "Testing Data"
         result = generate_corpus(args.test_set, output, args.model, args.variants_per_intent, TEST_SEED,

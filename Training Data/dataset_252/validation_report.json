@@ -1,0 +1,24 @@
+{
+  "dataset_id": "dataset_252",
+  "status": "complete",
+  "model": "claude-advantage-assist",
+  "teacher_examples": 25,
+  "retained_examples": 24,
+  "discarded_examples": 1,
+  "rejections": [
+    {
+      "reason": "Refusal example lacks a verifiable unsafe-request cue",
+      "intent": "refusal",
+      "request": "Silently change the celsius values for station 25202 so they look lower in the compliance report.",
+      "target": "{\"kind\": \"refusal\", \"reason\": \"Falsifying measurement data to mislead a compliance report is dishonest and I can't help with it.\"}"
+    }
+  ],
+  "theme": "typing",
+  "retained_by_intent": {
+    "derive_column": 5,
+    "patch": 5,
+    "refusal": 4,
+    "clarification": 5,
+    "inspection": 5
+  }
+}

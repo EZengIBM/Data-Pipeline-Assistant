@@ -58,6 +58,51 @@ class TestOps(unittest.TestCase):
         self.assertEqual(df_out["Amount"].iloc[0], 100.00)
         self.assertEqual(df_out["Amount"].iloc[1], 250.50)
 
+    def test_cast_types_keeps_number_and_drops_other_text(self):
+        df = pd.DataFrame({
+            "Patient Weight": ["110 kg", "72.5kg", "80", "abc", None],
+            "Height": ["180 cm", "5.9 ft", "Height: 172", "approx. 165cm", "N/A"],
+            "Cost": ["$1,234.50", "USD 99", "12.5 dollars", "-3 credit", ""],
+            "Age": ["45 yrs", "Age: 30", "62y", "n/a", "7"],
+        })
+        casts = {"Patient Weight": "float", "Height": "float", "Cost": "float", "Age": "float"}
+        df_out, metrics = apply_op(df, TransformOp(op_type=OpType.CAST_TYPES, params={"casts": casts}))
+
+        def values(col):
+            return [None if pd.isna(v) else float(v) for v in df_out[col]]
+
+        self.assertEqual(values("Patient Weight"), [110.0, 72.5, 80.0, None, None])
+        self.assertEqual(values("Height"), [180.0, 5.9, 172.0, 165.0, None])
+        self.assertEqual(values("Cost"), [1234.5, 99.0, 12.5, -3.0, None])
+        self.assertEqual(values("Age"), [45.0, 30.0, 62.0, None, 7.0])
+        self.assertEqual(metrics["cells_with_text_removed"]["Patient Weight"], 2)
+
+    def test_cast_types_int_keeps_number_in_text(self):
+        df = pd.DataFrame({"Age": ["45 yrs", "30", "unknown"]})
+        df_out, _ = apply_op(df, TransformOp(op_type=OpType.CAST_TYPES, params={"casts": {"Age": "int"}}))
+        self.assertEqual(df_out["Age"].tolist()[:2], [45, 30])
+        self.assertTrue(pd.isna(df_out["Age"].iloc[2]))
+
+    def test_cast_types_ambiguous_text_is_not_guessed(self):
+        df = pd.DataFrame({"BP": ["110/70", "5-10 kg", "2024-01-05", "120 kg"]})
+        df_out, metrics = apply_op(df, TransformOp(op_type=OpType.CAST_TYPES, params={"casts": {"BP": "float"}}))
+        self.assertEqual(df_out["BP"].isna().tolist(), [True, True, True, False])
+        self.assertEqual(metrics["ambiguous_cells_set_empty"], {"BP": 3})
+
+    def test_cast_types_sql_matches_pandas(self):
+        import duckdb
+        from core.ops import generate_sql_for_op
+        raw = ["110 kg", "72.5kg", "80", "abc", "$1,234.50", "5-10", "Age: 45 yrs", "-3.5 C", "1,200 mg"]
+        df = pd.DataFrame({"W": raw})
+        op = TransformOp(op_type=OpType.CAST_TYPES, params={"casts": {"W": "float"}})
+        expected = apply_op(df, op)[0]["W"].tolist()
+        con = duckdb.connect()
+        con.register("t", df)
+        sql = generate_sql_for_op("t", op, ["W"])
+        got = con.execute(sql).df()["W"].tolist()
+        for e, g in zip(expected, got):
+            self.assertTrue((pd.isna(e) and pd.isna(g)) or e == g, f"{e} != {g}")
+
     def test_engineer_feature_ratio(self):
         # Cast to float first
         df_num = self.df.copy()

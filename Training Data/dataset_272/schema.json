@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_272",
+  "domain": "environment",
+  "columns": [
+    {
+      "name": "SAMPLE_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        27201,
+        27202,
+        27203,
+        27204
+      ]
+    },
+    {
+      "name": "celsius",
+      "dtype": "float64",
+      "sample_values": [
+        167.186,
+        41.966,
+        8.652,
+        74.54
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "C",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        175.55,
+        38.09,
+        9.87,
+        62.0
+      ]
+    },
+    {
+      "name": "notes",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Num Orders",
+      "dtype": "float64",
+      "sample_values": [
+        37.0,
+        34.0,
+        40.0,
+        19.0
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "celsius",
+    "source_unit": "c",
+    "target_column": "sample_f",
+    "target_unit": "f",
+    "oracle_values": [
+      332.9348,
+      107.5388,
+      47.5736,
+      166.172,
+      245.0444,
+      62.3858,
+      153.2552,
+      251.8952,
+      348.386,
+      225.7628,
+      59.0648,
+      295.502
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"celsius\" * 9 / 5 + 32",
+    "statement": "derive sample_f from celsius (c to f)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "float_to_int",
+    "casts": {
+      "Num Orders": "int"
+    },
+    "expected": {
+      "Num Orders": [
+        37.0,
+        34.0,
+        40.0,
+        19.0,
+        13.0,
+        30.0,
+        null,
+        16.0,
+        28.0,
+        22.0,
+        11.0,
+        39.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "SAMPLE_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "celsius",
+        "dtype": "float64"
+      },
+      {
+        "name": "measurement",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

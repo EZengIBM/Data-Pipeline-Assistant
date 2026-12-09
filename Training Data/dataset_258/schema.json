@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_258",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Vehicle ID",
+      "dtype": "int64",
+      "sample_values": [
+        25801,
+        25802,
+        25803,
+        25804
+      ]
+    },
+    {
+      "name": "distance_km",
+      "dtype": "float64",
+      "sample_values": [
+        67.713,
+        22.873,
+        20.131,
+        133.468
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        55.6,
+        19.27,
+        21.13,
+        156.08
+      ]
+    },
+    {
+      "name": "Label",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "price_raw",
+      "dtype": "str",
+      "sample_values": [
+        "$2,350.75",
+        "$1,214.94",
+        "1520.66",
+        "$15.76"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "distance_km",
+    "source_unit": "km",
+    "target_column": "vehicle_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      42.074908,
+      14.212623,
+      12.508823,
+      82.93317,
+      94.098589,
+      82.260225,
+      85.637999,
+      80.811809,
+      21.914519,
+      76.548581,
+      48.92801,
+      13.98458
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"distance_km\" * 0.6213711922",
+    "statement": "derive vehicle_mi from distance_km (km to mi)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "money_to_float",
+    "casts": {
+      "price_raw": "float"
+    },
+    "expected": {
+      "price_raw": [
+        2350.75,
+        1214.94,
+        1520.66,
+        15.76,
+        4134.34,
+        1394.97,
+        2700.93,
+        null,
+        4187.94,
+        1766.17,
+        1226.21,
+        830.33
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "Vehicle ID",
+        "dtype": "int64"
+      },
+      {
+        "name": "distance_km",
+        "dtype": "float64"
+      },
+      {
+        "name": "reading",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

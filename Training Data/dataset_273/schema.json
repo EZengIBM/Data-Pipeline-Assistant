@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_273",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "vehicle_id",
+      "dtype": "int64",
+      "sample_values": [
+        27301,
+        27302,
+        27303,
+        27304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        106.638,
+        81.721,
+        134.417,
+        136.613
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "B",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        93.32,
+        83.77,
+        131.8,
+        119.14
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    },
+    {
+      "name": "Visits",
+      "dtype": "int64",
+      "sample_values": [
+        22,
+        22,
+        18,
+        40
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "km_value",
+    "source_unit": "km",
+    "target_column": "vehicle_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      66.261781,
+      50.779075,
+      83.522852,
+      84.887383,
+      3.786015,
+      97.214766,
+      92.632775,
+      77.746585,
+      98.715999,
+      48.45639,
+      68.572661,
+      77.516056
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"km_value\" * 0.6213711922",
+    "statement": "derive vehicle_mi from km_value (km to mi)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "int_to_float",
+    "casts": {
+      "Visits": "float"
+    },
+    "expected": {
+      "Visits": [
+        22.0,
+        22.0,
+        18.0,
+        40.0,
+        6.0,
+        34.0,
+        25.0,
+        12.0,
+        15.0,
+        20.0,
+        38.0,
+        34.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "vehicle_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "km_value",
+        "dtype": "float64"
+      },
+      {
+        "name": "reading",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

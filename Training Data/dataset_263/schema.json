@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_263",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "Vehicle ID",
+      "dtype": "int64",
+      "sample_values": [
+        26301,
+        26302,
+        26303,
+        26304
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        57.046,
+        16.121,
+        116.143,
+        82.501
+      ]
+    },
+    {
+      "name": "segment_name",
+      "dtype": "str",
+      "sample_values": [
+        "A",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        59.74,
+        19.3,
+        138.05,
+        86.16
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Daily Dose",
+      "dtype": "str",
+      "sample_values": [
+        "305 mg",
+        "186mg",
+        "482",
+        "277 mg"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "km_value",
+    "source_unit": "km",
+    "target_column": "vehicle_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      35.446741,
+      10.017125,
+      72.167914,
+      51.263745,
+      52.264774,
+      109.668287,
+      59.693266,
+      70.264033,
+      51.1345,
+      62.045156,
+      88.881557,
+      89.179194
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"km_value\" * 0.6213711922",
+    "statement": "derive vehicle_mi from km_value (km to mi)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_float",
+    "casts": {
+      "Daily Dose": "float"
+    },
+    "expected": {
+      "Daily Dose": [
+        305.0,
+        186.0,
+        482.0,
+        277.0,
+        162.0,
+        36.0,
+        245.0,
+        null,
+        87.0,
+        143.0,
+        370.0,
+        414.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "Vehicle ID",
+        "dtype": "int64"
+      },
+      {
+        "name": "km_value",
+        "dtype": "float64"
+      },
+      {
+        "name": "amount",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

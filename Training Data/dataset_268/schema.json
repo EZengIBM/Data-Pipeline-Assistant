@@ -1,0 +1,154 @@
+{
+  "dataset_id": "dataset_268",
+  "domain": "mobility",
+  "columns": [
+    {
+      "name": "route_id",
+      "dtype": "int64",
+      "sample_values": [
+        26801,
+        26802,
+        26803,
+        26804
+      ]
+    },
+    {
+      "name": "km_value",
+      "dtype": "float64",
+      "sample_values": [
+        118.845,
+        31.081,
+        151.087,
+        10.18
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        129.12,
+        35.15,
+        166.77,
+        12.29
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "dose_text",
+      "dtype": "str",
+      "sample_values": [
+        "205 mg",
+        "160mg",
+        "58",
+        "148 mg"
+      ]
+    },
+    {
+      "name": "Total Cost ($)",
+      "dtype": "str",
+      "sample_values": [
+        "$471.68",
+        "$1,040.65",
+        "469.32",
+        "$388.56"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "km_value",
+    "source_unit": "km",
+    "target_column": "route_mi",
+    "target_unit": "mi",
+    "oracle_values": [
+      73.846859,
+      19.312838,
+      93.881109,
+      6.325559,
+      73.539281,
+      45.324058,
+      22.962151,
+      75.722779,
+      98.908002,
+      77.691283,
+      87.261021,
+      91.613104
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"km_value\" * 0.6213711922",
+    "statement": "derive route_mi from km_value (km to mi)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "multi",
+    "casts": {
+      "dose_text": "float",
+      "Total Cost ($)": "float"
+    },
+    "expected": {
+      "dose_text": [
+        205.0,
+        160.0,
+        58.0,
+        148.0,
+        458.0,
+        483.0,
+        5.0,
+        null,
+        244.0,
+        247.0,
+        218.0,
+        118.0
+      ],
+      "Total Cost ($)": [
+        471.68,
+        1040.65,
+        469.32,
+        388.56,
+        355.83,
+        2444.61,
+        552.24,
+        null,
+        2783.3,
+        1768.11,
+        1627.95,
+        2088.57
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "route_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "km_value",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

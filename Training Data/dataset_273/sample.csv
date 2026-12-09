@@ -1,0 +1,13 @@
+vehicle_id,km_value,category,reading,Site Name,Visits
+27301,106.638,A,93.32,  north depot,22
+27302,81.721,B,83.77,SOUTH DEPOT ,22
+27303,134.417,C,131.8,N/A,18
+27304,136.613,C,119.14,west depot,40
+27305,6.093,C,5.99,west depot,6
+27306,156.452,A,151.93,Central Depot  ,34
+27307,149.078,B,135.14,  South Depot ,25
+27308,125.121,C,137.97,-,12
+27309,158.868,A,180.41,  South Depot ,15
+27310,77.983,B,88.4,west depot,20
+27311,110.357,B,121.13,N/A,38
+27312,124.75,B,154.75,Central Depot  ,34

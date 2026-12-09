@@ -1,0 +1,13 @@
+site_id,temp_c,class,measurement,notes,Patient Height,Unit Cost
+26201,140.328,C,125.73,  north depot,194 cm,$590.13
+26202,20.619,C,25.15,SOUTH DEPOT ,177cm,$480.08
+26203,162.957,C,182.38,N/A,183,2901.73
+26204,92.851,C,92.19,N/A,186 cm,$296.88
+26205,125.026,A,118.47,north depot,168cm,"$1,601.28"
+26206,39.234,A,44.36,EAST DEPOT,approx. 166 cm,"USD 2,993.32"
+26207,72.681,A,86.83,N/A,approx. 158 cm,"$2,604.67"
+26208,11.184,C,13.11,Central Depot  ,N/A,N/A
+26209,41.91,C,51.36,west depot,173 cm,"$3,024.96"
+26210,89.892,A,91.54,west depot,approx. 197 cm,"$3,527.77"
+26211,173.176,B,148.46,Central Depot  ,185 CM,"USD 2,409.21"
+26212,143.885,B,116.09,-,approx. 197 cm,"$3,187.92"

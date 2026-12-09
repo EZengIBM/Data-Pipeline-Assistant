@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_264",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "asset_id",
+      "dtype": "int64",
+      "sample_values": [
+        26401,
+        26402,
+        26403,
+        26404
+      ]
+    },
+    {
+      "name": "vol_l",
+      "dtype": "float64",
+      "sample_values": [
+        172.233,
+        136.208,
+        177.715,
+        152.935
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "reading",
+      "dtype": "float64",
+      "sample_values": [
+        211.4,
+        117.39,
+        194.08,
+        128.21
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "north depot"
+      ]
+    },
+    {
+      "name": "Unit Cost",
+      "dtype": "str",
+      "sample_values": [
+        "$4,587.62",
+        "$584.01",
+        "926.79",
+        "$4,520.28"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "vol_l",
+    "source_unit": "l",
+    "target_column": "asset_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      45.499145,
+      35.982347,
+      46.947336,
+      40.401153,
+      19.628248,
+      19.567224,
+      44.270217,
+      23.31609,
+      6.041615,
+      13.899413,
+      3.873026,
+      15.493163
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"vol_l\" * 0.2641720524",
+    "statement": "derive asset_gal from vol_l (l to gal)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "money_to_float",
+    "casts": {
+      "Unit Cost": "float"
+    },
+    "expected": {
+      "Unit Cost": [
+        4587.62,
+        584.01,
+        926.79,
+        4520.28,
+        640.21,
+        1158.36,
+        2821.23,
+        null,
+        2690.95,
+        3510.32,
+        2843.15,
+        2708.9
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "asset_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "vol_l",
+        "dtype": "float64"
+      },
+      {
+        "name": "reading",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

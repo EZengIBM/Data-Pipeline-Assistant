@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_259",
+  "domain": "operations",
+  "columns": [
+    {
+      "name": "batch_id",
+      "dtype": "int64",
+      "sample_values": [
+        25901,
+        25902,
+        25903,
+        25904
+      ]
+    },
+    {
+      "name": "volume_l",
+      "dtype": "float64",
+      "sample_values": [
+        76.249,
+        33.048,
+        21.658,
+        158.738
+      ]
+    },
+    {
+      "name": "class",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "value_raw",
+      "dtype": "float64",
+      "sample_values": [
+        61.33,
+        33.39,
+        22.69,
+        141.47
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "  South Depot "
+      ]
+    },
+    {
+      "name": "Days Admitted",
+      "dtype": "str",
+      "sample_values": [
+        "4 days",
+        "26days",
+        "8",
+        "18 days"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "volume_l",
+    "source_unit": "l",
+    "target_column": "batch_gal",
+    "target_unit": "gal",
+    "oracle_values": [
+      20.142855,
+      8.730358,
+      5.721438,
+      41.934143,
+      22.426886,
+      2.566167,
+      27.896569,
+      41.634308,
+      30.662714,
+      24.157213,
+      3.781887,
+      39.381449
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"volume_l\" * 0.2641720524",
+    "statement": "derive batch_gal from volume_l (l to gal)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_int",
+    "casts": {
+      "Days Admitted": "int"
+    },
+    "expected": {
+      "Days Admitted": [
+        4.0,
+        26.0,
+        8.0,
+        18.0,
+        3.0,
+        16.0,
+        3.0,
+        null,
+        12.0,
+        23.0,
+        26.0,
+        27.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "batch_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "volume_l",
+        "dtype": "float64"
+      },
+      {
+        "name": "value_raw",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

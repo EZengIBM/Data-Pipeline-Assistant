@@ -1,0 +1,9 @@
+{
+  "requested_datasets": 1,
+  "attempted_datasets": 1,
+  "completed_datasets": 1,
+  "retained_examples": 25,
+  "discarded_examples": 0,
+  "failed_datasets": [],
+  "model": "claude-advantage-assist"
+}

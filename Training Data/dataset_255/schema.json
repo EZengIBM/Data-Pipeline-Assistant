@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_255",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "WARD_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        25501,
+        25502,
+        25503,
+        25504
+      ]
+    },
+    {
+      "name": "Weight (kg)",
+      "dtype": "float64",
+      "sample_values": [
+        19.016,
+        119.533,
+        64.057,
+        36.77
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "B",
+        "A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        22.39,
+        136.89,
+        53.9,
+        36.16
+      ]
+    },
+    {
+      "name": "Site Name",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "Central Depot  "
+      ]
+    },
+    {
+      "name": "visit_count",
+      "dtype": "int64",
+      "sample_values": [
+        24,
+        31,
+        6,
+        28
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "Weight (kg)",
+    "source_unit": "kg",
+    "target_column": "ward_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      41.923104,
+      263.525156,
+      141.221511,
+      81.063974,
+      333.940802,
+      43.887423,
+      111.714842,
+      35.558358,
+      149.837176,
+      371.527413,
+      364.384436,
+      300.695093
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"Weight (kg)\" * 2.2046226218",
+    "statement": "derive ward_lb from Weight (kg) (kg to lb)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "int_to_float",
+    "casts": {
+      "visit_count": "float"
+    },
+    "expected": {
+      "visit_count": [
+        24.0,
+        31.0,
+        6.0,
+        28.0,
+        7.0,
+        5.0,
+        6.0,
+        20.0,
+        1.0,
+        37.0,
+        12.0,
+        27.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "WARD_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "Weight (kg)",
+        "dtype": "float64"
+      },
+      {
+        "name": "amount",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

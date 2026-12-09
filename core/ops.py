@@ -196,6 +196,33 @@ def deduplicate_op(
     return df_out, {"duplicates_removed": duplicates_removed, "remaining_rows": len(df_out)}
 
 
+_NUMBER_TOKEN = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)")
+
+
+def _text_to_numeric(series: pd.Series) -> Tuple[pd.Series, int, int]:
+    """Parse text to numbers, keeping the number and dropping every other character.
+
+    1. Plain numbers, with $ , % and spaces stripped ('$1,234.50' -> 1234.5), parse as before.
+    2. Otherwise the cell is searched for numbers: exactly one ('110 kg', 'approx. 72.5kg', 'Age: 45 yrs')
+       is kept; text with none ('N/A', 'abc') becomes NaN; text with several ('5-10', '110/70', '2024-01-05')
+       is ambiguous and also becomes NaN rather than guessing which number was meant.
+    Returns (numbers, cells_where_text_was_removed, ambiguous_cells_set_empty)."""
+    text = series.astype(str)
+    cleaned = text.str.replace(r"[\$,% ]", "", regex=True)
+    values = pd.to_numeric(cleaned, errors="coerce").to_numpy(dtype=float, copy=True)
+    raw = text.to_numpy()
+    present = series.notna().to_numpy()
+    removed = ambiguous = 0
+    for i in np.flatnonzero(np.isnan(values) & present):
+        found = _NUMBER_TOKEN.findall(raw[i].replace(",", ""))
+        if len(found) == 1:
+            values[i] = float(found[0])
+            removed += 1
+        elif len(found) > 1:
+            ambiguous += 1
+    return pd.Series(values, index=series.index), removed, ambiguous
+
+
 def cast_types_op(
     df: pd.DataFrame,
     params: Dict[str, Any],
@@ -205,6 +232,9 @@ def cast_types_op(
     df_out = df.copy()
     casts = params.get("casts", {})
     success_casts = {}
+    text_removed: Dict[str, int] = {}
+    ambiguous_cells: Dict[str, int] = {}
+    rounded_cells: Dict[str, int] = {}
 
     for col, target_type in casts.items():
         if col not in df_out.columns:
@@ -214,16 +244,23 @@ def cast_types_op(
         try:
             if target_type in ("int", "integer", "int64"):
                 if pd.api.types.is_string_dtype(df_out[col]) or pd.api.types.is_object_dtype(df_out[col]):
-                    cleaned = df_out[col].astype(str).str.replace(r"[\$,% ]", "", regex=True)
-                    df_out[col] = pd.to_numeric(cleaned, errors="coerce").astype("Int64")
+                    numbers, removed, ambiguous = _text_to_numeric(df_out[col])
+                    text_removed[col], ambiguous_cells[col] = removed, ambiguous
+                elif pd.api.types.is_integer_dtype(df_out[col]):
+                    numbers = df_out[col].astype("Int64")
                 else:
-                    df_out[col] = pd.to_numeric(df_out[col], errors="coerce").astype("Int64")
+                    numbers = pd.to_numeric(df_out[col], errors="coerce").astype("float64")
+                # Int64 refuses fractions (72.5) and the error was swallowed, leaving the column unchanged.
+                # Round to whole numbers instead, and report how many cells lost decimals.
+                rounded_cells[col] = int((numbers.notna() & (numbers != numbers.round())).sum())
+                df_out[col] = numbers.round().astype("Int64")
             elif target_type in ("float", "numeric", "float64"):
                 if pd.api.types.is_string_dtype(df_out[col]) or pd.api.types.is_object_dtype(df_out[col]):
-                    cleaned = df_out[col].astype(str).str.replace(r"[\$,% ]", "", regex=True)
-                    df_out[col] = pd.to_numeric(cleaned, errors="coerce")
+                    df_out[col], removed, ambiguous = _text_to_numeric(df_out[col])
+                    text_removed[col], ambiguous_cells[col] = removed, ambiguous
                 else:
-                    df_out[col] = pd.to_numeric(df_out[col], errors="coerce")
+                    # float64 even for whole numbers: an int64 column cast to "float" used to stay int64
+                    df_out[col] = pd.to_numeric(df_out[col], errors="coerce").astype("float64")
             elif target_type in ("str", "string", "text"):
                 df_out[col] = df_out[col].astype(str)
             elif target_type in ("bool", "boolean"):
@@ -233,7 +270,14 @@ def cast_types_op(
         except Exception:
             pass
 
-    return df_out, {"casts_applied": success_casts}
+    metrics: Dict[str, Any] = {"casts_applied": success_casts}
+    if any(text_removed.values()):
+        metrics["cells_with_text_removed"] = {c: n for c, n in text_removed.items() if n}
+    if any(ambiguous_cells.values()):
+        metrics["ambiguous_cells_set_empty"] = {c: n for c, n in ambiguous_cells.items() if n}
+    if any(rounded_cells.values()):
+        metrics["cells_rounded_to_whole_numbers"] = {c: n for c, n in rounded_cells.items() if n}
+    return df_out, metrics
 
 
 def parse_dates_op(
@@ -625,7 +669,17 @@ def generate_sql_for_op(table_name: str, op: TransformOp, current_columns: List[
             if col in casts:
                 t = casts[col].lower()
                 sql_t = "DOUBLE" if t in ("float", "float64", "numeric") else ("BIGINT" if t in ("int", "int64", "integer") else "VARCHAR")
-                select_exprs.append(f'TRY_CAST(REPLACE(REPLACE(CAST("{col}" AS VARCHAR), \'$\', \'\'), \',\', \'\') AS {sql_t}) AS "{col}"')
+                if sql_t == "VARCHAR":
+                    select_exprs.append(f'CAST("{col}" AS VARCHAR) AS "{col}"')
+                else:
+                    # Plain number after stripping $ , and spaces; otherwise the single number inside the text
+                    # ('110 kg' -> 110). Text with no number or several numbers ('5-10') becomes NULL.
+                    nocomma = f'REPLACE(CAST("{col}" AS VARCHAR), \',\', \'\')'
+                    plain = f'REPLACE(REPLACE(TRIM({nocomma}), \'$\', \'\'), \' \', \'\')'
+                    token = r"-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)"
+                    single = (f"CASE WHEN LEN(REGEXP_EXTRACT_ALL({nocomma}, '{token}')) = 1 "
+                              f"THEN REGEXP_EXTRACT({nocomma}, '{token}') END")
+                    select_exprs.append(f'TRY_CAST(COALESCE(TRY_CAST({plain} AS DOUBLE), TRY_CAST({single} AS DOUBLE)) AS {sql_t}) AS "{col}"')
             else:
                 select_exprs.append(f'"{col}"')
         return f"SELECT {', '.join(select_exprs)} FROM {table_name}"

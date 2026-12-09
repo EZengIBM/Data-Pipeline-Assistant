@@ -1,0 +1,13 @@
+record_id,volume_l,Type,reading,operator,Items Shipped
+25401,1.76,B,1.74,  north depot,33.0
+25402,36.512,C,31.65,SOUTH DEPOT ,6.0
+25403,109.492,C,103.01,N/A,32.0
+25404,63.912,A,68.56,EAST DEPOT,11.0
+25405,141.139,A,115.27,EAST DEPOT,4.0
+25406,130.776,B,151.05,north depot,24.0
+25407,7.18,C,7.77,  South Depot ,
+25408,41.009,B,49.45,Central Depot  ,21.0
+25409,156.478,A,176.59,-,17.0
+25410,60.99,C,75.37,north depot,5.0
+25411,158.465,A,191.73,north depot,6.0
+25412,74.941,C,67.73,N/A,11.0

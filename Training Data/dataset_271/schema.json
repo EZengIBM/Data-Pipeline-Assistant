@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_271",
+  "domain": "commerce",
+  "columns": [
+    {
+      "name": "shipment_id",
+      "dtype": "int64",
+      "sample_values": [
+        27101,
+        27102,
+        27103,
+        27104
+      ]
+    },
+    {
+      "name": "meters",
+      "dtype": "float64",
+      "sample_values": [
+        156.831,
+        120.494,
+        111.644,
+        74.501
+      ]
+    },
+    {
+      "name": "Type",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "sample_values": [
+        128.75,
+        139.81,
+        126.61,
+        71.64
+      ]
+    },
+    {
+      "name": "operator",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "-"
+      ]
+    },
+    {
+      "name": "Age",
+      "dtype": "str",
+      "sample_values": [
+        "51 yrs",
+        "39yrs",
+        "38",
+        "65 yrs"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "meters",
+    "source_unit": "m",
+    "target_column": "shipment_ft",
+    "target_unit": "ft",
+    "oracle_values": [
+      514.537402,
+      395.321522,
+      366.286089,
+      244.425853,
+      264.235564,
+      455.639764,
+      495.124672,
+      581.87664,
+      228.307087,
+      548.799213,
+      134.76378,
+      411.732283
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"meters\" * 3.280839895",
+    "statement": "derive shipment_ft from meters (m to ft)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "units_to_int",
+    "casts": {
+      "Age": "int"
+    },
+    "expected": {
+      "Age": [
+        51.0,
+        39.0,
+        38.0,
+        65.0,
+        27.0,
+        83.0,
+        21.0,
+        null,
+        61.0,
+        61.0,
+        57.0,
+        81.0
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "shipment_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "meters",
+        "dtype": "float64"
+      },
+      {
+        "name": "amount",
+        "dtype": "float64"
+      }
+    ]
+  }
+}

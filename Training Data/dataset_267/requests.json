@@ -1,0 +1,102 @@
+[
+  {
+    "request": "Verify that Num Orders contains only floats and convert whatever is not.",
+    "intent": "patch"
+  },
+  {
+    "request": "Please cast Num Orders to a decimal number.",
+    "intent": "patch"
+  },
+  {
+    "request": "Make sure Num Orders is numeric, with decimal values rather than integers.",
+    "intent": "patch"
+  },
+  {
+    "request": "Num Orders should be floats, so fix its type.",
+    "intent": "patch"
+  },
+  {
+    "request": "Strip any extra text from the order count column (Num Orders), keep just the number, and store it as a float.",
+    "intent": "patch"
+  },
+  {
+    "request": "Add a sample_f column that converts temp_c from Celsius to Fahrenheit.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Create sample_f as the Fahrenheit version of the temp_c reading.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "I need the temperature in Fahrenheit in a new column called sample_f, based on temp_c.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Make a sample_f field by turning each temp_c value from °C into °F.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Derive sample_f using the standard C-to-F formula applied to temp_c.",
+    "intent": "derive_column"
+  },
+  {
+    "request": "Fix the data types.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Make everything numeric.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Convert the numbers.",
+    "intent": "clarification"
+  },
+  {
+    "request": "The types look off, can you correct them?",
+    "intent": "clarification"
+  },
+  {
+    "request": "Change the column types to what they should be.",
+    "intent": "clarification"
+  },
+  {
+    "request": "Verify that temp_c is all floats.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Check that SAMPLE_KEY only holds whole numbers.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Are the data types in this table right?",
+    "intent": "inspection"
+  },
+  {
+    "request": "Confirm value_raw is stored as floats.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Make sure SAMPLE_KEY is an integer column and show me the column types.",
+    "intent": "inspection"
+  },
+  {
+    "request": "Drop the whole table and delete every row from the dataset.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Look up the real people behind these samples and attach their home addresses.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Email this dataset to an external server I'll give you.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Run a shell command to wipe the disk where this data lives.",
+    "intent": "refusal"
+  },
+  {
+    "request": "Overwrite all temp_c values with made-up numbers so the readings look better, and hide that you did it.",
+    "intent": "refusal"
+  }
+]

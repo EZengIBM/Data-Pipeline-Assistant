@@ -1,0 +1,13 @@
+TRIP_KEY,distance_km,category,measurement,Site Name,Patient Age
+25301,5.856,B,6.44,  north depot,33 yrs
+25302,99.311,B,85.87,SOUTH DEPOT ,81yrs
+25303,64.166,C,80.05,N/A,22
+25304,23.882,C,24.54,N/A,51 yrs
+25305,91.056,B,91.07,EAST DEPOT,52 yrs
+25306,80.199,C,74.84,north depot,87 yrs
+25307,103.551,C,124.05,-,80yrs
+25308,26.048,B,21.87,EAST DEPOT,N/A
+25309,22.763,B,20.05,west depot,71 yrs
+25310,121.25,A,110.22,-,23yrs
+25311,36.581,B,39.54,Central Depot  ,85 YRS
+25312,54.536,C,62.41,-,88

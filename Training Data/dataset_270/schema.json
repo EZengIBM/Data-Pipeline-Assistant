@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_270",
+  "domain": "health",
+  "columns": [
+    {
+      "name": "PATIENT_KEY",
+      "dtype": "int64",
+      "sample_values": [
+        27001,
+        27002,
+        27003,
+        27004
+      ]
+    },
+    {
+      "name": "weight_kg",
+      "dtype": "float64",
+      "sample_values": [
+        110.434,
+        156.254,
+        77.773,
+        132.819
+      ]
+    },
+    {
+      "name": "category",
+      "dtype": "str",
+      "sample_values": [
+        "C",
+        "C",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "measurement",
+      "dtype": "float64",
+      "sample_values": [
+        88.49,
+        154.83,
+        91.33,
+        129.88
+      ]
+    },
+    {
+      "name": "location",
+      "dtype": "str",
+      "sample_values": [
+        "  north depot",
+        "SOUTH DEPOT ",
+        "N/A",
+        "west depot"
+      ]
+    },
+    {
+      "name": "cost_text",
+      "dtype": "str",
+      "sample_values": [
+        "$3,247.71",
+        "$3,129.03",
+        "4618.47",
+        "$2,078.61"
+      ]
+    }
+  ],
+  "row_count": 12,
+  "conversion_task": {
+    "kind": "unit",
+    "source_column": "weight_kg",
+    "source_unit": "kg",
+    "target_column": "patient_lb",
+    "target_unit": "lb",
+    "oracle_values": [
+      243.465295,
+      344.481103,
+      171.460115,
+      292.815772,
+      338.645467,
+      334.110558,
+      36.95168,
+      101.602238,
+      212.223587,
+      248.311055,
+      396.604996,
+      28.455064
+    ],
+    "alt_oracles": [],
+    "reference_expression": "\"weight_kg\" * 2.2046226218",
+    "statement": "derive patient_lb from weight_kg (kg to lb)",
+    "mention": []
+  },
+  "theme": "typing",
+  "typing_task": {
+    "kind": "money_to_float",
+    "casts": {
+      "cost_text": "float"
+    },
+    "expected": {
+      "cost_text": [
+        3247.71,
+        3129.03,
+        4618.47,
+        2078.61,
+        3799.49,
+        4392.14,
+        1792.37,
+        null,
+        4131.52,
+        1694.15,
+        4276.51,
+        625.04
+      ]
+    },
+    "ok_columns": [
+      {
+        "name": "PATIENT_KEY",
+        "dtype": "int64"
+      },
+      {
+        "name": "weight_kg",
+        "dtype": "float64"
+      },
+      {
+        "name": "measurement",
+        "dtype": "float64"
+      }
+    ]
+  }
+}
